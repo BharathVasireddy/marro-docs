@@ -7,7 +7,7 @@ import { Flow } from "/snippets/flow.jsx";
 
 Click your name at the bottom left, then your name at the top of the menu, to open **Your account**. **Sign-in security** is there (see [Your account](/guides/your-account)). These settings protect your login across all your organizations.
 
-<Flow steps={["Password, WhatsApp code, Google or Microsoft", "Second step", "Signed in"]} />
+<Flow steps={["Password, phone code, Google or Microsoft", "Second step", "Signed in"]} />
 
 <Frame>
   <img src="/images/your-day/account.png" alt="Your account: Sign-in security with Authenticator app, Passkeys and Backup codes" />
@@ -86,19 +86,19 @@ Turning it off doesn't remove anyone's factors. Platform administrators have no 
 
 | It protects | It does not |
 | --- | --- |
-| You, when someone has your password or a WhatsApp code | Lock an open device or protect a compromised browser |
-| Sign-in: codes go to WhatsApp, or email if you ask | Challenge every WhatsApp assistant message or change API-key access |
+| You, when someone has your password or a sign-in code | Lock an open device or protect a compromised browser |
+| Sign-in: codes go to your phone, or email if you ask | Challenge every WhatsApp assistant message or change API-key access |
 
 Ask Marro can point you to the security page but can't see or change your factors.
 
 ## In the Marro app
 
-After your password or WhatsApp code, the app asks for the second step.
+After your password or phone code, the app asks for the second step.
 
 | Method | How |
 | --- | --- |
 | **Authenticator code** | Type six digits; it signs you in on the sixth |
 | Backup code | **Use a backup code**, then enter it |
-| Passkey | **Use a passkey**. Or **Sign in with a passkey** on the first screen to skip the first step |
+| Passkey | **Use a passkey**. Or **Sign in with a passkey** on the first screen (**Passkey** in the app) to skip the first step |
 
 A wrong code shows the tries left. After five tries, wait 15 minutes. If your organization requires two-step and you haven't set it up, the app opens your security page in the browser. Setup stays on the web. Older app versions can't complete a second step: update Marro or use the web.
