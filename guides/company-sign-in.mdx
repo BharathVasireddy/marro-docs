@@ -57,7 +57,7 @@ Group rules give people a role, teams and a branch from the groups your provider
 flowchart LR
   A(Provider sends groups) --> B("Rules checked in Priority order")
   B --> C(Role, teams and branch given)
-  B --> D(No match: default role)
+  B --> D(No match: starting role)
 ```
 
 Choose **Add rule** per group.
@@ -65,6 +65,7 @@ Choose **Add rule** per group.
 ## Keep accounts in step (SCIM)
 
 <Steps>
+  <Step title="Set a starting role">On your company sign-in connection, choose a **Starting role** (under **New people**). Provisioning gives it to everyone it adds, until a group rule gives another. Without one, your provider's requests to add people are refused. It is never the admin role.</Step>
   <Step title="Create token">In **Provisioning**, **Create token** gives your provider the SCIM address and a token.</Step>
   <Step title="Provider syncs">It adds, updates and deactivates people in Marro. Deactivating someone signs them out everywhere.</Step>
   <Step title="Revoke">**Revoke** stops a token.</Step>

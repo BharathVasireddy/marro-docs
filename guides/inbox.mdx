@@ -66,7 +66,7 @@ Each WhatsApp Business account has its own payment method in Meta. A number on a
 | **Filters** | **Unread**, **Needs reply**, **Closed chats**, **Mine**, **Unassigned**, and search |
 | **Assign** | Hands the chat and its lead to a teammate |
 | **Close** | Marks it dealt with. A new message reopens it. **Mark unread** brings it back |
-| **Add as lead** | Makes a lead from a chat (needs a phone number) |
+| **Add as lead** | Makes a lead from a chat (needs a phone number). Templates go to leads only, so once the 24-hour window has closed on a chat that is not a lead, the chat offers **Add as lead** first |
 | `/` in the reply box, or the lightning button | Quick replies: search by name or any word in the reply, choose with the arrows and Enter. `{{first_name}}` and `{{name}}` fill in the customer's name. **Manage** adds, edits and removes them, with a preview. To save a message you or a customer wrote, press the lightning button beside it |
 | Photo or video in a chat | Opens over the chat at its own size, with the caption and a download button. Escape closes it |
 | Paperclip | Attaches a file, or drag one in or paste a screenshot. WhatsApp takes photos, videos, audio and documents. Instagram and Messenger take photos (up to 8 MB), videos and voice notes (up to 25 MB); send anything else as a link |
@@ -129,7 +129,21 @@ Meta bills WhatsApp messages to your Meta business account; Marro adds no per-me
 
 **Reschedule** moves one that has not started. **Pause** and **Resume** control one that has. **Calendar** shows what is scheduled, by **Day**, **Week** or **Month**, or over a date range you pick (presets such as This week or Last 30 days, or a custom range of up to 92 days).
 
-The report shows **Sent**, **Delivered**, **Read**, **Replied**, **Failed**, **Opted out**, why messages failed, button taps and cost in your own price. **People** lists each recipient. **Send again to…** retargets those who did not read, did not reply or failed.
+A broadcast is **Scheduled**, **Sending**, **Paused**, **Sent** once every message has gone, or **Stopped** if you stopped it.
+
+The report shows **Sent**, **Delivered**, **Read**, **Replied**, **Failed** and **Opted out**, then:
+
+| Section | What it shows |
+| --- | --- |
+| **Funnel** | Each step as people, with its share of those sent |
+| **Over time** | People sent, read and replied, by hour or by day |
+| **Why messages failed** | The reasons, with how many each |
+| **Buttons** | Quick replies people tapped. Website button taps are on the template in **Templates** |
+| **Cost** | What was set aside as each message went and what was charged, in your own price. Undelivered messages are given back |
+| **After the broadcast** | How many of the leads it went to moved stage or converted since it started |
+| **People** | Each recipient and how far their message got |
+
+**Send again to…** retargets those who did not read, did not reply or failed.
 
 <Note>
   Meta caps how many marketing messages one person gets from all businesses. Those refused show as **Marketing limit reached**: you are not charged, and Meta advises waiting at least 24 hours.
