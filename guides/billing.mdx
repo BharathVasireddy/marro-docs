@@ -37,7 +37,6 @@ Each plan has monthly, quarterly and annual prices. Longer periods cost less tha
 | AI included each month | ₹100 | ₹500 | ₹1,500 |
 
 - Extra users have their own price: per month on monthly and quarterly billing, per year on annual. HR-only staff seats are coming soon (not yet billable online).
-- Setup help (waived on annual plans) is arranged directly with Marro rather than billed at online checkout.
 - Partner logins never count as paid users. Two-step sign-in, roles and data export are on every plan.
 - AI credit renews on the day your subscription started. Unused credit doesn't carry over. AI beyond it is paid from the wallet.
 - Reaching a limit (custom objects, partner logins and so on) only stops adding more.
@@ -60,8 +59,9 @@ One currency per organization, set from its country, with no switch after purcha
 <Steps>
   <Step title="Open Subscription">**Settings → Subscription**, then **Choose a plan**.</Step>
   <Step title="Pick a plan and period">**Monthly**, **quarterly** or **annual**.</Step>
-  <Step title="Review the price">Marro shows plan, period, users, add-ons, modules, limits and the total each period.</Step>
-  <Step title="Accept and continue">Razorpay opens: pay with **UPI AutoPay** or a **card**. Your bank may ask for a one-time approval.</Step>
+  <Step title="Apply a promo code (optional)">If you have a promo code, enter it and choose **Apply** to see the discounted breakdown before paying.</Step>
+  <Step title="Review the price">Marro shows plan, period, users, add-ons, any discount, tax, modules, limits and the total each period.</Step>
+  <Step title="Accept and continue">Complete payment authorisation in your browser. Your bank may ask for a one-time approval.</Step>
 </Steps>
 
 The reviewed price is valid for 15 minutes. If it expires, choose **Refresh price**. Nothing is charged at a price you didn't see. The page says **Confirming your payment** until it is confirmed, then the plan's modules switch on. Later periods are charged automatically, and each charge is listed under **Payments** on the same page.
@@ -128,12 +128,22 @@ When paid access ends after a cancellation or an overdue renewal, the workspace 
 | Refunds | Fees already paid are not refunded, and there are no part-period refunds |
 | Price changes | At least 30 days' notice, and your price holds until the first renewal after that |
 
+## Promo codes and discounts
+
+You can apply a promo code when choosing a plan on **Settings → Subscription**, or Marro may apply a direct discount to your organisation's subscription.
+
+- **One discount at a time:** Discounts do not stack. Only one active or pending discount can apply to an organisation at a time.
+- **Pre-tax calculation:** Percentage and fixed-amount discounts apply to the standard subtotal (plan, extra users and add-ons) before GST/VAT is calculated.
+- **Transparent quote breakdown:** When a discount is applied, checkout and **Settings → Subscription** show **Standard subtotal**, **Discount** (code or label and amount saved), **Taxable subtotal**, **GST/VAT** and **Total**.
+- **Automatic return to list price:** Introductory discounts run for either a single billing cycle or a fixed number of cycles. **Settings → Subscription** shows how many discounted cycles remain along with the exact renewal amount and date when standard list pricing resumes automatically. Ongoing discounts continue until revoked or until a plan or period change makes the subscription ineligible.
+- **Seat and plan changes:** Adding or removing billed users recalculates your discount on the updated subtotal. Changing plan or billing period re-checks discount eligibility; if the new selection is not eligible, the preview warns you before you confirm and the discount ends when the change takes effect.
+
 ## Receipts
 
 | Where | Shows |
 | --- | --- |
-| **Payments** on the subscription page | Each charge with amount, period and the Razorpay payment ID |
-| Your email | Razorpay's own receipt |
+| **Payments** on the subscription page | Each charge with period, payment reference, and when a discount applied, **Standard subtotal**, **Discount**, **Taxable subtotal**, **GST/VAT** and **Total** |
+| Your email | Payment confirmation receipt |
 
 ## Messages from Marro about your workspace and subscription
 
