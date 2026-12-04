@@ -44,7 +44,7 @@ Off until an administrator turns it on in **Reports → Ads → Send results to 
     Pick the stage for a **qualified lead** and for a **purchase**. A lead entering it is sent once.
   </Step>
   <Step title="Confirm and turn on">
-    Confirm your customers agreed to their ad activity being shared with Meta, then turn on **Send results to Meta**. Try a test event code from Events Manager first, then clear it.
+    Confirm your customers agreed to their ad activity being shared with Meta and that your business is not one Meta restricts, such as health, then turn on **Send results to Meta**. Try a test event code from Events Manager first, then clear it.
   </Step>
 </Steps>
 
@@ -58,10 +58,10 @@ flowchart LR
   C(Ad click ID) --> D
 ```
 
-- A purchase includes its value when the lead has paid payments. Never the person's name, number or messages.
+- A purchase is sent with its value, once the lead has a paid payment. Until then it waits; with no payment after the retries it shows as not sent. Never the person's name, number or messages.
 - Only leads from an ad with a click ID. Earlier chats are never sent, and Meta refuses events older than 7 days.
 - Each event goes once per lead. If Meta can't be reached, Marro retries after 1 minute, 5 minutes, 30 minutes, 2 hours and 8 hours. A refusal shows as not sent with the reason, and **Try failed again** appears once you fix it.
-- Businesses in health and other sensitive industries are never sent, because Meta forbids it.
+- Meta forbids sharing health and other sensitive information. Marro has no industry list: your administrator confirms your business may share this before turning it on.
 - Meta bills you directly for WhatsApp messages. This adds no charge.
 
 Google Ads and TikTok are not connected: Google's offline upload accepts only Google click IDs, which a WhatsApp chat does not carry.
