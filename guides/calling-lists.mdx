@@ -1,13 +1,13 @@
 ---
 title: "Calling lists"
-description: "Upload bulk outreach spreadsheets, dial through contacts on web or mobile without cluttering New Leads, and qualify interested contacts as leads in your sales pipeline."
+description: "Upload contacts from a spreadsheet, share them out, log an update on each one, and qualify the good ones as leads, without cluttering New Leads."
 ---
 
 import { Flow } from "/snippets/flow.jsx";
 
 A **calling list** is a dedicated outreach workspace for cold or bulk contact lists — event sign-ups, partner rosters, renewals, or purchased lists. Contacts stay out of **New Leads** until a team member chooses **Qualify as lead**.
 
-<Flow steps={["Upload CSV or Excel", "Distribute to reps", "Power-dial & log outcomes", "Qualify as lead"]} />
+<Flow steps={["Upload CSV or Excel", "Distribute to reps", "Update each contact", "Qualify as lead"]} />
 
 Because calling lists are separate from leads:
 
@@ -25,7 +25,7 @@ Open **Leads → Calling lists** on the web, or **Menu → Calling lists** in th
     Open **Leads → Calling lists** and choose **New list**. Give the list a name, an optional description, and the pipeline, stage and source for qualified contacts.
   </Step>
   <Step title="Choose your file and map columns">
-    Upload a `.csv` or `.xlsx` file (up to 10,000 rows). Map **Name** and **Phone** (required), optional **Email** and **Notes**, and any extra columns you want reps to see while calling (shown as contact details in the dialer).
+    Upload a `.csv` or `.xlsx` file (up to 10,000 rows). Map **Name** and **Phone** (required), optional **Email** and **Notes**, and any extra columns you want to keep (each becomes a column in the contacts table).
   </Step>
   <Step title="Choose how to handle existing leads">
     Marro removes duplicate phone numbers within the same list automatically. For numbers that already match an active lead, choose:
@@ -37,7 +37,7 @@ Open **Leads → Calling lists** on the web, or **Menu → Calling lists** in th
   <Step title="Distribute contacts to your team">
     Choose how imported contacts are assigned:
 
-    - **Unassigned pool** — contacts stay open for reps to claim as they dial.
+    - **Unassigned pool** — contacts stay unassigned until you reassign them.
     - **Single person** — assign every row to one team member.
     - **Round-robin** — assign rows evenly in turn across selected reps.
     - **Equal split** — assign contiguous equal blocks to each selected rep.
@@ -46,47 +46,16 @@ Open **Leads → Calling lists** on the web, or **Menu → Calling lists** in th
 
 Rows with a blank or invalid phone number are skipped and listed in the import summary so you can review them.
 
-## Work a list with the power-dialer
+## Work a list
 
-Open any list to see its contacts, filter by disposition or assignee, bulk-reassign contacts, or choose **Start dialling** to enter the focused power-dialer.
+Open a list to see its contacts as a table: name, phone, the columns you uploaded, disposition, rep and last update. Above it, cards show the contacts, those not updated yet, callbacks due and those qualified; choose a card to filter by it. Filter by disposition, rep, **Due callbacks** or **Already a lead**.
 
-### Queue order
-
-Both web and mobile step through your contacts in the same order:
-
-1. **Due callbacks** — contacts scheduled for a callback whose time has arrived, oldest first.
-2. **Pending** — unworked contacts.
-3. **Retries** — contacts marked **No Answer** or **Busy**, fewest attempts first.
-
-### Placing calls
-
-From the dialer card you can see the contact's phone, email, extra spreadsheet fields, notes, and earlier call attempts. Choose any calling mode enabled for your organization:
-
-| Calling mode | Where | How it works |
-| --- | --- | --- |
-| **Cloud call** | Web and mobile | Rings your phone first, then connects the contact showing your business number. Recorded privately on the contact. |
-| **Bridge call** | Web and mobile | Places the call through a calling integration your organization has connected (such as MCube, Exotel or Smartflo). |
-| **AI call** | Web and mobile | Starts an AI voice call to the contact when AI calling is enabled on your plan. |
-| **SIM call** | Mobile app | Opens your phone's dialler directly. When you return to Marro, the disposition sheet opens so you can log the outcome in one tap. |
-
-<Note>
-On Android, caller ID lookup falls back to your calling lists when a number is not yet a lead, and SIM call duration syncs back to the contact automatically.
-</Note>
-
-### Logging dispositions and callbacks
-
-After each call, pick an outcome in one tap and add an optional note:
-
-- **No Answer** or **Busy** — stays in the retry queue.
-- **Call Back** — pick a date and time; the contact rises to the top of the queue when due.
-- **Not Interested**, **DNC**, or **Wrong Number** — closes the contact out of the active queue for this list.
-- **Interested** — marks the contact as interested and surfaces **Qualify as lead**.
-
-Turn **Auto-advance** on to move straight to the next contact after saving a disposition.
+- **Add contacts** uploads another file into the same list.
+- **Reassign** shares contacts out again; tick contacts first to reassign only those.
 
 ### Update a contact
 
-Every contact has an **Update** button, in the contacts table, in the dialer and in the mobile app. It opens the same **Log update** form you use for leads (**Settings → Call results**): call status, outcome, follow-up time, the outcome's fields and notes.
+Every contact has an **Update** button, in the contacts table and in the mobile app (tap the contact). It opens the same **Log update** form you use for leads (**Settings → Call results**): call status, outcome, follow-up time, the outcome's fields and notes.
 
 1. Pick the call status and outcome. An outcome that books a follow-up asks for the date and time.
 2. Fill in the outcome's fields and notes, then save.
@@ -96,7 +65,7 @@ After a good conversation, the confirmation offers **Qualify as lead** at the st
 
 ## Qualify as lead
 
-When a contact is worth a lead, choose **Qualify as lead** from the dialer, or **Qualify** in the contacts table.
+When a contact is worth a lead, choose **Qualify as lead** from its **⋯** menu, or from the confirmation after an update.
 
 1. Confirm the target **Pipeline**, **Stage**, **Source** and **Assigned to** (or link to the existing lead if the phone already matched one).
 2. Choose whether to run your normal `lead.created` automations (on by default; turn off if you want to add the lead quietly).
@@ -106,19 +75,19 @@ Qualifying the same contact twice is safe — Marro returns the lead it already 
 
 ## Manage lists and access
 
-From **Leads → Calling lists**, select a list to open it. Each row shows the list's source, how many contacts have been called under **Progress**, its **Status**, and how many became leads under **Qualified**. Every list shows by default; filter by **Active**, **Paused**, **Completed** or **Archived** to narrow it.
+From **Leads → Calling lists**, select a list to open it. Each row shows the list's source, how many contacts have an update under **Progress**, its **Status**, and how many became leads under **Qualified**. Every list shows by default; filter by **Active** or **Archived** to narrow it.
 
-To pause, resume or archive a list, use its **⋯** menu. To change several at once, tick them and choose **Pause**, **Resume** or **Archive** in the bar that appears.
+To archive a list, or restore an archived one, use its **⋯** menu. To change several at once, tick them and choose **Archive** or **Restore** in the bar that appears. An archived list keeps its contacts and history.
 
 To have the AI call everyone in a list, choose **Call with AI…** from its **⋯** menu, or tick several lists and choose it in the bar. Marro shows how many contacts it will call, with a few names, and who it leaves out: **Do not call**, **Not interested** and **Wrong number** contacts, contacts already **Qualified** as leads, and numbers repeated across the lists or that AI calls cannot reach. Archived lists are never called. Confirm you may contact them, and the calls start as lines become free, within calling hours. AI calls need the AI calls plan and permission to place AI calls.
 
-To message everyone in a list, choose **Send WhatsApp template…** or **Send email campaign…** from the same menu or bar. The broadcast or campaign composer opens with those lists as its audience, and you see who gets it before anything is sent. Contacts are treated as leads for the message, with the same exclusions as AI calls (a **Wrong number** contact can still get an email), one message per number or address, and the usual opt-out, unsubscribe and bounce checks. A contact only gets the message when every value in it fills from its own details: its name, its assigned person, or an uploaded column whose name matches a lead field. Anyone missing a value is skipped and listed with what was missing, so nobody gets a message with a gap or a stand-in word. A repeating WhatsApp broadcast or one sent at each person's local time needs a lead list. A paused list stays on the page with its new status, and nobody can dial it until you resume it. Inside a list you can tick contacts and reassign them.
+To message everyone in a list, choose **Send WhatsApp template…** or **Send email campaign…** from the same menu or bar. The broadcast or campaign composer opens with those lists as its audience, and you see who gets it before anything is sent. Contacts are treated as leads for the message, with the same exclusions as AI calls (a **Wrong number** contact can still get an email), one message per number or address, and the usual opt-out, unsubscribe and bounce checks. A contact only gets the message when every value in it fills from its own details: its name, its assigned person, or an uploaded column whose name matches a lead field. Anyone missing a value is skipped and listed with what was missing, so nobody gets a message with a gap or a stand-in word. A repeating WhatsApp broadcast or one sent at each person's local time needs a lead list.
 
 Calling lists use your existing lead permissions:
 
 | Task | Permission required |
 | --- | --- |
-| View lists and dial your assigned contacts | View own leads (`leads.view_own`) |
+| View lists and update your assigned contacts | View own leads (`leads.view_own`) |
 | View team, branch or all lists and contacts | View team / branch / all leads |
 | Upload a CSV or Excel file | Import leads (`leads.import`) |
 | Distribute or reassign contacts | Assign leads (`leads.assign`) |
@@ -144,7 +113,7 @@ You can check calling-list progress and run day-to-day updates from **Ask Marro*
 
   *"Qualify contact #42 in April Expo List as a lead in the Sales pipeline"*
 
-  *"Pause the March Renewal List"*
+  *"Archive the March Renewal List"*
 </Card>
 
 <Note>
