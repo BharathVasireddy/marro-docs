@@ -91,9 +91,23 @@ Open **Leads → Import** and upload a CSV of up to 10,000 rows. Name and phone 
   <Step title="Upload">Choose your file.</Step>
   <Step title="Map columns">Columns named like a field are matched for you. Change any match.</Step>
   <Step title="Preview">See the first rows as they will be imported.</Step>
-  <Step title="Check">Existing phone numbers are skipped, or tick **Update existing leads with new data**. Tick people under **Round-robin assignment** to share out leads with no owner.</Step>
+  <Step title="Check">Existing phone numbers are skipped, or tick **Update existing leads with new data**. Choose the **Lead source** and who gets new leads under **Assign to**.</Step>
   <Step title="Results">Shows how many were imported, updated and skipped.</Step>
 </Steps>
+
+### Who gets the new leads
+
+A person named in the file's owner column always gets that lead. For the rest, **Assign to** offers:
+
+- **Lead assignment rules** (the default): each lead goes to whoever your [assignment rules](/guides/lead-assignment) pick, as when a lead is added one at a time. Imported leads continue each rule's turns. A lead no rule matches is left unassigned. Before you import, Marro shows how many leads each person will get.
+- **In turns among people I pick**: one at a time, in the order you pick them. Your rules are not used.
+- **Leave unassigned.**
+
+A row that updates an existing lead keeps its owner, unless the file names another.
+
+### Sources
+
+Leads get the **Lead source** you choose, unless their row names one of your sources. To use a source you don't have yet, choose **Add a new source…** in the list. If the file names sources you don't have, Marro lists them: choose **Add them**, or those rows get the source you chose. Adding a source needs permission to manage settings; anyone else asks an admin.
 
 ## In the app
 
@@ -102,7 +116,7 @@ To import leads from your phone:
 1. On **Leads**, tap **⋯** and choose **Import leads**. You need permission to import.
 2. Pick a CSV or Excel file, up to 4 MB.
 3. Match each column to a lead field. Marro suggests the matches.
-4. Choose the **Pipeline** and **Lead source**, then **Check rows**.
+4. Tap **Check rows**, then choose the **Pipeline**, **Lead source** and **Assign to**, as on the web. **Add a new source** and **Add them** work the same way.
 5. Tap **Import**. The result shows what was added, updated and skipped.
 
 ## Possible duplicates
