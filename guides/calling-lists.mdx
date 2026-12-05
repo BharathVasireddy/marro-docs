@@ -93,6 +93,8 @@ From **Leads → Calling lists**, select a list to open it. Each row shows the l
 
 To archive a list, or restore an archived one, use its **⋯** menu. To change several at once, tick them and choose **Archive** or **Restore** in the bar that appears. An archived list keeps its contacts and history.
 
+To remove a list for good, choose **Delete list…** from its **⋯** menu, on the lists page or on the list itself. Marro shows how many contacts and call log entries go with it. Tick **Also delete the leads qualified from this list** to remove the leads its contacts became as well; leads a contact was only linked to are always kept. Type the list's name to confirm. A deleted list can't be restored, so choose **Archive instead** if you may need it again. Calls made to its contacts stay in your call history. Deleting a list is done on its page, not through Ask Marro.
+
 To have the AI call everyone in a list, choose **Call with AI…** from its **⋯** menu, or tick several lists and choose it in the bar. Marro shows how many contacts it will call, with a few names, and who it leaves out: **Do not call**, **Not interested** and **Wrong number** contacts, contacts already **Qualified** as leads, and numbers repeated across the lists or that AI calls cannot reach. Archived lists are never called. Confirm you may contact them, and the calls start as lines become free, within calling hours. AI calls need the AI calls plan and permission to place AI calls.
 
 To message everyone in a list, choose **Send WhatsApp template…** or **Send email campaign…** from the same menu or bar. The broadcast or campaign composer opens with those lists as its audience, and you see who gets it before anything is sent. Contacts are treated as leads for the message, with the same exclusions as AI calls (a **Wrong number** contact can still get an email), one message per number or address, and the usual opt-out, unsubscribe and bounce checks. A contact only gets the message when every value in it fills from its own details: its name, its assigned person, or an uploaded column whose name matches a lead field. Anyone missing a value is skipped and listed with what was missing, so nobody gets a message with a gap or a stand-in word. A repeating WhatsApp broadcast or one sent at each person's local time needs a lead list.
@@ -106,6 +108,7 @@ Calling lists use your existing lead permissions:
 | Upload a CSV or Excel file | Import leads (`leads.import`) |
 | Distribute or reassign contacts | Assign leads (`leads.assign`) |
 | Qualify a contact as a lead | Create leads (`leads.create`) |
+| Delete a list | Assign leads (`leads.assign`) and Delete leads (`leads.delete`) |
 | Place an AI call | AI calling enabled and `leads.ai_call` |
 | Send a WhatsApp template to lists | Broadcasts and `whatsapp.templates` |
 | Send an email campaign to lists | Email sequences and `campaigns.send` |
