@@ -31,7 +31,9 @@ Open **Leads → Calling lists** and choose **New list**, or **Add contacts** on
     If a workbook has more than one tab with contacts, choose the tab to upload. Hidden and empty tabs are left out. When every tab has a name and a phone column, choose **All tabs** to upload them together; a **Sheet** column keeps the tab each contact came from.
   </Step>
   <Step title="Columns">
-    Marro matches the columns by their headings. Check that **Name** (or **First name** and **Last name**) and **Phone** are right, and add **Email** and **Notes** if your file has them. Every other column is kept on the contact, unless you choose **Don't upload**. Your choices are remembered for files with the same headings.
+    Marro matches the columns by their headings. Check that **Name** (or **First name** and **Last name**) and **Phone** are right, and add **Email** and **Notes** if your file has them. Every other column is kept on the contact, unless you choose **Don't upload**.
+
+    You can also match a column to any of your [lead fields](/guides/custom-fields), such as **City**, **Date of birth** or a field your business added. A column whose heading is a field's name is matched for you. The value shows on the contact as before, and fills that field when the contact is qualified. Your choices are remembered for files with the same headings.
   </Step>
   <Step title="Check">
     Every row is checked before anything is added. You see how many are ready, and how many:
@@ -39,12 +41,13 @@ Open **Leads → Calling lists** and choose **New list**, or **Add contacts** on
     - **Need a fix**: no name, or a phone number that isn't valid. Correct them in place, or remove them; rows left unfixed are skipped.
     - **Repeated in the file**: only the first of each phone number is added.
     - **Already in this list**: skipped.
+    - **Values that don't fit their lead field**: a date that isn't a date, or an option the field doesn't have. Correct the value in place, or leave it: the contact is still added, and the value stays on it without filling the field.
     - **Already a lead**: choose **Skip them** *(recommended)*, **Add them with an "Already a lead" badge**, or **Add them, linked to the lead**, so qualifying the contact later updates that lead instead of creating a duplicate.
   </Step>
   <Step title="Settings">
     For a new list, give it a name (taken from the file name), an optional description, the **Default lead source**, and the pipeline and stage for qualified contacts. Then, under **Assign to**, choose:
 
-    - **Lead assignment rules** *(default)*: each contact goes to whoever your [assignment rules](/guides/lead-assignment) pick for a lead from the list's source (and its State and City columns, if it has them). Contacts no rule takes stay unassigned.
+    - **Lead assignment rules** *(default)*: each contact goes to whoever your [assignment rules](/guides/lead-assignment) pick for a lead from the list's source (and its State and City, from the fields you matched or from columns of that name, plus any other field your rules route on). Contacts no rule takes stay unassigned.
     - **In turns among people I pick**: one at a time across the people you pick.
     - **Equal blocks among people I pick**: the file in equal blocks, one per person.
     - **One person**: every contact to one person.
@@ -80,7 +83,7 @@ When a contact is worth a lead, choose **Qualify as lead** from its **⋯** menu
 
 1. Confirm the target **Pipeline**, **Stage**, **Source** and **Assigned to** (or link to the existing lead if the phone already matched one).
 2. Choose whether to run your normal `lead.created` automations (on by default; turn off if you want to add the lead quietly).
-3. Marro creates or links the lead, moves prior **Cloud**, **Bridge**, **AI** and **SIM** call history and notes onto the lead's timeline, and marks the contact as **Qualified**.
+3. Marro creates or links the lead and fills its fields from the columns you matched to lead fields. A new lead gets every value; a lead you link to keeps the values it already has and gets only the empty ones. Marro then moves prior **Cloud**, **Bridge**, **AI** and **SIM** call history and notes onto the lead's timeline, and marks the contact as **Qualified**.
 
 Qualifying the same contact twice is safe — Marro returns the lead it already made without creating a duplicate.
 
