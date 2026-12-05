@@ -255,6 +255,7 @@
           {
             "group": "Calls",
             "pages": [
+              "guides/calling-lists",
               "guides/cloud-calls",
               "guides/who-answers",
               "guides/call-numbers",

@@ -1,0 +1,130 @@
+---
+title: "Calling lists"
+description: "Upload bulk outreach spreadsheets, dial through contacts on web or mobile without cluttering New Leads, and promote qualified contacts into your sales pipeline."
+---
+
+import { Flow } from "/snippets/flow.jsx";
+
+A **calling list** is a dedicated outreach workspace for cold or bulk contact lists — event sign-ups, partner rosters, renewals, or purchased lists. Contacts stay out of **New Leads** until a team member qualifies them and chooses **Promote to Lead**.
+
+<Flow steps={["Upload CSV or Excel", "Distribute to reps", "Power-dial & log outcomes", "Promote to Lead"]} />
+
+Because calling lists are separate from leads:
+
+- Importing a spreadsheet never creates leads or inflates lead counts.
+- `lead.created` and `lead.assigned` automations do not fire on upload.
+- Inbound response-time (SLA) and lead conversion reports stay accurate.
+- Assigned team members receive one summary notification for the list instead of an alert for every row.
+
+Open **Leads → Calling lists** on the web, or **Menu → Calling lists** in the mobile app.
+
+## Upload a list
+
+<Steps>
+  <Step title="Start a new list">
+    Open **Leads → Calling lists** and choose **New list**. Give the list a name, an optional description, and default promotion settings (pipeline, stage and source).
+  </Step>
+  <Step title="Choose your file and map columns">
+    Upload a `.csv` or `.xlsx` file (up to 10,000 rows). Map **Name** and **Phone** (required), optional **Email** and **Notes**, and any extra columns you want reps to see while calling (shown as contact details in the dialer).
+  </Step>
+  <Step title="Choose how to handle existing leads">
+    Marro removes duplicate phone numbers within the same list automatically. For numbers that already match an active lead, choose:
+
+    - **Skip existing leads** *(default)* — leave those numbers out of the calling list.
+    - **Flag & import** — add the contact and show an **Already a lead** badge with a link to the existing lead.
+    - **Link & import** — add the contact and link to that existing lead if promoted later, instead of creating a duplicate.
+  </Step>
+  <Step title="Distribute contacts to your team">
+    Choose how imported contacts are assigned:
+
+    - **Unassigned pool** — contacts stay open for reps to claim as they dial.
+    - **Single person** — assign every row to one team member.
+    - **Round-robin** — assign rows evenly in turn across selected reps.
+    - **Equal split** — assign contiguous equal blocks to each selected rep.
+  </Step>
+</Steps>
+
+Rows with a blank or invalid phone number are skipped and listed in the import summary so you can review them.
+
+## Work a list with the power-dialer
+
+Open any list to see its contacts, filter by disposition or assignee, bulk-reassign contacts, or choose **Start dialling** to enter the focused power-dialer.
+
+### Queue order
+
+Both web and mobile step through your contacts in the same order:
+
+1. **Due callbacks** — contacts scheduled for a callback whose time has arrived, oldest first.
+2. **Pending** — unworked contacts.
+3. **Retries** — contacts marked **No Answer** or **Busy**, fewest attempts first.
+
+### Placing calls
+
+From the dialer card you can see the contact's phone, email, extra spreadsheet fields, notes, and earlier call attempts. Choose any calling mode enabled for your organization:
+
+| Calling mode | Where | How it works |
+| --- | --- | --- |
+| **Cloud call** | Web and mobile | Rings your phone first, then connects the contact showing your business number. Recorded privately on the contact. |
+| **Bridge call** | Web and mobile | Places the call through a calling integration your organization has connected (such as MCube, Exotel or Smartflo). |
+| **AI call** | Web and mobile | Starts an AI voice call to the contact when AI calling is enabled on your plan. |
+| **SIM call** | Mobile app | Opens your phone's dialler directly. When you return to Marro, the disposition sheet opens so you can log the outcome in one tap. |
+
+<Note>
+On Android, caller ID lookup falls back to your calling lists when a number is not yet a lead, and SIM call duration syncs back to the contact automatically.
+</Note>
+
+### Logging dispositions and callbacks
+
+After each call, pick an outcome in one tap and add an optional note:
+
+- **No Answer** or **Busy** — stays in the retry queue.
+- **Call Back** — pick a date and time; the contact rises to the top of the queue when due.
+- **Not Interested**, **DNC**, or **Wrong Number** — closes the contact out of the active queue for this list.
+- **Interested** — marks the contact as qualified and surfaces **Promote to Lead**.
+
+Turn **Auto-advance** on to move straight to the next contact after saving a disposition.
+
+## Promote to Lead
+
+When a contact is qualified, choose **Promote to Lead** from the dialer or the contacts table.
+
+1. Confirm the target **Pipeline**, **Stage**, **Source** and **Assigned to** (or link to the existing lead if the phone already matched one).
+2. Choose whether to run your normal `lead.created` automations (on by default; turn off if you want to add the lead quietly).
+3. Marro creates or links the lead, moves prior **Cloud**, **Bridge**, **AI** and **SIM** call history and notes onto the lead's timeline, and marks the contact as **Promoted**.
+
+Promoting the same contact twice is safe — Marro returns the already-promoted lead without creating a duplicate.
+
+## Manage lists and access
+
+From **Leads → Calling lists**, you can track each list's progress (**Remaining**, **Called**, **Connected**, **Promoted**), filter by **Active**, **Paused**, or **Archived**, bulk-reassign contacts, pause or resume dialling, or archive finished lists.
+
+Calling lists use your existing lead permissions:
+
+| Task | Permission required |
+| --- | --- |
+| View lists and dial your assigned contacts | View own leads (`leads.view_own`) |
+| View team, branch or all lists and contacts | View team / branch / all leads |
+| Upload a CSV or Excel file | Import leads (`leads.import`) |
+| Distribute or reassign contacts | Assign leads (`leads.assign`) |
+| Promote a contact to a lead | Create leads (`leads.create`) |
+| Place an AI call | AI calling enabled and `leads.ai_call` |
+
+## Ask Marro and WhatsApp
+
+You can check calling-list progress and run day-to-day updates from **Ask Marro** or staff WhatsApp, subject to the same permissions as the web app. Every change asks for your approval first.
+
+<Card title="Try asking" icon="message-circle">
+  *"Show active calling lists and how many contacts are left in April Expo List"*
+
+  *"Reassign the pending contacts in April Expo List evenly between Priya and Arjun"*
+
+  *"Log a callback for tomorrow at 11am on contact #42 in April Expo List"*
+
+  *"Promote contact #42 in April Expo List to the Sales pipeline"*
+
+  *"Pause the March Renewal List"*
+</Card>
+
+<Note>
+Uploading a CSV or Excel file requires the web upload screen at **Leads → Calling lists**.
+</Note>
