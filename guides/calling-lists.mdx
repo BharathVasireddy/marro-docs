@@ -7,7 +7,7 @@ import { Flow } from "/snippets/flow.jsx";
 
 A **calling list** is a dedicated outreach workspace for cold or bulk contact lists — event sign-ups, partner rosters, renewals, or purchased lists. Contacts stay out of **New Leads** until a team member chooses **Qualify as lead**.
 
-<Flow steps={["Upload CSV or Excel", "Distribute to reps", "Update each contact", "Qualify as lead"]} />
+<Flow steps={["Upload Excel, CSV or pasted rows", "Check and fix", "Distribute to reps", "Update each contact", "Qualify as lead"]} />
 
 Because calling lists are separate from leads:
 
@@ -20,32 +20,40 @@ Open **Leads → Calling lists** on the web, or **Menu → Calling lists** in th
 
 ## Upload a list
 
-<Steps>
-  <Step title="Start a new list">
-    Open **Leads → Calling lists** and choose **New list**. Give the list a name, an optional description, and the pipeline, stage and source for qualified contacts.
-  </Step>
-  <Step title="Choose your file and map columns">
-    Upload a `.csv` or `.xlsx` file (up to 10,000 rows). Map **Name** and **Phone** (required), optional **Email** and **Notes**, and any extra columns you want to keep (each becomes a column in the contacts table).
-  </Step>
-  <Step title="Choose how to handle existing leads">
-    Marro removes duplicate phone numbers within the same list automatically. For numbers that already match an active lead, choose:
+Open **Leads → Calling lists** and choose **New list**, or **Add contacts** on a list you have. The upload goes step by step, and nothing is added until the last step.
 
-    - **Skip existing leads** *(default)* — leave those numbers out of the calling list.
-    - **Flag & import** — add the contact and show an **Already a lead** badge with a link to the existing lead.
-    - **Link & import** — add the contact and link to that existing lead if qualified later, instead of creating a duplicate.
+<Steps>
+  <Step title="File">
+    Drop or choose an Excel (`.xlsx`) or CSV file, up to 10,000 rows and 4 MB, with headings in the first row. You can also choose **Paste rows** and paste straight from Excel or Google Sheets. **Download a sample file** shows the columns the upload understands.
+
+    If a workbook has more than one tab with contacts, choose the tab to upload. Hidden and empty tabs are left out. When the tabs have the same columns (a tab per city, say), choose **All tabs** to upload them together; a **Sheet** column keeps the tab each contact came from.
   </Step>
-  <Step title="Choose who gets the contacts">
-    Under **Assign to**, choose:
+  <Step title="Columns">
+    Marro matches the columns by their headings. Check that **Name** (or **First name** and **Last name**) and **Phone** are right, and add **Email** and **Notes** if your file has them. Every other column is kept on the contact, unless you choose **Don't upload**. Your choices are remembered for files with the same headings.
+  </Step>
+  <Step title="Check">
+    Every row is checked before anything is added. You see how many are ready, and how many:
+
+    - **Need a fix**: no name, or a phone number that isn't valid. Correct them in place, or remove them; rows left unfixed are skipped.
+    - **Repeated in the file**: only the first of each phone number is added.
+    - **Already in this list**: skipped.
+    - **Already a lead**: choose **Skip them** *(recommended)*, **Add them with an "Already a lead" badge**, or **Add them, linked to the lead**, so qualifying the contact later updates that lead instead of creating a duplicate.
+  </Step>
+  <Step title="Settings">
+    For a new list, give it a name (taken from the file name), an optional description, the **Default lead source**, and the pipeline and stage for qualified contacts. Then, under **Assign to**, choose:
 
     - **Lead assignment rules** *(default)*: each contact goes to whoever your [assignment rules](/guides/lead-assignment) pick for a lead from the list's source (and its State and City columns, if it has them). Contacts no rule takes stay unassigned.
     - **In turns among people I pick**: one at a time across the people you pick.
     - **Equal blocks among people I pick**: the file in equal blocks, one per person.
     - **One person**: every contact to one person.
     - **Leave unassigned**: until you reassign them.
+
+    You see how many contacts each person gets before you upload. Each person gets one notification when the upload finishes.
+  </Step>
+  <Step title="Done">
+    Choose **Upload**, and keep the window open while the contacts are added. The summary shows what was added and what was skipped and why; **Download skipped rows** gives you a file to fix and upload again. Choose **Open list** to start working it.
   </Step>
 </Steps>
-
-Rows with a blank or invalid phone number are skipped and listed in the import summary so you can review them.
 
 ## Work a list
 
