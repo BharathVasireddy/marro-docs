@@ -95,15 +95,14 @@ Every contact has an **Update** button: in the contacts table, at the top of the
 2. Fill in the outcome's fields and notes, then save.
 3. The contact's status follows the outcome: **Interested**, **Call Back**, **Not Interested**, **DNC**, **No Answer**, **Busy** or **Wrong Number**. The answers stay on the contact and move to the lead when you qualify it.
 
-After a good conversation, the confirmation offers **Qualify as lead** at the stage that outcome uses for leads. The language handoff is not offered for contacts: qualify the contact first.
-
 ## Qualify as lead
 
-When a contact is worth a lead, choose **Update** on its row, log the outcome, and choose **Qualify as lead** in the confirmation. A contact whose phone already belongs to a lead shows **Already a lead**; choose it to open that lead.
+On the web or in the app, select an outcome in **Update**. If it marks the contact **Interested** or **Call Back** and uses an active pipeline stage, people with **Create leads** permission see **Qualify as lead** in the form.
 
-1. Confirm the target **Pipeline**, **Stage**, **Source** and **Assigned to** (or link to the existing lead if the phone already matched one).
-2. Choose whether to run your normal `lead.created` automations (on by default; turn off if you want to add the lead quietly).
-3. Marro creates or links the lead and fills its fields from the columns you matched to lead fields. A new lead gets every value; a lead you link to keeps the values it already has and gets only the empty ones. Marro then moves prior **Cloud**, **Bridge**, **AI** and **SIM** call history and notes onto the lead's timeline, and marks the contact as **Qualified**.
+- Choose **Qualify as lead** to save the update and qualify the contact at the outcome’s stage.
+- Choose the usual save button to record the outcome and keep the contact in the calling list.
+
+When you qualify a contact, Marro marks it **Qualified** and adds its call history and notes to the lead’s timeline. Matched upload columns fill the lead’s fields. If Marro links to an existing lead, it keeps the values already on that lead.
 
 Qualifying the same contact twice is safe — Marro returns the lead it already made without creating a duplicate.
 
