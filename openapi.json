@@ -5644,7 +5644,7 @@
                     "maxLength": 254
                   },
                   "source": {
-                    "description": "The source’s name, e.g. \"Website\" (the default) or \"Google Ads\". It must be one of the organization’s active sources (matched ignoring case; list them with GET /api/v1/lead-sources). Any other name is recorded as \"Website\", so a website key cannot fill the organization’s source list.",
+                    "description": "The source’s name, e.g. \"Website\" (the default) or \"Google Ads\". It must be one of the organization’s active sources (matched ignoring case, and a renamed source still answers to its earlier names; list them with GET /api/v1/lead-sources). Any other name is recorded as \"Website\", so a website key cannot fill the organization’s source list.",
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 60
