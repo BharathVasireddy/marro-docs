@@ -21,8 +21,24 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 | HR | Approval needed, Request decided, Check-in reminder |
 | Appointments | Appointment booked or moved, Appointment starting |
 | Automations | Automation failed |
+| Billing | Low wallet balance |
+
+**Follow-up due** also goes as a push to the person whose follow-up it is. **Low wallet balance** is a push to admins when the message wallet falls below ₹500 (or the same level in your wallet's currency). It goes once, and again only after money is added and the balance drops below the level again.
 
 When an automation fails, an email goes to the person who made it, at most once a day for each automation.
+
+## Buttons on push notifications
+
+Some pushes have buttons, so you can act without opening the record first. The app opens, does it, and shows the result.
+
+| Push | Buttons |
+| --- | --- |
+| Approval needed | **Approve**, **Reject** (type a reason). On iPhone, unlock first |
+| Follow-up due | **Call**, **Remind in 1 hour** |
+| New message from a lead | **Reply** (type your answer). Only if you can use the inbox; not for email |
+| Low wallet balance | **Add money** |
+
+If it can't be done, for example the request was already decided, the record opens with the reason.
 
 ## Missed calls
 
