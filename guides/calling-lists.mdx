@@ -45,7 +45,7 @@ Open **Leads → Calling lists** and choose **New list**, or **Add contacts** on
     - **Already a lead**: choose **Skip them** *(recommended)*, **Add them with an "Already a lead" badge**, or **Add them, linked to the lead**, so qualifying the contact later updates that lead instead of creating a duplicate.
   </Step>
   <Step title="Settings">
-    For a new list, give it a name (taken from the file name) and a **Lead source**. If the source isn't there yet, choose **Add a new source…** to make it on the spot (needs Manage settings). **Add a description** and the pipeline and stage for qualified contacts (**Change**) are optional. Then, under **Assign to**, choose:
+    For a new list, give it a name (taken from the file name) and a **Lead source**. If the source isn't there yet, choose **Add a new source…** to make it on the spot (needs Manage settings). A name you already have, in any case, picks that source instead of making a second one. **Add a description** and the pipeline and stage for qualified contacts (**Change**) are optional. Then, under **Assign to**, choose:
 
     - **Lead assignment rules** *(default)*: each contact goes to whoever your [assignment rules](/guides/lead-assignment) pick for a lead from the list's source (and its State and City, from the fields you matched or from columns of that name, plus any other field your rules route on). Contacts no rule takes stay unassigned.
     - **In turns among people I pick**: one at a time across the people you pick.
@@ -53,9 +53,10 @@ Open **Leads → Calling lists** and choose **New list**, or **Add contacts** on
     - **One person**: every contact to one person.
     - **Leave unassigned**: until you reassign them.
 
-    For the two "people I pick" choices, choose a [team](/guides/teams) to pick all its active members at once, in the team's order; choose it again to take them off. You can still add or remove people one by one.
-
-    Before you upload, **Who gets what** shows how many contacts each person gets and how many no rule matches. Rules usually match on lead source, so pick the list's source when you use them. Each person gets one notification when the upload finishes.
+    For the two "people I pick" choices, choose a [team](/guides/teams) to pick all its active members at once, in the team's order; choose it again to take them off. You can still add or remove people one by one. Then choose **Review**.
+  </Step>
+  <Step title="Review">
+    Nothing has been added yet. Check the list's name, source and pipeline, the file, and how contacts are assigned; how many will be added and how many are skipped and why; and **Who gets what**: how many contacts each person gets and how many no rule matches. Rules usually match on lead source, so go **Back** and pick the list's source when you use them. Each person gets one notification when the upload finishes.
   </Step>
   <Step title="Done">
     Choose **Upload**, and keep the window open while the contacts are added. The summary shows what was added and what was skipped and why; **Download skipped rows** gives you a file to fix and upload again. Choose **Open list** to start working it.
@@ -65,6 +66,8 @@ Open **Leads → Calling lists** and choose **New list**, or **Add contacts** on
 ## Work a list
 
 Open a list to see its contacts as a table: name, phone, up to three of the columns you kept (those whose values differ between contacts), owner and disposition. Above it, cards show the contacts, those not updated yet, callbacks due and those qualified; choose a card to filter by it. Filter by disposition, owner, **Due callbacks** or **Already a lead**. On a phone the list shows as cards, like the leads page: search beside a **Filters** button, the counts as a row of pills to tap, and a call button on each contact; **Reassign** is in the **⋯** menu.
+
+Choose a contact's name to open its page, laid out like a lead's: **Call**, **WhatsApp** and **Update** at the top, then its status, owner, notes, phone and email, every column of your upload in full, and its call history. A contact that became a lead opens the lead instead.
 
 - **Add contacts** uploads another file into the same list.
 - **Reassign** shares contacts out again; tick contacts first to reassign only those. Teams work here too.
@@ -86,7 +89,7 @@ The first call you make in the mobile app asks how to call, and later calls, fro
 
 ### Update a contact
 
-Every contact has an **Update** button, in the contacts table and in the mobile app (tap the contact). It opens the same **Log update** form you use for leads (**Settings → Call results**): call status, outcome, follow-up time, the outcome's fields and notes.
+Every contact has an **Update** button: in the contacts table, at the top of the contact's page, and in the mobile app (tap the contact, then **Update**). It opens the same **Log update** form you use for leads (**Settings → Call results**): call status, outcome, follow-up time, the outcome's fields and notes.
 
 1. Pick the call status and outcome. An outcome that books a follow-up asks for the date and time.
 2. Fill in the outcome's fields and notes, then save.
@@ -108,7 +111,7 @@ Qualifying the same contact twice is safe — Marro returns the lead it already 
 
 From **Leads → Calling lists**, select a list to open it. Each row shows the list's source, how many contacts have an update under **Progress**, its **Status**, and how many became leads under **Qualified**. Every list shows by default; filter by **Active** or **Archived** to narrow it.
 
-To change a list's name, description, lead source, or the pipeline and stage its qualified contacts become leads in, open the list and choose **Edit list** from its **⋯** menu. It needs permission to assign leads, and an archived list can't be edited.
+To change a list's name, description, lead source, or the pipeline and stage its qualified contacts become leads in, choose **Edit list** from the list's **⋯** menu, on its row or on the list itself. It needs permission to assign leads, and an archived list can't be edited. If the source isn't there yet, choose **Add a new source…** there too (needs Manage settings).
 
 To archive a list, or restore an archived one, use its **⋯** menu. To change several at once, tick them and choose **Archive** or **Restore** in the bar that appears. An archived list keeps its contacts and history.
 
@@ -138,8 +141,9 @@ In the mobile app, open **Menu → Calling lists**.
 
 1. Tap **+** to make a list. Choose a CSV or Excel file, or, with Ask Marro on, **Photos**, **Take photos** or **PDFs**: Marro reads the names, phones and emails, and you check every row first.
 2. Match the columns (the app remembers your choices for files with the same headings), then check the rows: fix or remove the ones that need a fix, correct values that don't fit their lead field, and choose what happens to contacts who are already leads.
-3. Name the list, pick its lead source, choose **Assign to** and see **Who gets what**, then tap **Add**. Keep the screen open until it finishes.
-4. Open a list and tap **⋯** for **Upload contacts**, **Reassign contacts**, **Edit list**, **Call with AI**, **Archive list** (or **Restore list**) and **Delete list…**, each shown only if you're allowed it.
+3. Name the list, pick its lead source and choose **Assign to**, then tap **Review** to see what will be added, what is skipped and **Who gets what** before you tap **Add**. Keep the screen open until it finishes.
+4. Open a list to see its contacts. Swipe a contact right to call or left to WhatsApp, as on the leads list. Tap a contact to open its page: the same layout as a lead's, with **Call**, **WhatsApp** and **Update**, every column of your upload, and its calls.
+5. Tap **⋯** for **Upload contacts**, **Reassign contacts**, **Edit list**, **Call with AI**, **Archive list** (or **Restore list**) and **Delete list…**, each shown only if you're allowed it.
 
 Sending a WhatsApp template or an email campaign to a list, and downloading skipped rows, are on the web.
 
