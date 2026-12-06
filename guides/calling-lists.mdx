@@ -108,6 +108,8 @@ Qualifying the same contact twice is safe — Marro returns the lead it already 
 
 From **Leads → Calling lists**, select a list to open it. Each row shows the list's source, how many contacts have an update under **Progress**, its **Status**, and how many became leads under **Qualified**. Every list shows by default; filter by **Active** or **Archived** to narrow it.
 
+To change a list's name, description, lead source, or the pipeline and stage its qualified contacts become leads in, open the list and choose **Edit list** from its **⋯** menu. It needs permission to assign leads, and an archived list can't be edited.
+
 To archive a list, or restore an archived one, use its **⋯** menu. To change several at once, tick them and choose **Archive** or **Restore** in the bar that appears. An archived list keeps its contacts and history.
 
 To remove a list for good, choose **Delete list…** from its **⋯** menu, on the lists page or on the list itself. Marro shows how many contacts and call log entries go with it. Tick **Also delete the leads qualified from this list** to remove the leads its contacts became as well; leads a contact was only linked to are always kept. Type the list's name to confirm. A deleted list can't be restored, so choose **Archive instead** if you may need it again. Calls made to its contacts stay in your call history. Deleting a list is done on its page, on the web or in the mobile app, not through Ask Marro.
@@ -123,7 +125,7 @@ Calling lists use your existing lead permissions:
 | View lists and update your assigned contacts | View own leads (`leads.view_own`) |
 | View team, branch or all lists and contacts | View team / branch / all leads |
 | Upload a CSV or Excel file | Import leads (`leads.import`) |
-| Distribute or reassign contacts | Assign leads (`leads.assign`) |
+| Distribute or reassign contacts, edit a list | Assign leads (`leads.assign`) |
 | Qualify a contact as a lead | Create leads (`leads.create`) |
 | Delete a list | Assign leads (`leads.assign`) and Delete leads (`leads.delete`) |
 | Place an AI call | AI calling enabled and `leads.ai_call` |
