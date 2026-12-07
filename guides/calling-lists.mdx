@@ -97,12 +97,13 @@ Every contact has an **Update** button: in the contacts table, at the top of the
 
 ## Qualify as lead
 
-On the web or in the app, select an outcome in **Update**. If it marks the contact **Interested** or **Call Back** and uses an active pipeline stage, people with **Create leads** permission see **Qualify as lead** in the form.
+Each outcome in **Settings → Call results** can choose how calling-list contacts behave when that outcome is saved:
 
-- Choose **Qualify as lead** to save the update and qualify the contact at the outcome’s stage.
-- Choose the usual save button to record the outcome and keep the contact in the calling list.
+- **Stay on calling list** (`never`): records the update and keeps the contact in the calling list.
+- **Offer "Qualify as lead"** (`offer`): people with **Create leads** permission see both the usual save button and **Qualify as lead** in **Update** (the default for **Interested** and **Call Back** outcomes that use an active pipeline stage).
+- **Auto-qualify into Leads** (`auto`): saving the update (**Save & qualify as lead**) automatically creates or links the lead for people with **Create leads** permission, at the outcome's stage (or the list's default stage if the outcome keeps the stage unchanged).
 
-When you qualify a contact, Marro marks it **Qualified** and adds its call history and notes to the lead’s timeline. Matched upload columns fill the lead’s fields. If Marro links to an existing lead, it keeps the values already on that lead.
+When a contact is qualified, Marro marks it **Qualified** and adds its call history and notes to the lead’s timeline. Matched upload columns fill the lead’s fields. If Marro links to an existing lead, it keeps the values already on that lead.
 
 Qualifying the same contact twice is safe — Marro returns the lead it already made without creating a duplicate.
 
