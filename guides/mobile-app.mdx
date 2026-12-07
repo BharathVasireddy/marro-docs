@@ -194,7 +194,7 @@ Tap **Call** on a lead, or swipe its card right, and choose how to call. You see
 
 | Choice | What happens |
 | --- | --- |
-| **Call from this phone** | Your own SIM and dialler. Not logged or recorded by Marro |
+| **Call from this phone** | Your own SIM and dialler. On Android with call-log sync or iPhone when returning to Marro, matched lead calls and uploaded SIM recordings appear on the timeline |
 | **Cloud call** | Your phone rings, then the lead, who sees your business number. Logged and recorded |
 | **Bridge call · MCube** (or your provider) | The same, through the calling service your organization connected. The lead's other numbers are listed below it |
 | **AI call** | The AI agent calls the lead. The call opens with the conversation as it happens, **End call** to stop it |
@@ -212,7 +212,7 @@ A lead with more than one number (an alternate or parent number, or any phone fi
 | Open a call | Its result, who made, answered or started it, the number and dialled number, its recording, **Call back** and **Open lead**. An AI call opens its **Recording & transcript** |
 | **Listen to recording** | Plays the audio when it is available |
 | **Share or download** | Sends the call's recording (MP3) to another app, or saves it to Files on iPhone or to the phone's storage on Android |
-| **Lead → Activity** | A Cloud call, Bridge call or AI call with a recording has **Listen**, **Share** and, for an answered AI call, **Transcript**, which opens the call with everything that was said |
+| **Lead → Activity** | Any Cloud call, Bridge call, AI call, or SIM call with an uploaded recording has **Listen**, **Share**, and (when Agents are enabled) **Transcript** and AI analysis |
 | **Transcribe recording** | For calls through MCube or another calling integration, if your organization has it |
 | Android from Marro's page | Can show which lead is calling before you answer |
 
@@ -222,13 +222,27 @@ On Android 11 or later, open **Settings → Caller ID**. The header says **Defau
 
 On builds with incoming caller cards, tap **Preview caller card** in the header. Allow **Show details over calls** if prompted. A sample appears with the same side margins and vertical position as the incoming caller card. Drag the card up or down to move it. Tap **×** to close it.
 
-After an eligible call ends on an unlocked phone, a floating card appears over your previous screen. The recorded source appears beside the caller’s name. The badge beside the phone number shows the CRM stage or calling-list status. The badge uses the same colour as the corresponding badge in the mobile CRM. Tap **Update** to fill in your organisation’s Update form on the card. Choose the call status and outcome, complete the fields that appear, and tap **Save update**. Eligible calling-list outcomes also offer **Qualify as lead**. Tap **Open lead** or **Open contact** if you want to view the record in Marro.
+After an eligible call ends on an unlocked phone, a floating card appears over your previous screen. The recorded source appears beside the caller’s name. The badge beside the phone number shows the CRM stage or calling-list status. The badge uses the same colour as the corresponding badge in the mobile CRM. Tap **Update** to fill in your organisation’s Update form on the card, **WhatsApp** to message the caller, or **Open lead** / **Open contact** to view the record in Marro. Choose the call status and outcome, complete the fields that appear, and tap **Save update**. Eligible calling-list outcomes also offer **Qualify as lead**.
+
+On Google Play builds where overlay cards are unavailable, Marro posts a silent incoming-call notification with the lead’s details and a **WhatsApp** shortcut whenever notification permission is enabled.
 
 For an unmatched number, the card shows the phone number in its green header and offers **Create new lead** and **Add to existing lead** according to your permissions. Create opens the lead form on the card with the call number locked in the **Phone** field. Use **Alternate phone** to enter another number when that field is available. Add lets you search by name or phone, select the matching lead, and confirm the number as a secondary phone. Both actions save from the card. The close button dismisses an unsaved card.
 
 The card saves directly to your CRM and shows success when the server confirms the change. If the phone loses its connection, keep the card open. Reconnect and retry a lead update when prompted. If a calling-list update says the save could not be confirmed, check the contact’s history before logging it again. Closing an unsaved card discards its entries. Marro needs a connection and a current sign-in to find the record. If several records match or you cannot access the match, Marro leaves the call screen alone. Android decides which calls it sends to its caller ID app. Force-stopping Marro in Android Settings suspends it until you open it again.
 
 On builds that include call-log access, **Log calls automatically** checks phone numbers against leads you can access. Open the lead’s **Activity** tab to see matched calls. An incoming call you picked up appears as **Answered incoming call**. An unanswered or declined incoming call appears as **Missed call**. Personal calls to other numbers stay out of your CRM call history. Tap the **ⓘ** beside the short privacy notice to see what Marro checks and saves. To enable sync, tap **Log calls automatically**, read the disclosure, then tap **Agree and continue**. Android asks for **Call logs** access. If you decline, you can try again from the same row. If Android stops showing the prompt, tap **Open app info**, then **Permissions → Call logs → Allow**. Returning to Marro refreshes the setting.
+
+On dual-SIM Android phones with call-log sync turned on, **Work SIM** lets you restrict automatic call logging to a single SIM card instead of both SIMs.
+
+Under **Call recordings → Call recording folder**, choose your phone’s call recordings folder (supported by built-in recorders on Samsung, Xiaomi MIUI, OnePlus/OPPO, Vivo, and Motorola). Whenever a synced SIM call finishes, Marro matches the audio file by phone number, timestamp, and duration and uploads it privately to the CRM so it can be played back and transcribed. If your phone uses Google Dialer or another app without a shared recordings folder, share any recording directly to **Marro** via the Android share sheet and attach it to a call on a lead.
+
+### Phone calls and Caller ID on iPhone
+
+Open **Settings → Caller ID** on iPhone to manage SIM calling features:
+
+1. **Caller ID**: Tap **Open iPhone Settings** (or go to **Phone → Call Blocking & Identification**), turn **Marro** on, and tap **Sync leads to Caller ID** to keep up to 500 accessible leads identified offline during incoming calls.
+2. **Active call continuity**: Dialing a lead or calling-list contact via **This phone** starts a Live Activity on your Lock Screen and Dynamic Island, tracks call timing, logs finished calls back to the lead’s timeline when you return to Marro, and opens **Log update** right away.
+3. **Call reminders**: If you stay away from Marro after hanging up, a local notification nudges you to log the update and clears automatically if you return first.
 
 ## Notifications
 
