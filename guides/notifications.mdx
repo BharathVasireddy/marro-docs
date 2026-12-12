@@ -20,12 +20,20 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 | Tasks | Task assigned, Task moved, Task completed, Mentioned in a comment |
 | HR | Approval needed, Request decided, Check-in reminder |
 | Appointments | Appointment booked or moved, Appointment starting |
+| Agents | Agent could not finish, Suggestions waiting |
 | Automations | Automation failed |
 | Billing | Low wallet balance |
 
 **Follow-up due** also goes as a push to the person whose follow-up it is. **Low wallet balance** is a push to admins when the message wallet falls below ₹500 (or the same level in your wallet's currency). It goes once, and again only after money is added and the balance drops below the level again.
 
-When an automation fails, an email goes to the person who made it, at most once a day for each automation.
+These come by email:
+
+| Alert | When | To |
+| --- | --- | --- |
+| **Automation failed** | A run or a step failed, or an AI call could not be placed. At most once a day for each automation | The person who made it, else the admins |
+| **Agent could not finish** | An agent gave up after trying again. At most once a day for each agent | The person who made it, else the admins |
+| **AI credits used up** | Your agents stopped because the AI credits and the wallet are empty. At most once a day. Switched with **Agent could not finish** | The admins |
+| **Suggestions waiting** | At 9 am, when an agent's suggestion has waited 1, 3, 7 or 13 days | The person it waits for, else the admins |
 
 ## Buttons on push notifications
 

@@ -119,6 +119,7 @@ Each runs once per lead each time it comes round, from when you switch it on, an
 - An agent that keeps calling starts its calls from here and needs no instructions.
 - If the agent is off, or agents are paused, the step is skipped. The step and the run history say so.
 - An agent a step uses can't be deleted until you choose another one in that step.
+- Once a lead has written, whether that started the automation or ended a wait, the agent can't look up other customers or business reports.
 - An automation that starts from an email needs an agent that answers email.
 
 **Steps you made before** you could pick an agent keep working as they did. Press **Edit limits** in the step to see what it may do, or pick an agent to use that agent's abilities.
@@ -161,7 +162,16 @@ flowchart LR
 ```
 
 - **Answered**: picked up, 10 seconds or more with words spoken.
-- **Not answered**: rang out, cut short, not placed (calling off, or not a +91 number), or not ended after 2 hours.
+- **Not answered**: rang out, cut short, not placed, or not ended after 2 hours.
+
+| The call can't be placed because | Then |
+| --- | --- |
+| It is before 9 am or after 9 pm | It waits for 9 am |
+| Your numbers reached their limit for today, the wallet is empty, or calling is paused | It tries again the next day, up to 3 times |
+| Too many calls were asked for in an hour | It tries again after an hour, up to 3 times |
+| The number is outside your calling country, or calling is off | It goes on as **Not answered** |
+
+If they message, book, speak to your team, or are converted or lost while it waits, it doesn't call. If it never could call, you get the **Automation failed** email.
 
 Finish the sentence **Call them with AI…**. Under **More options**, add **Anything else for this call**, or switch off **Only call in working hours**. With it on (default), a lead who arrives outside **Settings → HR** hours is called next working day. The call is paid like any AI call and shows in **Calls**. Calls never start more AI calls. Try the ready-made **New lead: AI call in 5 minutes, WhatsApp if no answer**.
 
@@ -194,6 +204,7 @@ Any step that does something can have an **If it fails** way on and **Try again 
 | Run result | Means |
 | --- | --- |
 | **Done** / **Done with a failed step** | Finished, with or without a failure |
+| **Done, a step needs a look** | Finished, but a step could not do its job, such as an AI call that could not be placed |
 | **Skipped a step** | With the reason, such as no phone number or opted out |
 | **Failed** / **Waiting** | Stopped, or paused in a journey |
 | **No change needed** | Nothing to change; not counted as skipped |
