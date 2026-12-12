@@ -97,9 +97,31 @@ Each runs once per lead each time it comes round, from when you switch it on, an
   <Card title="Connect out" icon="plug">**Add a row to a Google Sheet**, **Add the lead to a list**, **Send to a web address**, **Call an API**</Card>
 </CardGroup>
 
-- **Agent decides** reads the lead and takes the next step within your [agent permissions](/guides/agents#choose-what-they-may-do). Its ways on are **Acted** and **Did nothing**.
+- **Agent decides** hands the lead to one of your agents. See [Hand a lead to an agent](#hand-a-lead-to-an-agent).
 - **Send to a web address** signs each request with an `X-CRM-Signature` header. **Call an API** keeps the answer for later steps.
 - Emails can name an invoice or quote (for example `{{invoice.link}}`, `{{quote.total}}`): choose from **Insert field**.
+
+## Hand a lead to an agent
+
+<Frame>
+  <img src="/images/automations/agent-step.png" alt="The Agent decides step: the agent picked, what it does on its own and asks first, and the instructions for this step" />
+</Frame>
+
+<Steps>
+  <Step title="Add Agent decides">Admins only.</Step>
+  <Step title="Pick the Agent">Under it is what that agent does on its own, what it asks you first, and what else starts it. **Add agent** opens in a new tab.</Step>
+  <Step title="Add Instructions for this step">Optional. The agent already knows its own job.</Step>
+</Steps>
+
+- The agent works within [its own abilities](/guides/agents#what-they-may-do), the same as everywhere else.
+- Its ways on are **Acted** and **Did nothing**.
+- For an agent that works only here, open it, press **All settings**, and set **When it works** to **Only when an automation hands it a lead**.
+- An agent that keeps calling starts its calls from here and needs no instructions.
+- If the agent is off, or agents are paused, the step is skipped. The step and the run history say so.
+- An agent a step uses can't be deleted until you choose another one in that step.
+- An automation that starts from an email needs an agent that answers email.
+
+**Steps you made before** you could pick an agent keep working as they did. Press **Edit limits** in the step to see what it may do, or pick an agent to use that agent's abilities.
 
 ## Customers and records
 
