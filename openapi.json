@@ -8826,7 +8826,8 @@
                             "type": "string",
                             "enum": [
                               "ai",
-                              "hr"
+                              "hr",
+                              "education"
                             ]
                           },
                           "name": {
