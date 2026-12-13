@@ -36,10 +36,27 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 
 - People who can't open the record are left out. If someone never could, Marro names them when you save. The person who made the change is left out too. Up to 50 people can be chosen.
 - If everyone chosen has left, the usual person gets the alert again.
-- WhatsApp to the people you add may wait until WhatsApp approves the message. Until then they get the alert's other channels.
+- WhatsApp to the people you add may wait until WhatsApp approves Marro's message. Until then they get the alert's other channels. Your own template doesn't wait.
 - Alerts about one person, such as **Mentioned in a comment** or the HR alerts, show a name but no button: they always go to that person.
 
 To tell people only for some leads or stages, use **Notify someone** in an [automation](/guides/automations).
+
+## Use your own WhatsApp message
+
+Alerts go by WhatsApp with Marro's message, from Marro's number. If your own WhatsApp number is connected, you can send one of your approved templates instead. See [WhatsApp templates](/guides/whatsapp-templates) to make one.
+
+1. Under **WhatsApp message**, press **Marro's message** beside the alert.
+2. Under **Message**, choose one of your templates. Press **Refresh** if a new one is missing.
+3. For each blank, such as `{{1}}`, choose what goes there, for example **Lead name** or **Due**. Or choose **Your own words…**
+4. Check the **Preview**, then press **Save**.
+
+- Only approved **Utility** templates whose blanks are in the text are listed.
+- It goes from your number to everyone who gets the alert. WhatsApp charges you for each one.
+- If the template can't be used, for example its number is disconnected, Marro's message goes instead and the page says why.
+- If you edit the template later, open it here, check the blanks and save again. Marro's message goes until you do.
+- If the last one failed, the page says so. Open **Messages sent** to see why.
+
+## Alerts by email
 
 These alerts come by email. **To** is who gets them until you choose others:
 
@@ -92,6 +109,8 @@ The **Calls** section also decides what a missed call sets off:
   *"Turn off email alerts for Lead converted for everyone"*
 
   *"Send New lead assigned alerts to the Sales team as well"*
+
+  *"Use our new_lead template for New lead assigned alerts"*
 
   Marro changes the setting for the whole organization, and says so.
 </Card>
