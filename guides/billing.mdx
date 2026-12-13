@@ -5,7 +5,7 @@ description: "Choose a plan, see what renews when, and manage your subscription 
 
 import { Flow } from "/snippets/flow.jsx";
 
-Your subscription lives in **Settings → Subscription**. Only administrators see it.
+Open **Settings → Plan and modules → Subscription**. Only administrators see it.
 
 <Flow steps={["14-day trial", "Choose a plan", "Pay", "Renews automatically"]} />
 
@@ -18,10 +18,14 @@ The trial banner shows your remaining days and end date. Use **Upgrade** to choo
 | Length | **14 days** |
 | Modules | CRM, automations, reports, HR and the AI assistant (every module except the Inbox, broadcasts and calling — Cloud calls, call flows and AI calls — which activate on a paid plan) |
 | AI | ₹200 of credits, no payment method needed. If used up, AI pauses unless your INR wallet has funds |
-| Choosing a plan | Never shortens the trial. The first payment is taken when it ends |
+| Choosing a plan | In India, pay for the first billing cycle at checkout, including any selected package. Your purchased plan replaces the trial features immediately after payment. Unused trial time extends the first cycle. In Australia the first payment waits until the trial ends. |
 | If it ends with no plan | Modules pause. **Nothing is deleted** |
 
 ## Plans
+
+Check the subscription status and billing dates at the top of the page. In **Compare plans** or **Change plan**, select **Monthly**, **Quarterly** or **Annual** to compare monthly rates. For a discounted cycle, the regular monthly rate is crossed out beside the lower monthly rate. The full amount billed and savings appear below. Savings compare the selected period with the same number of monthly payments. Select **Compare features** to see which modules each plan includes.
+
+Choose a plan to open **Checkout** in a focused view. Each CRM plan shows its monthly equivalent for the selected billing cycle. The order summary shows the full cycle total. When a longer cycle saves money, the crossed-out total shows what the same users and packages would cost on monthly billing. Under **Number of users**, use **−** or **+** to adjust the count or type it directly. Check the total and select **Review order**. For a new industry package, start in [Packages](/guides/packages). Plan checkout shows the selected plan and any applicable existing add-ons. Confirm the terms before completing payment. **Usage and limits** shows active users, automations and other allowances.
 
 Current prices are on [marro.si/pricing](https://www.marro.si/pricing), the same list checkout sells from. If it shows **Pricing temporarily unavailable**, email hello@marro.si.
 
@@ -59,36 +63,38 @@ One currency per organization, set from its country, with no switch after purcha
 ## Choose a plan
 
 <Steps>
-  <Step title="Open Subscription">**Settings → Subscription**, then **Choose a plan**.</Step>
-  <Step title="Pick a plan and period">**Monthly**, **quarterly** or **annual**.</Step>
-  <Step title="Apply a promo code (optional)">If you have a promo code, enter it and choose **Apply** to see the discounted breakdown before paying.</Step>
-  <Step title="Review the price">Marro shows plan, period, users, add-ons, any discount, tax, modules, limits and the total each period.</Step>
+  <Step title="Open Subscription">**Settings → Plan and modules → Subscription**, then **Choose a plan**.</Step>
+  <Step title="Choose a plan and billing cycle">Select a plan and choose Monthly, Quarterly or Annual. Savings compare the same users and selected package with monthly billing before tax and promo codes.</Step>
+  <Step title="Set the number of users">Use the plus and minus buttons or enter a number. The minimum covers all active users. Extra users above your plan allowance may change the total. Buying seats does not create accounts.</Step>
+  <Step title="Apply a promo code (optional)">Select **Add promo code**, enter your code and choose **Review order**. During review, you can also select **Add promo code**, enter a code and choose **Apply**.</Step>
+  <Step title="Review the price">Check the plan, billing cycle, users, selected packages, discounts, tax and total. **Edit order** takes you back to your selections.</Step>
   <Step title="Accept and continue">Complete payment authorisation in your browser. Your bank may ask for a one-time approval.</Step>
 </Steps>
 
-The reviewed price is valid for 15 minutes. If it expires, choose **Refresh price**. Nothing is charged at a price you didn't see. The page says **Confirming your payment** until it is confirmed, then the plan's modules switch on. Later periods are charged automatically, and each charge is listed under **Payments** on the same page.
+Review the selected users, charges, first payment and renewal amount before accepting. The reviewed price is valid for 15 minutes. The countdown shows how much time remains. If it expires, choose **Refresh price**. Nothing is charged at a price you didn't see. The page says **Confirming your payment** until it is confirmed, then the plan's modules switch on. Later periods are charged automatically, and each charge is listed under **Payments** on the same page.
 
-## Your terms stay put
+## Subscription terms
 
-What you bought is recorded with your subscription. A new price list applies only to new subscriptions: nobody is moved automatically.
+Select **View plan details** on your subscription card to see your agreed pricing, features and limits. A new price list applies only to new subscriptions: nobody is moved automatically.
 
 | Button | What it does |
 | --- | --- |
-| **Review new terms** | Compares newer terms for your plan with yours, line by line. Moving is your choice |
+| **Review new terms** | Shows the new price and renewal date before you decide |
 | **Review new add-on terms** | Moves only that add-on. An add-on keeps its own terms otherwise |
 
-## Extra users
+## Extra users and add-ons
 
-| | |
-| --- | --- |
-| Never counted | Partners, customer-portal users, deactivated users |
-| **Update billed users** | Appears when the active count differs from the billed count, with the price difference |
-| Increase | Starts now |
-| Reduction | Starts at renewal |
+On an eligible active INR subscription, open **Manage add-ons** and choose **Add seats** or **Manage seats**. Enter the total number of seats, including everyone who already has access. This reserves capacity. Invite colleagues separately under Team. Partners, customer portal users and deactivated users do not count.
+
+When capacity packs are available, choose the amount shown beside Automations, Custom objects or Partner logins. Each pack adds 10 active automations, 5 custom objects or 10 partner logins respectively. Choose **Manage packs** to change the total number of packs. Enter zero to remove all packs of that kind. A pack requires the feature on your plan. To add credit for usage, choose **Top up wallet**.
+
+Select **Review changes** to check what is due now and what you will pay at renewal. Extra capacity follows your plan’s billing cycle. Increases start after payment. Reductions take effect at renewal. Switching to another plan replaces packs with that plan’s limits. Finish any pending payment before making another change.
+
+Where **Update billed users** appears, it matches the billed count to active users. Contact Marro for changes to a manually managed subscription.
 
 ## Change plan or period
 
-Choose **Change plan** and review the new terms beside your current ones before anything changes.
+Under **Change plan**, select a billing cycle and a plan. Review the amount due today and the renewal breakdown before confirming.
 
 | Change | When it starts |
 | --- | --- |
@@ -97,7 +103,7 @@ Choose **Change plan** and review the new terms beside your current ones before 
 
 When a lower plan starts, modules it doesn't include switch off. Their data is kept. Automations above the new limit keep running, but you can't switch on more.
 
-**Prorated changes:** the review shows the unused-time difference, today's total, when it starts and the next amount. For example, a ₹1,000 increase halfway through a month costs ₹500. Razorpay needs a new mandate: authorise it, then pay the adjustment link (valid 16 minutes). Your current features continue until it is captured. Use **Check status** if confirmation is pending, and don't create another mandate to get past it. **Cancel renewal** is available from an open change.
+**Prorated changes** charge only the difference for the remaining time. For example, a ₹1,000 increase halfway through a month costs ₹500. For an Indian upgrade, review today’s charge and the new renewal amount, then choose **Pay & approve AutoPay**. One checkout covers both. Your current plan stays active until payment is confirmed. Choose **Check status** if you’re waiting for confirmation. Avoid paying again. Older changes may still have a separate payment link.
 
 ## If a payment fails
 
@@ -110,23 +116,25 @@ flowchart LR
 
 Razorpay retries on its own. Choose **Update payment method** to approve a new mandate or card. **Nothing is deleted**: paying brings everything back.
 
-Marro also tells you. The organisation's owner gets an email, and a WhatsApp message if their number is saved, saying the payment did not go through. Both open **Settings → Subscription**, where you can update the payment method.
+Marro also tells you. The organisation's owner gets an email, and a WhatsApp message if their number is saved, saying the payment did not go through. Both open **Settings → Plan and modules → Subscription**, where you can update the payment method.
 
 When paid access ends after a cancellation or an overdue renewal, the workspace owner can receive one WhatsApp notice from Marro. It goes out after access ends and opens **Subscription** so the owner can check the account status. This notice is separate from trial reminders.
+
+Under **Payment history**, choose **Receipt** to preview a subscription payment or **PDF** to download the Marro payment receipt. The receipt confirms payment and does not serve as a tax invoice.
 
 ## Cancel and refunds
 
 <Steps>
   <Step title="Cancel">Choose the red **Cancel subscription** button.</Step>
-  <Step title="Review">Check the end date and no-refund policy, then **Continue to confirmation**.</Step>
-  <Step title="Confirm">Type **CANCEL** and select **Cancel subscription**.</Step>
+  <Step title="Review">Check the end date in the confirmation dialog. Select **Keep subscription** to leave the plan unchanged.</Step>
+  <Step title="Confirm">Select **Cancel subscription** in the dialog to stop renewal.</Step>
 </Steps>
 
 | | |
 | --- | --- |
 | After cancelling | The plan stays on until the end of the period you paid for, and nothing is deleted |
 | Undo | Write to hello@marro.si before the period ends |
-| During a trial | Cancelling stops the first payment |
+| Before a scheduled first payment | Cancelling stops that payment. If you already paid upfront, cancellation stops renewal and keeps access through the paid end date. |
 | Refunds | Fees already paid are not refunded, and there are no part-period refunds |
 | Price changes | At least 30 days' notice, and your price holds until the first renewal after that |
 
@@ -137,7 +145,7 @@ Enter a promo code while you [choose a plan](#choose-a-plan). The price then sho
 - **New subscriptions only:** A promo code, or a discount Marro sets up for your organisation, applies when you start a subscription. It cannot be added to a subscription that is already running, and changing your plan ignores promo codes.
 - **One discount at a time:** Discounts do not stack.
 - **Before tax:** The discount comes off the plan, extra users and add-ons before GST/VAT.
-- **How long it lasts:** In rupees, a discount lasts for the whole subscription. In other currencies it can also last for a set number of billing cycles; **Settings → Subscription** shows the cycles left and the renewal amount, and the standard price returns by itself.
+- **How long it lasts:** In rupees, a discount lasts for the whole subscription. In other currencies it can also last for a set number of billing cycles; **Settings → Plan and modules → Subscription** shows the cycles left and the renewal amount, and the standard price returns by itself.
 - **Plan and user changes:** Adding or removing users recalculates the discount. If a new plan or billing period is not covered by your discount, the preview says so before you confirm, and the discount ends when the change takes effect.
 - **Codes that cannot be used:** Every code that cannot be used gets the same message, and up to 10 codes can be tried in an hour.
 - **No free subscriptions by code:** A discount cannot make the price zero. Marro assigns free plans directly.
@@ -176,7 +184,7 @@ The WhatsApp messages state facts about your account. They never promote anythin
 
 | If Marro assigned your plan | |
 | --- | --- |
-| **Settings → Subscription** shows | The plan and its end date (**Until** or **Ended**), or **Set by Marro** when it has none |
+| **Settings → Plan and modules → Subscription** shows | The plan and its end date (**Until** or **Ended**), or **Set by Marro** when it has none |
 | To renew | When the plan has an end date and online payment is open, **Renew monthly** renews the same plan, paid monthly. Save your payment method at least a day before it ends. Otherwise, contact Marro |
 | When access ends | Nothing is deleted. **Renew monthly** turns it back on once the payment is confirmed |
 
