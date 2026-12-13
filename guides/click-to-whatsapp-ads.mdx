@@ -17,17 +17,38 @@ Ads shown in WhatsApp Status carry no click ID, so their results can't be sent t
 
 ## Reports → Ads
 
-For the period you pick, each ad shows:
+Every Meta ad is here, whether it opens a WhatsApp, Messenger or Instagram chat or a [lead form](/guides/lead-ad-attribution). For the period you pick, each ad shows:
 
 | Column | Meaning |
 | --- | --- |
-| Chats started | A lead counts under the ad of its first click-to-WhatsApp chat |
-| Stage | Where those leads are |
+| Leads | A lead counts under its first ad in the period |
+| Where they are now | The stage of those leads |
 | Won | How many are won |
-| Events sent | Events sent to Meta |
-| Cost per chat, cost per win | Only if you entered spend |
+| Sent to Meta | Events sent to Meta |
+| Spend, per lead, per win | If spend is read from Meta or entered, for people who see every lead |
 
-To see costs, an administrator who sees every lead enters a month's spend per ad under the table (the ad ID is under each headline). Marro does not read spend from Meta.
+An ad that spent money and brought no lead is listed too.
+
+## Read spend from Meta
+
+An administrator who sees every lead can connect the ad account, so nobody types spend.
+
+<Steps>
+  <Step title="Log in">
+    In **Reports → Ads → Ad spend from Meta**, press **Log in with Facebook**. Allow the ad account, and keep the Pages already ticked so their leads and messages keep arriving.
+  </Step>
+  <Step title="Choose the ad account">
+    Pick it and press **Save**. Marro reads about the last 90 days, then updates every hour. **Read now** updates it at once.
+  </Step>
+</Steps>
+
+- The ad account must be in the same currency as your reports. Marro does not convert amounts.
+- Days follow the ad account's time zone, as in Ads Manager.
+- If Meta stops accepting the login, the reason shows here: press **Log in again**. The last figures stay.
+- **Stop** deletes the saved login. Spend already read stays in your reports.
+- Marro only reads your ads. It never creates or changes one.
+
+Without an ad account, enter a month's spend per ad under the table. The ad ID is under each name.
 
 ## Send results to Meta
 
