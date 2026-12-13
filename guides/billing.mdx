@@ -5,7 +5,7 @@ description: "Choose a plan, see what renews when, and manage your subscription 
 
 import { Flow } from "/snippets/flow.jsx";
 
-Your subscription lives in **Settings → Subscription**. Only administrators see it.
+Open **Settings → Plan and modules → Subscription**. Only administrators see it.
 
 <Flow steps={["14-day trial", "Choose a plan", "Pay", "Renews automatically"]} />
 
@@ -22,6 +22,10 @@ The trial banner shows your remaining days and end date. Use **Upgrade** to choo
 | If it ends with no plan | Modules pause. **Nothing is deleted** |
 
 ## Plans
+
+Check the subscription status and billing dates at the top of the page. In **Compare plans** or **Change plan**, select **Monthly**, **Quarterly** or **Annual** to compare prices for the full billing cycle. Savings compare the selected period with the same number of monthly payments.
+
+Choose a plan to open **Checkout** in a focused view. Select the plan and billing cycle, enter **Number of users**, check the total and select **Review order**. For a new industry package, start in [Packages](/guides/packages). Plan checkout shows the selected plan and any applicable existing add-ons. Confirm the terms before completing payment. **Usage and limits** shows active users, automations and other allowances.
 
 Current prices are on [marro.si/pricing](https://www.marro.si/pricing), the same list checkout sells from. If it shows **Pricing temporarily unavailable**, email hello@marro.si.
 
@@ -59,16 +63,17 @@ One currency per organization, set from its country, with no switch after purcha
 ## Choose a plan
 
 <Steps>
-  <Step title="Open Subscription">**Settings → Subscription**, then **Choose a plan**.</Step>
-  <Step title="Pick a plan and period">**Monthly**, **quarterly** or **annual**.</Step>
-  <Step title="Apply a promo code (optional)">If you have a promo code, enter it and choose **Apply** to see the discounted breakdown before paying.</Step>
-  <Step title="Review the price">Marro shows plan, period, users, add-ons, any discount, tax, modules, limits and the total each period.</Step>
+  <Step title="Open Subscription">**Settings → Plan and modules → Subscription**, then **Choose a plan**.</Step>
+  <Step title="Choose a plan and billing cycle">Select a plan and choose Monthly, Quarterly or Annual. Savings compare the same users and selected package with monthly billing before tax and promo codes.</Step>
+  <Step title="Set the number of users">Use the plus and minus buttons or enter a number. The minimum covers all active users. Extra users above your plan allowance may change the total. Buying seats does not create accounts.</Step>
+  <Step title="Apply a promo code (optional)">Select **Add promo code**, enter your code and choose **Review order**. You can also enter a code and choose **Apply** during review.</Step>
+  <Step title="Review the price">Check the plan, billing cycle, users, selected packages, discounts, tax, limits and total. **Edit order** takes you back to your selections.</Step>
   <Step title="Accept and continue">Complete payment authorisation in your browser. Your bank may ask for a one-time approval.</Step>
 </Steps>
 
 The reviewed price is valid for 15 minutes. If it expires, choose **Refresh price**. Nothing is charged at a price you didn't see. The page says **Confirming your payment** until it is confirmed, then the plan's modules switch on. Later periods are charged automatically, and each charge is listed under **Payments** on the same page.
 
-## Your terms stay put
+## Subscription terms
 
 What you bought is recorded with your subscription. A new price list applies only to new subscriptions: nobody is moved automatically.
 
@@ -110,7 +115,7 @@ flowchart LR
 
 Razorpay retries on its own. Choose **Update payment method** to approve a new mandate or card. **Nothing is deleted**: paying brings everything back.
 
-Marro also tells you. The organisation's owner gets an email, and a WhatsApp message if their number is saved, saying the payment did not go through. Both open **Settings → Subscription**, where you can update the payment method.
+Marro also tells you. The organisation's owner gets an email, and a WhatsApp message if their number is saved, saying the payment did not go through. Both open **Settings → Plan and modules → Subscription**, where you can update the payment method.
 
 When paid access ends after a cancellation or an overdue renewal, the workspace owner can receive one WhatsApp notice from Marro. It goes out after access ends and opens **Subscription** so the owner can check the account status. This notice is separate from trial reminders.
 
@@ -137,7 +142,7 @@ Enter a promo code while you [choose a plan](#choose-a-plan). The price then sho
 - **New subscriptions only:** A promo code, or a discount Marro sets up for your organisation, applies when you start a subscription. It cannot be added to a subscription that is already running, and changing your plan ignores promo codes.
 - **One discount at a time:** Discounts do not stack.
 - **Before tax:** The discount comes off the plan, extra users and add-ons before GST/VAT.
-- **How long it lasts:** In rupees, a discount lasts for the whole subscription. In other currencies it can also last for a set number of billing cycles; **Settings → Subscription** shows the cycles left and the renewal amount, and the standard price returns by itself.
+- **How long it lasts:** In rupees, a discount lasts for the whole subscription. In other currencies it can also last for a set number of billing cycles; **Settings → Plan and modules → Subscription** shows the cycles left and the renewal amount, and the standard price returns by itself.
 - **Plan and user changes:** Adding or removing users recalculates the discount. If a new plan or billing period is not covered by your discount, the preview says so before you confirm, and the discount ends when the change takes effect.
 - **Codes that cannot be used:** Every code that cannot be used gets the same message, and up to 10 codes can be tried in an hour.
 - **No free subscriptions by code:** A discount cannot make the price zero. Marro assigns free plans directly.
@@ -176,7 +181,7 @@ The WhatsApp messages state facts about your account. They never promote anythin
 
 | If Marro assigned your plan | |
 | --- | --- |
-| **Settings → Subscription** shows | The plan and its end date (**Until** or **Ended**), or **Set by Marro** when it has none |
+| **Settings → Plan and modules → Subscription** shows | The plan and its end date (**Until** or **Ended**), or **Set by Marro** when it has none |
 | To renew | When the plan has an end date and online payment is open, **Renew monthly** renews the same plan, paid monthly. Save your payment method at least a day before it ends. Otherwise, contact Marro |
 | When access ends | Nothing is deleted. **Renew monthly** turns it back on once the payment is confirmed |
 
