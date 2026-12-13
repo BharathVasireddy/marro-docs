@@ -26,7 +26,22 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 
 **Follow-up due** also goes as a push to the person whose follow-up it is. **Low wallet balance** is a push to admins when the message wallet falls below ₹500 (or the same level in your wallet's currency). It goes once, and again only after money is added and the balance drops below the level again.
 
-These come by email:
+## Who gets each alert
+
+**Who gets it** shows who hears each alert. Usually that is the lead's owner or the person assigned.
+
+1. Press the names beside an alert.
+2. Keep or untick the usual person, then choose **People**, **Teams** or **Roles**.
+3. Press **Save**.
+
+- People who can't open the record are left out. If someone never could, Marro names them when you save. The person who made the change is left out too. Up to 50 people can be chosen.
+- If everyone chosen has left, the usual person gets the alert again.
+- WhatsApp to the people you add may wait until WhatsApp approves the message. Until then they get the alert's other channels.
+- Alerts about one person, such as **Mentioned in a comment** or the HR alerts, show a name but no button: they always go to that person.
+
+To tell people only for some leads or stages, use **Notify someone** in an [automation](/guides/automations).
+
+These alerts come by email. **To** is who gets them until you choose others:
 
 | Alert | When | To |
 | --- | --- | --- |
@@ -75,6 +90,8 @@ The **Calls** section also decides what a missed call sets off:
   *"After a missed call, add a follow-up to call back"*
 
   *"Turn off email alerts for Lead converted for everyone"*
+
+  *"Send New lead assigned alerts to the Sales team as well"*
 
   Marro changes the setting for the whole organization, and says so.
 </Card>
