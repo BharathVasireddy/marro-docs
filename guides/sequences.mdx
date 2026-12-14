@@ -7,12 +7,14 @@ import { Flow } from "/snippets/flow.jsx";
 
 Open **Automations → Sequences** on the web. An administrator can build a follow-up for new leads, for leads entering a stage, or for people they enrol manually.
 
+For email-only follow-ups from a connected mailbox, use [Email sequences](/guides/email-sequences). Use Automations for a shared timeline across channels.
+
 ## Build a sequence
 
 1. Choose **New sequence**, give it a name and choose **Enrol leads**. For a signup campaign, select **When a lead enters a stage** and choose the stage your signup process uses.
 2. Choose an optional goal under **Stop at**. Won and lost stages always stop a new campaign. Leave **Stop on reply** enabled to hand the conversation to your team.
-3. Add an email, a wait, a WhatsApp template or an owner task. Use the arrows to reorder steps. **Run when** checks the condition at that step and skips it if the condition is false. For example, follow up after two days only if no appointment was booked.
-4. Set quiet hours and the message limit. **Save draft** keeps the sequence paused. Review the steps and confirm **Activate** separately.
+3. Add an email, a wait, a WhatsApp template or an owner task. Choose **Edit** on a timeline step to change its content, reorder it or remove it. **Done** closes the editor. Save the sequence to keep changes. WhatsApp requires an approved marketing template. **Run when** checks the condition at that step and skips it if the condition is false. For example, follow up after two days only if no appointment was booked.
+4. Choose **Settings** beside Timeline to set quiet hours and the daily message limit. **Save draft** keeps the sequence paused. Review the steps and confirm **Activate** separately.
 5. Automatic enrolment starts with future events. A lead enters automatically only once per sequence. Leads you import count as new leads, so pause the sequence first if it should not contact an imported list. For manual enrolment, search for a lead on the active sequence, choose **Enrol lead** and confirm. The first step may run immediately.
 
 <Flow steps={["WhatsApp message", "Wait 2 days", "Email", "Follow-up for the owner"]} />
