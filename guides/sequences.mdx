@@ -13,7 +13,7 @@ Open **Automations → Sequences** on the web. An administrator can build a foll
 2. Choose an optional goal under **Stop at**. Won and lost stages always stop a new campaign. Leave **Stop on reply** enabled to hand the conversation to your team.
 3. Add an email, a wait, a WhatsApp template or an owner task. Use the arrows to reorder steps. **Run when** checks the condition at that step and skips it if the condition is false. For example, follow up after two days only if no appointment was booked.
 4. Set quiet hours and the message limit. **Save draft** keeps the sequence paused. Review the steps and confirm **Activate** separately.
-5. Automatic enrolment starts with future events. A lead enters automatically only once per sequence. For manual enrolment, search for a lead on the active sequence, choose **Enrol lead** and confirm. The first step may run immediately.
+5. Automatic enrolment starts with future events. A lead enters automatically only once per sequence. Leads you import count as new leads, so pause the sequence first if it should not contact an imported list. For manual enrolment, search for a lead on the active sequence, choose **Enrol lead** and confirm. The first step may run immediately.
 
 <Flow steps={["WhatsApp message", "Wait 2 days", "Email", "Follow-up for the owner"]} />
 
