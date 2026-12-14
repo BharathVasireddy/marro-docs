@@ -35,7 +35,7 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 | Tasks | Task assigned, Task moved, Task completed, Mentioned in a comment |
 | HR | Approval needed, Request decided, Check-in reminder |
 | Appointments | Appointment booked or moved, Appointment starting |
-| Agents | Agent could not finish, Suggestions waiting |
+| Agents | Agent could not finish, Message from an agent, Suggestions waiting |
 | Automations | Automation failed |
 | Billing | Low wallet balance |
 
@@ -52,7 +52,7 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 - People who can't open the record are left out. If someone never could, Marro names them when you save. The person who made the change is left out too. Up to 50 people can be chosen.
 - If everyone chosen has left, the usual person gets the alert again.
 - WhatsApp to the people you add may wait until WhatsApp approves Marro's message. Until then they get the alert's other channels. Your own template doesn't wait.
-- Alerts about one person, such as **Mentioned in a comment** or the HR alerts, show a name but no button: they always go to that person.
+- Alerts about one person, such as **Mentioned in a comment**, **Message from an agent** or the HR alerts, show a name but no button: they always go to that person.
 
 To tell people only for some leads or stages, use **Notify someone** in an [automation](/guides/automations).
 
@@ -127,7 +127,7 @@ If nobody is assigned, the admins hear. It is on by push and WhatsApp; tick **Em
 | **Calls the AI answers** | Also tell them about incoming calls. Off by default |
 | **When to send** | After each call, or one summary a day at the time you choose |
 
-- What the lead said comes from the **Call reviewer** in [AI → Agents](/guides/agents). While it is off, people hear only that the lead answered and for how long.
+- What the lead said comes from the **Call quality** agent in [AI → Agents](/guides/agents). While it is off, people hear only that the lead answered and for how long.
 - Many calls close together come as one message.
 - A booking is mentioned only when the appointment is saved in Marro.
 - One agent can have its own choice: see [After its calls](/guides/agents#after-its-calls). Someone your automation already told about a call is not told again.

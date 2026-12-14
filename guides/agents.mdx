@@ -23,13 +23,14 @@ No agent is on by default. Until you add one, the page opens with the box to add
 | **Needs you** | Suggestions to approve, and questions your agents could not answer. Hidden when there are none |
 | **Your team** | Every agent, and what it got done today or in the last 7 days. One that is off or paused is asleep |
 | **Marro noticed** | Leads nobody is looking after, with a way to hand them over |
+| **What agents say** | Whether agents say they are an AI, and whether calls are recorded. [Choose both](#what-agents-say) |
 | **For every agent** | **Pause agents**, which stops them all at once |
 
 Your team also has the [Voice agent](/guides/voice-agent), which talks on calls, and **Ask Marro**, your team's own assistant. Press one to change it. While the voice agent is off, **Set up** opens calling verification.
 
 A suggested chat reply closes after 2 days if nobody decides, and any other suggestion after 14 days. You get a [reminder by email](/guides/notifications#alerts-by-module) first.
 
-Customers' messages on WhatsApp, Instagram, Messenger and website chat are all answered by one agent, the **Chat receptionist**.
+Customers' messages on WhatsApp, Instagram, Messenger and website chat are answered by the **Chat agent**. You can add [more agents for chats](#several-agents-for-chats), for example one for complaints.
 
 ## Add an agent
 
@@ -51,12 +52,12 @@ Planning uses your AI allowance. If another agent already does the same thing, t
 
 | Job | What it does |
 | --- | --- |
-| **First caller** | Calls every new lead within minutes with AI, and calls again until they answer. Sends a WhatsApp after the first missed call. If they never answer, the owner gets a follow-up |
-| **Chat receptionist** | Answers on WhatsApp, Instagram, Messenger and website chat, day and night, and hands over to a person when it should |
-| **Email assistant** | Reads new lead emails and drafts threaded replies for review |
-| **Follow-up coordinator** | Sets the next step after every call, chat and note |
-| **Document collector** | At the stage you choose, asks for documents through the portal and chases them |
-| **Call reviewer** | Reads every recorded call and saves what was said |
+| **New lead caller** | Calls every new lead within minutes with AI, and calls again until they answer. Sends a WhatsApp after the first missed call. If they never answer, the owner gets a follow-up |
+| **Chat agent** | Answers on WhatsApp, Instagram, Messenger and website chat, day and night, and hands over to a person when it should |
+| **Email replies** | Reads new lead emails and drafts threaded replies for review |
+| **Follow-ups** | Sets the next step after every call, chat and note |
+| **Documents** | At the stage you choose, asks for documents through the portal and chases them |
+| **Call quality** | Reads every recorded call and saves what was said |
 
 One that is not in your plan, or needs something set up first, says so. **Set up** goes there.
 
@@ -116,16 +117,51 @@ When a customer asks something your [business knowledge](/guides/business-knowle
 | **Its job** | Brief it in plain words, as you would a new team member |
 | **When it works** | The trigger: a new lead, a chat message, after a call, chat or note, a recording, a stage, a document, a booking or a payment |
 | **Calling** | **Keep calling until they answer**, how many times, and [what people hear after its calls](#after-its-calls) |
+| **What it says** | For agents that talk to customers: whether it says it is an AI, and whether its calls are recorded. It starts the [same as the business](#what-agents-say) |
 | **What it may do** | Abilities, in groups, each ticked and set to **Ask me first** or **On its own**. One that can't be ticked says why |
 | **Most it may do in a day** | Optional. 50 actions a day unless you change it; 500 for agents that answer chats or email |
 
 An agent never does more than its owner could. Past eight abilities, Marro suggests splitting the agent in two.
 
+## What agents say
+
+You decide whether your agents say they are an AI, and whether calls are recorded. An administrator changes it.
+
+<Steps>
+  <Step title="Open What agents say">It is at the end of **AI → Agents**.</Step>
+  <Step title="Start by saying it is an AI">On: calls and chats open with it. Off: the agent greets and gets to the point.</Step>
+  <Step title="If a customer asks">**Say it is an AI**, or **Offer a person instead**.</Step>
+  <Step title="Recording calls">**Record and tell them**, **Record without telling them**, or **Do not record**.</Step>
+</Steps>
+
+Each choice saves at once and applies to new calls and chats. One agent can have its own choice: **All settings**, then **What it says**.
+
+- An agent never claims to be a person, whatever you choose.
+- **Record without telling them** is shown only where it is offered, today in India. The first time, an administrator confirms that it is allowed where your customers are. If a caller asks, the agent says the call is recorded.
+- With **Do not record**, the call shows **Not recorded**. What was said is still written down and summarised.
+
+## Several agents for chats
+
+Add a second agent when different customers need different answers, for example one for admissions and one for complaints.
+
+<Steps>
+  <Step title="Add an agent that answers chats">Press **Add agent** and say its job, for example *"Answer complaints in chats and hand refunds to a person."*</Step>
+  <Step title="Say which customers it is for">In its **All settings**, under **Which customers is it for?** One line is enough: *"Complaints and refunds"*.</Step>
+  <Step title="Give it a number or channel">Optional. Under **Always answers on**, tick a WhatsApp number, Instagram account or website chat. Each one belongs to one agent.</Step>
+  <Step title="Switch it on">The Chat agent must be on too.</Step>
+</Steps>
+
+- Marro reads the first message and picks the agent whose job fits. If it isn't sure, the Chat agent answers.
+- The same agent stays with the customer. If they ask about something else, it can pass the chat on, twice a day at most.
+- Each message gets one answer, and the daily reply limit counts all your agents together.
+- To choose yourself, open the chat in the [Inbox](/guides/inbox) and pick the agent where you assign the chat. It then stays with that agent until someone changes it.
+- To change which agent takes everything else, open another agent's menu and press **Make it the Chat agent**.
+
 ## Keep calling until they answer
 
 For agents that start from a lead, such as a new lead or a stage change.
 
-1. Open the agent's **All settings**, or add **First caller**.
+1. Open the agent's **All settings**, or add **New lead caller**.
 2. Under **Calling**, turn on **Keep calling until they answer**.
 3. Choose **How many times**: 3, 5, 10, 20 or **Until they answer**. Marro sets no limit of its own.
 4. **Only in working hours** keeps calls to your team's hours. Off, it calls any day from 9 am to 9 pm.
@@ -148,6 +184,16 @@ If AI calling is off or your wallet is empty, it waits and the lead's page says 
 
 The lead's assigned person is told what happened on each AI call, as you chose in [Notifications](/guides/notifications#after-an-ai-call). To make one agent different, turn on **Its own updates after calls** under **Calling** and choose which calls to tell. Or say it in its brief: *"Only update the owner when the lead is interested."* Its own choice replaces the usual one, so nobody hears twice.
 
+## Messages to your team
+
+When an agent needs a person, or has something your team should know, it messages them in the app and on WhatsApp. Only people who may open that customer are told.
+
+- Three messages in an hour come one by one. After that, the rest come together within 30 minutes.
+- If a customer is waiting for a person now, the message goes at once.
+- If the app and WhatsApp can't reach someone, it goes by email.
+
+Choose the channels with **Message from an agent** in [Notifications](/guides/notifications). Each person can also switch it off for themselves.
+
 ## What they may do
 
 ```mermaid
@@ -164,7 +210,7 @@ flowchart LR
 | **Reaches your customers** | **On its own** once you choose it. Until then it waits for a person |
 | **Involves money** | Always asks you first |
 
-Agents never repeat each other: if another agent did the same kind of thing to a lead in the last 12 hours, the next attempt waits for a person. You can have one chat receptionist, one follow-up coordinator and one call reviewer.
+Agents never repeat each other: if another agent did the same kind of thing to a lead in the last 12 hours, the next attempt waits for a person. You can have several agents for chats, one Follow-ups agent and one Call quality agent.
 
 ## Give them instructions
 
@@ -211,17 +257,17 @@ Press an agent and look under **Activity**. Entries are newest first, each sayin
 
   *"What did our agents do today?"*
 
-  *"Make First caller try up to 10 times"*
+  *"Make New lead caller try up to 10 times"*
 
-  *"Who is First caller calling now?"*
+  *"Who is New lead caller calling now?"*
 
   *"Stop calling Asha"*
 
-  *"Let me try the Chat receptionist: what would it say if I ask the price?"*
+  *"Let me try the Chat agent: what would it say if I ask the price?"*
 
   *"Create an agent that welcomes every new lead on WhatsApp"*
 
-  *"Switch off the Follow-up coordinator"*
+  *"Switch off the Follow-ups agent"*
 
   Marro explains the proposal and asks before creating or changing an agent. New agents are saved off unless you say otherwise.
 </Card>

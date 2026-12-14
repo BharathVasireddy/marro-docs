@@ -20,7 +20,7 @@ Open **Inbox → Settings → Chatbots**. Each chatbot is one row:
 | **Starts on** | The keywords, or "new chats" |
 | **Numbers** | The WhatsApp numbers it answers on, or "Every number" |
 | **Used** | How many chats it has started (and how many are still going) |
-| **Completed** | How many ran to the end (and how many were handed to a person or the AI receptionist) |
+| **Completed** | How many ran to the end (and how many were handed to a person or the Chat agent) |
 | **Last used** | When it last started a chat |
 
 The **⋯** menu on a row has **Edit**, **Duplicate** (a draft copy you can change safely) and **Delete**. You can have as many chatbots as you like. When a customer's message matches several, the first one in the list answers, and a chat only ever runs one chatbot at a time.
@@ -64,7 +64,7 @@ Drag the background to move around, pinch or use the zoom buttons to zoom, **Tid
 | **Add or remove a tag** | Tags the lead |
 | **Assign to a team member** | Makes someone the lead's owner |
 | **Call a web address** | Sends the answers (a JSON POST) to a public https address. If it fails, the chatbot still goes on |
-| **Hand over to a person**, **Hand over to the AI receptionist**, **End** | Finishes the chatbot |
+| **Hand over to a person**, **Hand over to the Chat agent**, **End** | Finishes the chatbot |
 
 Choices and limits come from WhatsApp itself, and the builder shows a counter next to every text that has one. Templates and media or document cards are not steps yet: use a link button to open a document.
 
@@ -75,7 +75,7 @@ Choices and limits come from WhatsApp itself, and the builder shows a counter ne
     A chat runs at most one chatbot.
   </Card>
   <Card title="Never over your team" icon="user">
-    It does not start while a person or the AI receptionist has the chat, and stops when a person sends a message.
+    It does not start while a person or the Chat agent has the chat, and stops when a person sends a message.
   </Card>
   <Card title="24-hour window" icon="clock">
     It runs only while WhatsApp allows free messages. If the window closes, even during a **Wait**, it ends quietly.
@@ -85,7 +85,7 @@ Choices and limits come from WhatsApp itself, and the builder shows a counter ne
   </Card>
 </CardGroup>
 
-If an answer is not accepted, it asks again once. A second miss follows the step's **Not understood twice** line, or hands the chat to a person. While a chatbot is on a **Wait** step, what the customer writes does not change anything, and the AI receptionist and keyword replies stay quiet.
+If an answer is not accepted, it asks again once. A second miss follows the step's **Not understood twice** line, or hands the chat to a person. While a chatbot is on a **Wait** step, what the customer writes does not change anything, and the Chat agent and keyword replies stay quiet.
 
 ## See what it did
 
