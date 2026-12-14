@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-description: "Choose which alerts your team gets by email, WhatsApp and push, and what happens after a missed call."
+description: "Choose which alerts your team gets by email, WhatsApp and push, and what people hear after a call."
 ---
 
 An organization administrator opens **Settings → Notifications**. Anything switched off there stops for everyone in the organization. Each person can also turn an alert off for themselves in [Your account](/guides/your-account#notifications).
@@ -15,7 +15,7 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 
 | Area | Alerts |
 | --- | --- |
-| Calls | Missed call |
+| Calls | Missed call, AI call update |
 | Leads | New lead assigned, Follow-up assigned, Follow-up due, Lead converted, New message from a lead, Portal activity |
 | Tasks | Task assigned, Task moved, Task completed, Mentioned in a comment |
 | HR | Approval needed, Request decided, Check-in reminder |
@@ -97,6 +97,27 @@ The **Calls** section also decides what a missed call sets off:
 | **Add a follow-up to call back** | One open follow-up per lead, however often they call. Choose when it is **Follow-up due**. |
 | **AI follow-up to the caller** | Lets your AI agents act on a missed call. Off by default. Automations set to **Missed calls only** still run. |
 
+## After an AI call
+
+When the AI has called a lead, the lead's assigned person hears what came of it, what the lead said and what to do next:
+
+> Hi Asha, I called Ravi Kumar at 4:10 pm and we spoke for 3 minutes. They want a 2 BHK and asked about the loan. A site visit is booked for Saturday, 11 am. Next: send them the price list.
+
+If nobody is assigned, the admins hear. It is on by push and WhatsApp; tick **Email** if you want that too. Under **After an AI call**, choose:
+
+| Setting | What it does |
+| --- | --- |
+| **Calls people answer** | All of them, only some results such as **Interested**, or none |
+| **Calls nobody answers** | Once, when it stops trying; every try; or never |
+| **Calls the AI answers** | Also tell them about incoming calls. Off by default |
+| **When to send** | After each call, or one summary a day at the time you choose |
+
+- What the lead said comes from the **Call reviewer** in [AI → Agents](/guides/agents). While it is off, people hear only that the lead answered and for how long.
+- Many calls close together come as one message.
+- A booking is mentioned only when the appointment is saved in Marro.
+- One agent can have its own choice: see [After its calls](/guides/agents#after-its-calls). Someone your automation already told about a call is not told again.
+- On WhatsApp they can [reply to act on the lead](/guides/whatsapp-assistant#reply-to-a-call-update).
+
 ## Ask Marro
 
 <Frame>
@@ -105,6 +126,8 @@ The **Calls** section also decides what a missed call sets off:
 
 <Card title="Try asking" icon="message-circle">
   *"After a missed call, add a follow-up to call back"*
+
+  *"Only tell us about AI calls where the lead is interested"*
 
   *"Turn off email alerts for Lead converted for everyone"*
 

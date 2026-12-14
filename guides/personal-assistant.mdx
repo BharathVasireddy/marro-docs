@@ -1,0 +1,89 @@
+---
+title: "Personal assistant"
+description: "Marro watches each person's work, asks one useful question, takes the answer in their own words and updates the records."
+---
+
+import { Flow } from "/snippets/flow.jsx";
+
+Every person in your team can have their own assistant. It notices what needs them, asks or suggests, and saves what they tell it. Owners, admins and team leads also hear about the work of the people they lead.
+
+<Note>
+It is off until an admin turns it on. It uses your AI credits. Partner logins don't have one.
+</Note>
+
+<Flow steps={["Something changes in your work", "Marro decides what matters", "It asks or suggests in Today", "Your answer updates the records"]} />
+
+## Turn it on
+
+Go to **Settings → AI → Personal assistant**. Only an admin can change these.
+
+<Steps>
+  <Step title="Choose Watch only first">It decides what it would do and shows you here. Nobody is asked anything and nothing changes.</Step>
+  <Step title="Say what matters in your business">For example, *"Call every new enquiry within an hour."*</Step>
+  <Step title="Set what it may do">See the table below.</Step>
+  <Step title="Choose On">Each person sees **Today** on Home when there is something for them. Their older work check-ins close.</Step>
+</Steps>
+
+| It may | Standard |
+| --- | --- |
+| Save notes you told it, and set, move or finish your follow-ups | Does it, with **Undo** |
+| Move a lead to another stage, record how an appointment went, ask a colleague for an update, reply to a customer on WhatsApp | Asks first |
+| Give a lead to someone else | Always asks |
+
+Choose **Each person decides** for something in the second row to let people allow it for themselves. It never deletes anything, messages many people at once or agrees a price.
+
+| Limit | Detail |
+| --- | --- |
+| Alerts a day for each person | The rest waits in Today without an alert |
+| Show customer names in alerts | Off at first. The alert then says only that something is waiting |
+| Times a month it may look at work | For everyone together |
+
+## Today
+
+**Today** is at the top of Home on the web and in the mobile app.
+
+| Button | What it does |
+| --- | --- |
+| The main button, such as **Send reply** | Does exactly what is shown. You can change a reply first |
+| **Answer** | Say what happened in your own words |
+| **Later** | Brings it back later, or tomorrow |
+| **Not useful** | Removes it, and Marro learns from that |
+
+*"She'll decide Friday, wants a discount"* becomes a note and a Friday follow-up. Marro shows what it saved, with **Undo**. A sent message can't be undone.
+
+If Marro can't tell whether something was saved, it says **Check the record** and doesn't try again.
+
+## For owners and team leads
+
+Today also shows what needs you across the people you lead: leads with no owner, who has many leads not yet contacted, and overdue work. Choose **Ask them** and the question reaches that person's Today. You see only work your role already opens. There are no scores or rankings.
+
+## Your assistant
+
+Open **Your profile → Your assistant** on the web.
+
+| Setting | What it does |
+| --- | --- |
+| Help me with my work | Turns it off for you only |
+| Alerts on my phone, Quiet time | When it may alert you. It is also quiet outside working hours, on leave, on holidays and during appointments |
+| How it should work with you | In your own words |
+| Without asking you | What it may do alone, once your admin allows it |
+| What Marro knows about you | Work habits it noticed, each with **Forget** |
+| What it did, and why | With **Undo** where possible |
+
+After you approve the same kind of action several times, Marro asks whether to do it without asking. Undoing one makes it ask again.
+
+<Info>
+What Marro knows about you, your private chats with it and the questions you ignored are never shown to managers.
+</Info>
+
+## Ask Marro
+
+<Card title="Try asking" icon="message-circle">
+  *"What needs me today?"*
+
+  *"Pause my assistant"*
+
+  *"Only tell me about site visits"*
+
+  Marro shows your Today list or changes your own assistant.
+</Card>
