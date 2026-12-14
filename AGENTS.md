@@ -16,3 +16,4 @@ claim, the legal entity, pricing or positioning in one repository is made in the
 - Every feature built or changed in marro-app also updates marro-docs in the same piece of work: the hand-written
   guide that covers it (or a new one), and `npm run update` there when the API changed. Docs that lag the product are a bug.
 - Each repository commits and pushes on its own; say in the handoff which of them changed and which still need a push.
+- All Codex/Claude sessions share this checkout on `main`. Before changing files, check and post your job on the `marro` board: `docs/agent-board.md` in marro-app (run its commands from there).
