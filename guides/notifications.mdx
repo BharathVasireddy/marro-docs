@@ -32,12 +32,14 @@ Each area is a table: one row per alert, one column per channel (**In app**, **P
 | --- | --- |
 | Calls | Missed call, AI call update |
 | Leads | New lead assigned, Follow-up assigned, Follow-up due, Lead converted, New message from a lead, Portal activity |
-| Tasks | Task assigned, Task moved, Task completed, Mentioned in a comment |
+| Tasks | Task assigned, Task moved, Task completed, Reminder from a colleague, Reminder result, Mentioned in a comment |
 | HR | Approval needed, Request decided, Check-in reminder |
 | Appointments | Appointment booked or moved, Appointment starting |
 | Agents | Agent could not finish, Message from an agent, Suggestions waiting |
 | Automations | Automation failed |
 | Billing | Low wallet balance |
+
+**Reminder from a colleague** and **Reminder result** come from [reminders asked for through Ask Marro](/guides/assistant#remind-a-colleague). They go by email when the app and WhatsApp cannot reach the person.
 
 **Follow-up due** also goes as a push to the person whose follow-up it is. **Low wallet balance** is a push to admins when the message wallet falls below ₹500 (or the same level in your wallet's currency). It goes once, and again only after money is added and the balance drops below the level again.
 
