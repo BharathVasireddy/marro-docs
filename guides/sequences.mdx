@@ -5,17 +5,25 @@ description: "Send a lead an ordered list of WhatsApp messages, emails and follo
 
 import { Flow } from "/snippets/flow.jsx";
 
-A sequence is a list of steps for one lead. Marro carries each lead through it and shows, on the lead, where they are and when the next step goes.
+Open **Automations → Sequences** on the web. An administrator can build a follow-up for new leads, for leads entering a stage, or for people they enrol manually.
+
+## Build a sequence
+
+1. Choose **New sequence**, give it a name and choose **Enrol leads**. For a signup campaign, select **When a lead enters a stage** and choose the stage your signup process uses.
+2. Choose an optional goal under **Stop at**. Won and lost stages always stop a new campaign. Leave **Stop on reply** enabled to hand the conversation to your team.
+3. Add an email, a wait, a WhatsApp template or an owner task. Use the arrows to reorder steps. **Run when** checks the condition at that step and skips it if the condition is false. For example, follow up after two days only if no appointment was booked.
+4. Set quiet hours and the message limit. **Save draft** keeps the sequence paused. Review the steps and confirm **Activate** separately.
+5. Automatic enrolment starts with future events. A lead enters automatically only once per sequence. For manual enrolment, search for a lead on the active sequence, choose **Enrol lead** and confirm. The first step may run immediately.
 
 <Flow steps={["WhatsApp message", "Wait 2 days", "Email", "Follow-up for the owner"]} />
 
-For something that starts from an event (a stage change, a form, a missed call) use an [automation](/guides/automations). For emails with your own sending windows see [email sequences](/guides/email-sequences).
+For other triggers such as a missed call use an [automation](/guides/automations). For emails with your own sending windows see [email sequences](/guides/email-sequences).
 
 ## Steps
 
 | Step | What it does |
 | --- | --- |
-| **WhatsApp message** | Sends a template outside WhatsApp's 24-hour window. Inside it, your own words go as a normal message. |
+| **WhatsApp message** | Choose an approved marketing template from Inbox → Templates. Only leads with recorded WhatsApp consent can receive it. |
 | **Email** | A subject and message from the owner's connected mailbox or the organization's sending address. |
 | **Follow-up** | A follow-up for the lead's owner, due in a number of days. |
 | **Wait** | Minutes, hours or days (up to 90 days), or until a time of day, optionally on a working day. |
@@ -29,7 +37,7 @@ Before each step Marro checks the lead and ends their place, saying why, if:
 | Reason | Note |
 | --- | --- |
 | They replied on WhatsApp or by email | A switch lets you keep going |
-| They reached a won or lost stage | Also a switch |
+| They reached a won or lost stage | Always stops a new campaign |
 | The lead or the sequence was archived | Always ends it |
 
 A lead who opted out of WhatsApp or unsubscribed from email is skipped for those steps. Follow-ups still go to your team.
@@ -56,7 +64,11 @@ Ask Marro to do any of these. Editing a sequence changes it for leads who join l
 
 If Marro cannot confirm a step went out, it never resends on its own. The lead is paused with a note so you can check the chat.
 
-Sequences are set up and run through Marro for now.
+Open a sequence to see its steps and results. Search **Enrolments** by name or phone to see the next step, skipped steps and stop reasons. Choose **Stop** to end one enrolment. Pause a sequence before editing it. Activating again resumes existing enrolments with their original steps.
+
+**Messages sent** counts successful sends, not confirmed delivery. **Won leads** shows wins among enrolled leads. CRM payments after enrolment are grouped by currency and may include payments unrelated to the sequence.
+
+Different multichannel sequences wait at least 24 hours between messages to the same lead. This limit does not cover separate broadcasts or other automation tools.
 
 ## Ask Marro
 
