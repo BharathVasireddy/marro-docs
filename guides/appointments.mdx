@@ -112,21 +112,27 @@ In **Settings → Channels → Appointments**:
 
 | Setting | What it does |
 | --- | --- |
-| Reminders to leads | Schedule reminders a day and an hour before the appointment |
+| Reminders to leads | Turn the first and final reminders on or off |
 | WhatsApp notifications | Select messages for bookings, changes, cancellations and reminders |
 | Booking window | How soon and how far ahead leads can book |
 | Types | The appointment types everyone offers |
+| Team booking links | Give each booking to the next free team member in turn |
 
 ### WhatsApp notifications
 
-In **Settings → Channels → Appointments**, a settings manager can choose **WhatsApp notifications**. Turn on an event, select an approved utility template, check the fields against the sample message and choose **Save notifications**. Only supported templates for the connected number are offered. An unavailable template must be replaced or switched off. Saving does not send a message.
+Open **Settings → Channels → Appointments → WhatsApp notifications** with permission to manage settings.
 
-Use **Custom confirmation** to replace the standard booking confirmation for one appointment type. Customers receive one confirmation. Moving the appointment uses the rescheduling template instead.
+1. Use a connected WhatsApp Cloud number or choose **Connect WATI**. Enter the phone number with country code, workspace ID and API key in Settings. Keep API keys out of chat. Connecting an existing WATI number replaces its key. For a managed number, choose **Manage** to add its workspace ID for delivery updates.
+2. Choose **Set up**, **Edit** or **Customise** for an event. Select the sender and an approved utility template. Marro shows compatible templates for that number. The list refreshes in the background. Choose **Refresh** to check for changes.
+3. Match each variable to an appointment field and check the preview. **Send test to myself** sends a real sample to your sign-in number and may incur charges. **Save** applies the rule without sending a test.
 
-Set the reminder times separately under **Reminders to leads**. An open WhatsApp conversation can receive a plain reminder. Outside that window, Marro uses the selected reminder template, an existing reminder template if configured, or email when available. Switch off the reminder time to stop that reminder entirely.
+Use **Add rule** to replace the default for one appointment type and event. For example, a demo can have its own confirmation and use the usual cancellation message. Switching off the message in a type rule suppresses the default for that event. **Remove rule** restores the default.
+
+Under **Reminders to leads**, switch the first and final reminders on or off. Choose **Reminder times** to adjust how far before the appointment each runs. The first must be earlier than the final reminder. Turning off a custom reminder template restores automatic delivery. An open conversation can receive a plain WhatsApp reminder. Email is a fallback when available.
+
+**Recent delivery history** shows the latest messages and tests with masked recipients. An accepted message can still fail. Check for a delivery update before sending another test.
 
 On a booking link, **Send me WhatsApp updates** applies to that appointment and phone number, including changes and cancellations. It does not subscribe anyone to marketing. WhatsApp opt-outs still apply.
-| Team booking links | Give each booking to the next free team member in turn |
 
 ## What leads see
 
