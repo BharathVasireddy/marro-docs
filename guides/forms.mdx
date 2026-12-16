@@ -9,17 +9,35 @@ A form takes responses only while it is **Live**. A form with responses is kept 
 
 ## Make a form
 
-Choose **New form** and start from a template (an enquiry form, a detailed request in steps, a document upload, or an industry starter) or a blank form. Every form starts as a draft only your team can see.
+Choose **New form** and start from a template (an enquiry form, a detailed request in steps, a document upload, a feedback survey, or an industry starter) or a blank form. Every form starts as a draft only your team can see.
 
 <Frame>
   <img src="/images/forms/forms-start.jpg" alt="Form templates to start from" />
 </Frame>
 
-On **Questions**, each question says which lead field it **saves to**. Add a section to start a new step. Name and phone are always asked.
+On **Questions**, choose **Add a question**:
+
+| Kind | What it does |
+| --- | --- |
+| **Your own question** | Short or long answer, one or several choices, yes or no, a 1 to 5 star rating, a 0 to 10 scale, picture choice, number or date. The answer is kept with the response and on the lead's timeline. |
+| **Lead field** | Fills that field on the lead. Each one says which field it **saves to**. |
+| **Text** | A heading and a few words, with nothing to answer. |
+| **File upload** | Saved to the lead's documents. |
+| **New step** | Starts a new page of the form. |
+
+Name and phone are always asked.
 
 <Frame>
   <img src="/images/forms/form-questions.jpg" alt="Questions with the live preview beside them" />
 </Frame>
+
+### Logic
+
+Open a question with choices, yes or no, a rating, a scale or a number, and choose **Add a rule**: *if the answer is … go to* a later question, or **End of the form**. The first rule that matches is followed. Questions passed over are not asked.
+
+### Hidden fields
+
+Under the questions, **Add a hidden field** reads a value from the form's link, such as `?campaign=spring`. People never see it. It is kept with each response and can also fill a lead field. In a website, the form reads it from the page's own address.
 
 ## Choose how it looks
 
@@ -28,7 +46,7 @@ On **Appearance**:
 | Setting | Choices |
 | --- | --- |
 | **Layout** | **Card**, **Split** (picture beside the form), **Full page** |
-| **How questions appear** | **All questions** in steps, or **One at a time** |
+| **How questions appear** | **All questions** in steps, or **One at a time** (a choice moves on by itself; on a computer, letter and number keys answer) |
 | **Background** | Brand tint, plain, or a picture (PNG, JPEG or WebP, up to 2 MB) |
 | **Style** | Corners, font, logo, brand colour |
 
@@ -56,7 +74,17 @@ When WhatsApp acknowledgements are enabled for web forms in [Customer notificati
 
 ## Publish and share
 
-Choose **Publish**. On **Share**, copy the link, send it on WhatsApp, download the QR code or copy the website snippet. To send your own website form's enquiries instead, see [Connect a website](/guides/connect-a-website).
+Choose **Publish**. On **Share**, copy the link, send it on WhatsApp, download the QR code or copy the website code.
+
+Under **Add to your website**, choose how it shows:
+
+| Choice | How it shows |
+| --- | --- |
+| **In the page** | Where you paste the code. |
+| **Pop-up** | In the middle of the page. |
+| **Slide-in** | In a corner. |
+
+A pop-up or slide-in opens on a button, after some seconds, after scrolling, or when the pointer leaves the page. Any button or link with `data-marro-form="<form id>"` opens it too. A visitor who closes it is not shown it again by itself for a week. To send your own website form's enquiries instead, see [Connect a website](/guides/connect-a-website).
 
 <Frame>
   <img src="/images/forms/form-share.jpg" alt="Share link, QR code and website code" />
@@ -68,7 +96,9 @@ Choose **Publish**. On **Share**, copy the link, send it on WhatsApp, download t
 
 ## Responses
 
-**Responses** counts responses, new leads and existing leads. Each row shows the name (opens the lead), when it came in, one column per question and the source. On a phone each is a card.
+**Responses** counts responses, new leads and existing leads. **Form numbers** shows views, started, sent and conversion for the last 7, 30 or 90 days, and **Where people stop**: how many visits reached each question. Counts are visits, not people.
+
+Each row shows the name (opens the lead), when it came in, one column per question and the source. On a phone each is a card.
 
 <Frame>
   <img src="/images/forms/form-responses.jpg" alt="Responses as a table" />
@@ -84,4 +114,8 @@ Choose **Publish**. On **Share**, copy the link, send it on WhatsApp, download t
   *"Create an enquiry form and publish it"*
 
   Marro builds the form, publishes it and gives you the link.
+
+  *"Add a 1 to 5 rating, and end the form if they give 2 or less"*
+
+  *"How many people opened the feedback form this month, and where do they stop?"*
 </Card>
