@@ -1,7 +1,7 @@
 ---
 title: "AI queue"
 sidebarTitle: "AI queue"
-description: "See AI calls waiting for a free line and cancel the ones you do not want."
+description: "See AI calls as they happen, watch one live, and cancel the ones you do not want."
 ---
 
 import { Flow } from "/snippets/flow.jsx";
@@ -21,6 +21,18 @@ When more AI calls are asked for than you have lines, the extra calls wait. Open
 | Lines in use | Calls running now. |
 | Calls waiting | Calls that start when a line frees up. |
 | Needs review | Calls whose result could not be confirmed. |
+
+## Watch a call live
+
+Each call shows where it is: **Queued**, **Connecting**, **Ringing**, then **On the call**. The queue updates every few seconds.
+
+<Steps>
+  <Step title="Open the call">Choose any call in the queue, or **View live**. In **Calls**, choose an AI call that is in progress.</Step>
+  <Step title="Follow it">The panel shows how long it has been ringing or talking, and what is being said, a turn at a time.</Step>
+  <Step title="End it if you need to">Choose **End call**, or **Cancel call** while it is queued. What was said so far is kept.</Step>
+</Steps>
+
+When the call ends, the panel shows how it went.
 
 ## Cancel a waiting call
 
@@ -42,4 +54,10 @@ Need more lines? See [Voice agent](/guides/voice-agent#request-more-lines).
   *"What is waiting in the AI call queue?"*
 
   Marro lists the waiting calls and the lines in use.
+</Card>
+
+<Card title="Try asking" icon="message-circle">
+  *"What is the AI saying to Ravi right now?"*
+
+  Marro tells you where the call is and what has been said so far. Ask it to end the call and it asks you to approve first.
 </Card>
