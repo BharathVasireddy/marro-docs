@@ -36,6 +36,21 @@ An administrator opens **Settings → Business** and finds **Region**.
 
 **Save** keeps only what you changed. **Use country defaults** goes back to your country's settings.
 
+## Exchange rates
+
+Reports add money in other currencies to yours: **Finance → Revenue** and **Reports → Forecast**. Each quote, invoice and payment keeps its own currency.
+
+| Money | Converted at |
+| --- | --- |
+| Received | The rate on the day it came in. Past months never change. |
+| Still owed, and the forecast | Today's rate |
+
+The rates update every day. To use your own, an administrator opens **Settings → Business → Exchange rates**:
+
+1. **Set rate** beside a currency: what one unit is worth in yours, from today.
+2. **Use daily rate** goes back. Days before keep the rates they had.
+3. **Refresh** gets the latest daily rates.
+
 ## Tax on quotes and invoices
 
 <Flow steps={["Registration number in Settings", "Lines taxed or tax-free", "Totals show the tax by name", "Document prints both numbers"]} />
@@ -60,6 +75,10 @@ An administrator opens **Settings → Business** and finds **Region**.
   *"Switch our currency to Australian dollars"*
 
   *"Our prices include GST"*
+
+  *"What exchange rate are we using for dollars?"*
+
+  *"Use 84.20 rupees to the dollar from today"*
 
   Marro shows the exact change and asks before saving. Only an administrator can change them.
 </Card>
