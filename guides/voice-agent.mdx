@@ -15,9 +15,12 @@ The voice agent is the AI that makes and answers your AI calls. Open **AI → Ag
 | It does this | How |
 | --- | --- |
 | Opens the call the right way | On a call you place, it says who is calling and why, then asks if now is a good time. On a call to your number, it greets them with your greeting. If someone calls back within three days of an AI call to them, it thanks them for calling back and says why you called. |
-| Knows the lead | It has every lead field you use, by your own labels: name, phone, email, address, preferred language and every custom field. It also knows what has happened with them: calls, appointments, reminders, forms, messages and your team's notes from the last 90 days. It uses your notes to understand the person but never reads them out. It never asks for what is already there or offers again what is already done. It doesn't get the stage, source, priority, owner, follow-ups or other internal details. |
+| Knows the lead | It has every lead field you use, by your own labels: name, phone, email, address, preferred language and every custom field. It also knows what has happened with them in the last 90 days: calls, appointments, reminders, forms and messages. Your team's notes are left out unless you switch on **Team notes**. It never asks for what is already there or offers again what is already done. It doesn't get the stage, source, priority, owner, follow-ups or other internal details. |
 | Talks like a person | Short turns, everyday words in the caller’s language, no lists read out. |
-| Calls back when asked | If someone says "call me back in 15 minutes" or "call me at 5", the agent calls them back itself, today or tomorrow, and tells them when. Between 9 pm and 9 am it calls at 9 am. Your team gets a follow-up only if the call-back can't go out or isn't answered. When they ask for a person, or a later day, your team gets the follow-up as before. |
+| Works towards a next step | Each call aims for what your instructions and the call's purpose say: a booked demo or visit, a sale, or a qualified lead. It asks a question or two about what they need, explains how you can help using only your business knowledge, and offers two real times when they're interested. It answers objections honestly, tries once more at most, and stops at a clear no. It never offers discounts, guarantees or deadlines you haven't published. Tell it the tone and the goal in its instructions, for example *"Be gentle, our clients are parents"* or *"Always aim for a site visit"*. |
+| Checks the booking | If the time saved isn't the time the caller picked, it says so and offers to fix it, rather than confirming the wrong time. |
+| Records how it went | After the call, the lead's timeline shows the goal, whether it was reached, what held them back and the next step. If someone asks not to be called again, their number goes on your do-not-call list. |
+| Calls back when asked | If someone says "call me back in 15 minutes" or "call me at 5", the agent calls them back itself, today or tomorrow, and tells them when. Between 9 pm and 9 am it calls at 9 am. Your team gets a follow-up only if the call-back can't go out or isn't answered. When a person is needed (they ask for one, are ready to buy or negotiate, have a complaint or asked something the agent couldn't answer) or it's a later day, the lead's owner gets a follow-up with the reason instead. After the call, the agent that reviews it makes the same choice for a call-back the voice agent didn't arrange. There is only ever one call-back, and the lead's timeline says who will call and why. To decide who calls back yourself, say so in its instructions, for example *"A person always calls back about fees."* |
 | Answers questions | From your public business knowledge and your active product catalogue. If it cannot confirm a price or detail, it says so and offers a team follow-up. |
 | Speaks the right language | Starts in the lead’s saved **Preferred language**. With none saved, it starts in your business’s call language, which Marro’s team sets with you (English unless you choose another). Callers can switch during a call, and a switch is saved on the lead for next time. |
 | Books appointments | When the caller chooses a time, the agent says it will book that slot in the caller’s language. It confirms the appointment after the calendar saves it. |
@@ -57,6 +60,10 @@ What happens on a call:
 3. Only then are the two calls joined, and the agent leaves. If nobody presses 1, the agent comes back, says nobody could be reached and offers a callback.
 
 The agent rings a person only inside their working hours, which you set under **Settings** → **Calls** → **Emergency**, where the same list is also alerted by message when a caller is in danger (see Emergencies and alerts). It never rings anyone who is not on the list, never rings the caller back, and says the caller is connected only once the call is joined. If the call is recorded, the conversation after the agent leaves is recorded too.
+
+## Team notes
+
+Your team's notes on a lead can be frank, so the voice agent doesn't read them unless you allow it. Switch on **Read your team's notes on the lead** and choose **Save**. The agent then uses the notes to understand the person, and never quotes them, mentions them or repeats an opinion in them. Turn it off again at any time.
 
 ## Opening and silence
 
@@ -117,4 +124,10 @@ New calls go out from the active number that has made the fewest calls today, an
   *"Let the voice agent hand calls to Sam on +61 400 000 001, then Alex on +61 400 000 002."*
 
   Marro shows the list and the switch for you to approve.
+</Card>
+
+<Card title="Try asking" icon="message-circle">
+  *"Let the voice agent read our notes on the lead."*
+
+  Marro shows the change for you to approve.
 </Card>
