@@ -1,7 +1,7 @@
 ---
 title: "Voice agent"
 sidebarTitle: "Voice agent"
-description: "Write the voice agent’s instructions, set how it says your company name, choose who it can hand a call to and ask for more lines."
+description: "Choose which lead details the agent can use, write its instructions, set how it says your company name, choose who it can hand a call to and ask for more lines."
 ---
 
 The voice agent is the AI that makes and answers your AI calls. Open **AI → Agents** and press **Voice agent**, then **All settings**. You can also say what to change under **Tell it what to change**. What you set there applies to every AI call, whoever started it.
@@ -16,8 +16,10 @@ You can edit the instructions while calling is off. Select the **Voice agent** n
 
 | It does this | How |
 | --- | --- |
-| Opens the call the right way | On a call you place, it says who is calling and why, then asks if now is a good time. On a call to your number, it greets them with your greeting. If someone calls back within three days of an AI call to them, it thanks them for calling back and says why you called. |
-| Knows the lead | It has every lead field you use, by your own labels: name, phone, email, address, preferred language and every custom field. It also knows what has happened with them in the last 90 days: calls, appointments, reminders, forms and messages. Your team's notes are left out unless you switch on **Team notes**. It never asks for what is already there or offers again what is already done. It doesn't get the stage, source, priority, owner, follow-ups or other internal details. |
+| Opens the call the right way | On a call you place, it says who is calling and why, then asks if now is a good time. On a call to your number, it greets them with your greeting. With **Conversations** on, if someone calls back within three days of an AI call to them, it thanks them for calling back and says why you called. |
+| Knows the lead | The agent uses saved contact details, eligible custom fields and recent activity, including appointments, forms and messages. It skips questions the lead has already answered. Stage, source, priority and owner stay private. The agent can only use notes if you switch on **Team notes**. |
+| Picks up a previous conversation | For the same lead and phone number, the agent can use saved requests, needs and job details from up to four previous AI calls in the last 90 days. It checks who is calling and what they want to discuss before referring to details. The full transcript stays out of the call. |
+| Recognizes open follow-ups | Pending and overdue tasks appear as open follow-up types, such as a call or email. Task titles, descriptions, owners and deadlines stay private. An open follow-up alone doesn't confirm a callback time or a booking. |
 | Talks like a person | Short turns, everyday words in the caller’s language, no lists read out. |
 | Works towards a next step | Each call aims for what your instructions and the call's purpose say: a booked demo or visit, a sale, or a qualified lead. It asks a question or two about what they need, explains how you can help using only your business knowledge, and offers the times you're free when they're interested. It answers objections honestly, tries once more at most, and stops at a clear no. It never offers discounts, guarantees or deadlines you haven't published. Tell it the tone and the goal in its instructions, for example *"Be gentle, our clients are parents"* or *"Always aim for a site visit"*. |
 | Books like a person | It asks when suits them and offers the stretches you're actually free, such as *"tomorrow between 11 and 1, or after 4"*, then books the time they pick. It checks your diary again as it books, so if someone on your team has just taken that time it says so and offers the nearest free time. It says *"One second, I'm booking that for you"* while it books and confirms in a few words: *"Done, you're booked for tomorrow at 3."* |
@@ -64,9 +66,20 @@ What happens on a call:
 
 The agent rings a person only inside their working hours, which you set under **Automations** → **Emergency escalation**, where the same list is also alerted by message when a caller is in danger (see Emergency escalation). It never rings anyone who is not on the list, never rings the caller back, and says the caller is connected only once the call is joined. If the call is recorded, the conversation after the agent leaves is recorded too.
 
-## Team notes
+## Lead access
 
-Your team's notes on a lead can be frank, so the voice agent doesn't read them unless you allow it. Switch on **Read your team's notes on the lead** and choose **Save**. The agent then uses the notes to understand the person, and never quotes them, mentions them or repeats an opinion in them. Turn it off again at any time.
+As an administrator, open **AI → Agents → Voice agent → All settings → Lead access**. Choose what the agent can use and press **Save**. The changes apply to future AI calls across your organization. Turning off access leaves the original records in place.
+
+| Switch | What the agent can use | Default |
+| --- | --- | --- |
+| **Lead fields** | Saved contact details and eligible custom fields | On |
+| **Conversations** | Recent activity, messages and requests from previous AI calls | On |
+| **Follow-ups** | Types of open tasks, such as a call or email | On |
+| **Appointments** | Appointment details, including upcoming visits | On |
+| **Linked customer records** | Relevant details from records linked to the lead, such as their company | On |
+| **Team notes** | Notes written by your team to help the agent understand the enquiry. The agent is instructed to keep them private. | Off |
+
+Suppose a customer calls again about a repair they requested yesterday. With **Conversations** and **Follow-ups** on, the agent can use the saved request and see that a call is pending. Once it confirms the caller and the repair, it can ask what’s changed instead of asking them to describe the fault again.
 
 ## Opening and silence
 
@@ -127,6 +140,14 @@ New calls go out from the active number that has made the fewest calls today, an
   *"Let the voice agent hand calls to Sam on +61 400 000 001, then Alex on +61 400 000 002."*
 
   Marro shows the list and the switch for you to approve.
+</Card>
+
+<Card title="Try asking" icon="message-circle">
+  *"What lead information can the voice agent use?"*
+
+  *"Turn off access to follow-ups for the voice agent."*
+
+  An administrator can review and approve the proposed change.
 </Card>
 
 <Card title="Try asking" icon="message-circle">
