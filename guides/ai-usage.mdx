@@ -3,7 +3,7 @@ title: "AI usage and credits"
 description: "Track monthly AI activity, tokens, credits and wallet charges."
 ---
 
-Your plan can include **AI credits** each month, in rupees. Agents, the assistant, AI replies, suggested replies and business knowledge draw on them. When credits run out, AI is paid from your **wallet**, the same one that pays for calls. With no included credits, the wallet pays from the start.
+Your plan can include monthly **AI credits**. Marro shows them in your wallet currency. Agents, the assistant, AI replies, suggested replies and business knowledge draw on them. When credits run out, AI is paid from your **wallet**, the same one that pays for calls. With no included credits, the wallet pays from the start.
 
 ```mermaid
 %%{init: {'theme':'base','flowchart':{'curve':'basis','padding':14,'nodeSpacing':28,'rankSpacing':36},'themeVariables':{'primaryColor':'#ffffff','primaryBorderColor':'#d1d5db','primaryTextColor':'#1f2937','lineColor':'#9ca3af','fontFamily':'Inter, ui-sans-serif, sans-serif','fontSize':'13px','edgeLabelBackground':'#ffffff'}}}%%
@@ -15,7 +15,13 @@ flowchart LR
 
 ## See what you used
 
-Open **Settings → Plan and modules → AI usage**.
+Open **Settings → Plan and modules → AI usage**. Your allowance can depend on your organization’s country and plan. Marro checks each setting in order, starting with the combined country and plan rule, then the country, then the plan and finally the default. Your purchased entitlement remains the minimum.
+
+For example, a rule for Complete in Australia takes priority over a general Australian rule. If the combined rule leaves monthly credits blank, Marro looks for the next applicable credit amount. Zero explicitly sets the base allowance to zero. Any protected credits still apply.
+
+Only a platform owner can change pricing rules in **Usage prices → AI usage**. Select **Country** and **Plan**, or leave one set to **All**. Check the plan name and slug, especially for a **Legacy** plan. Enter **Monthly credits** in the displayed currency, choose **Save rule** and confirm the selection. Under **Current rules**, choose **Edit** to change a rule. Clearing all its values and confirming **Remove rule** restores inheritance.
+
+The sidebar and mobile app show your current credits. Earlier usage converted at current rates can be an estimate. For the actual amount deducted, check your [wallet](/guides/wallet).
 
 <Frame>
   <img src="/images/ai-usage/usage.png" alt="AI usage: credits used and left this month, what was paid from the wallet, and the activity for a month" />
@@ -31,7 +37,7 @@ Open **Settings → Plan and modules → AI usage**.
 | Card | Shows |
 | --- | --- |
 | **Used** | This month's cost and input/output tokens. |
-| **Credits left** | Remaining credits. They renew on the day your subscription started. The free trial has ₹200 for the whole trial. |
+| **Credits left** | Remaining credits. They renew on the day your subscription started. Trial credits cover the whole trial. |
 | **Paid from the wallet** | Usage beyond the credits, and the wallet balance. |
 
 Administrators also see **Activity** for the current UTC month or any of the previous eleven:
@@ -50,8 +56,8 @@ The assistant asks you to add money. The rest of the CRM keeps working.
 
 | Where | Note |
 | --- | --- |
-| **Inbox → Settings → Wallet** | Add money to the wallet |
-| Wallet currency | Wallet payment for AI is available in INR only. If your wallet uses another currency, AI pauses when the credits run out |
+| **Settings → Plan and modules → Wallet** | Check available funds and how to add money |
+| Wallet currency | Marro charges your wallet in its own currency. If a required exchange rate is missing, extra paid usage pauses until a rate is available. |
 
 ## What each AI charge was for
 
@@ -64,16 +70,16 @@ In **Settings → Organization → Wallet → Top-ups and charges**, each AI cha
 | For whom | The lead, the person who asked and the chat name |
 | Size | Tokens read and written |
 
-Models and Marro's costs are never shown. AI calls are paid by the minute: see [AI calling](/guides/ai-calling).
+[AI calls](/guides/ai-calling) are billed separately. Requesting AI analysis or speaker identification can use your AI credits. Reading a saved transcript does not start a paid analysis.
 
 ## How a price is worked out
 
-Each piece of work is priced in three steps. Short tasks cost very little.
+Marro applies your organization’s usage price and credits to each request.
 
 <Steps>
-  <Step title="Tokens counted">Tokens read and written, at your plan's AI rate.</Step>
-  <Step title="Rounded up">To the paisa.</Step>
+  <Step title="Tokens counted">Tokens read and written, at your AI rate.</Step>
   <Step title="Credits first">Credits cover usage first. If a run crosses the limit, only the rest is billed to the wallet.</Step>
+  <Step title="Wallet charge">Fractions of the smallest wallet unit carry forward across requests. A single small request may have no immediate wallet debit.</Step>
 </Steps>
 
 ## In the app
