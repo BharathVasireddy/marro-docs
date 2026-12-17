@@ -31,7 +31,18 @@ An assigned Australian business number costs **A$10 per month**, paid in advance
 
 Cloud calls and wallet-billed AI calls use the paying wallet’s currency. Number rent is separate. When conversion is needed, Marro locks the rate when it sets money aside for the call. Changes to your reporting rates have no effect on the charge.
 
-Marro rounds the amount set aside for each minute up to the next whole cent or equivalent. It converts the final total once and rounds up in the same way. If there is no current rate, new paid calls cannot start until a rate is available. Adding money alone won’t fix a missing rate.
+If a fixed rate needs conversion, Marro converts it into the wallet currency when the call starts. The charge for uncovered connected seconds rounds up to the smallest wallet unit. If there is no current rate, new paid calls cannot start until a rate is available. Adding money alone won’t fix a missing rate.
+
+## Call price rules
+
+A platform owner can open **Usage prices** and choose **AI calls** or **Cloud calls**. Each has its own **Price rules**. An organization’s country and plan determine the rule, regardless of the number dialled.
+
+1. Choose **Country** and **Plan**. Leave one at **All** to apply a rule across that group. **All countries** with **All plans** sets a global rule for the selected call type.
+2. Choose **Fixed per minute** to enter both incoming and outgoing prices in the currency shown. Choose **Inherit** to keep the next applicable pricing method.
+3. Enter **Included minutes per month** to give each eligible organization a monthly allowance. Zero sets no allowance. Blank fields inherit independently.
+4. Choose **Save rule** and check the selection before confirming. To restore inheritance, choose **Edit** under **Current rules**, then **Remove rule** and confirm.
+
+Marro checks the combined country and plan rule first, followed by the country, the plan, the global rule and finally the defaults. New prices apply to new calls. The current call keeps its original terms. Included AI and Cloud minutes renew separately at the start of the calendar month in the organization’s time zone.
 
 ## Add money
 

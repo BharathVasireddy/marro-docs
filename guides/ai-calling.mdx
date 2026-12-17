@@ -57,24 +57,18 @@ Ask support to switch on answering. **All settings** of the **Voice agent** in *
 When wallet billing is on, each AI call is charged by what it uses in [your wallet currency](/guides/wallet#call-charges-in-your-wallet-currency). The country of the number you call does not change that currency.
 
 1. Before a call starts, the balance it may need is set aside. The call ends if that runs out.
-2. A few minutes after the call ends, it is charged. Until then it shows as **Pending** under **Recent charges**.
+2. A few minutes after the call ends, it is charged. Until then it shows as **Pending** under **Recent calls**.
 3. Any unused amount goes back to your balance. If the final charge exceeds the amount set aside, the wallet covers the difference and can go below zero. A call that never connected costs nothing.
 
 **Calls → Wallet** shows your balance, the longest call it can start now and your recent charges. You can also ask Marro, *“What does our wallet cover for incoming and outgoing AI calls?”*
 
-### Australian AI call prices
+### AI call prices and included time
 
-For an Australian organization with an AUD wallet, **Incoming AI calls** and **Outgoing AI calls** can have different per-minute prices. If these prices are active, **Calls → Wallet** shows each price and the longest call your balance can cover in that direction.
+**Calls → Wallet** shows **Incoming AI calls** and **Outgoing AI calls** when your organization has fixed rates. The two prices can differ. Marro applies the rate to connected seconds beyond any included time and rounds up to the smallest wallet unit. For example, at A$0.20 per minute, 31 uncovered seconds cost A$0.11. With usage pricing, the amount depends on what the call uses.
 
-Marro charges only for connected seconds, then rounds the total up to the nearest cent. For example, at A$0.20 per minute, 31 seconds costs A$0.11. An unanswered call has no AI minute charge. Transfers are billed separately.
+If your plan includes AI call time, **Included AI calls** shows the remaining minutes and seconds for the calendar month. Incoming and outgoing AI calls share that time across the organization. Cloud calls have a separate allowance. The wallet still needs enough money to start the call. Marro applies included time at settlement, so the balance of minutes can change as calls finish.
 
-A platform owner can open **Usage prices → AI calls → Australia · AI calls in AUD**. Enter **Incoming per minute (AUD)** and **Outgoing per minute (AUD)** and choose **Save Australian prices**. This affects new AI calls across all Australian organizations with AUD wallets. To return to usage pricing, clear both fields and choose **Restore default pricing**. Cloud calls and number rent stay separate.
-
-<Frame>
-  <img src="/images/calls/wallet.jpg" alt="The wallet: balance, longest call and recent charges" />
-</Frame>
-
-To add money, choose **Add money**. Full details are in [Wallet](/guides/wallet).
+A fully covered call shows **Included** under **Recent calls**. An unanswered call has no AI minute charge. Transfers are billed separately. For information about country and plan rules, see [Call price rules](/guides/wallet#call-price-rules).
 
 ## After the call
 
