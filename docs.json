@@ -250,7 +250,8 @@
           {
             "group": "Automations",
             "pages": [
-              "guides/automations"
+              "guides/automations",
+              "guides/emergency-alerts"
             ]
           },
           {
@@ -267,7 +268,6 @@
               "guides/call-log",
               "guides/ai-calling",
               "guides/voice-agent",
-              "guides/emergency-alerts",
               "guides/ai-queue",
               "guides/calling-verification"
             ]
