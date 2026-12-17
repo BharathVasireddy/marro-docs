@@ -55,6 +55,14 @@ Turning it on needs an emergency number and at least one person. It also adds a 
 
 Delivery depends on the channels you enable. App notifications need a team member using the Marro app. WhatsApp uses an approved alert template. A standalone phone number can receive phone-based alerts. When an alert includes the caller's number, it uses the customer's number and leaves a withheld number out. **People are rung only inside their working hours.** Outside them they get messages only, and the alert repeats. The on-call list is not exempt from this rule. An emergency that nobody answers at night therefore ends at "not covered", so check that someone has hours that cover the times you take calls.
 
+## Phone ring
+
+In **Automations → Emergency escalation → Wording and ways to reach people**, turn on **Phone ring** and save. One setting covers all incoming lines in your organization. When Marro rings you, press **1** to take the emergency. Answering alone leaves the alert open.
+
+If general outbound calling is off, a company-operated incoming line can still trigger a domestic emergency call. The platform owner who assigned the line must administer both organizations and turn on **Phone ring** for their own linked on-call account. The roster number must match their approved number. Marro uses the paid local company line and gives a short prompt to open the staff alert for details.
+
+This exception excludes standalone numbers and international calls. It leaves general outbound calling off. If you already use your own outbound calling, your usual routing stays the same.
+
 ## Taking an emergency (tap OK)
 
 Any of these takes it: the link in the alert, **OK** on the emergency screen in the Marro app, **OK** on the lead, or telling Ask Marro (the assistant, also on WhatsApp) that you have it. Taking it stops all later alerts and records who and when. Tapping twice is safe. If you tap after "not covered", it still counts and is recorded.
@@ -67,7 +75,7 @@ On the web and in the Marro app, an emergency is shown only to the people it was
 
 ## Test it without sending anything
 
-**Send a pretend emergency** on the Emergency page runs the whole alert in test mode. Each message appears under **Automation runs**, marked **Test, not sent**. Nobody is contacted.
+**Send a pretend emergency** on the Emergency page runs the whole alert in test mode. Each message appears under **Automation runs**, marked **Test, not sent**. Nobody is contacted. Even with **Phone ring** on, a pretend emergency never dials a number.
 
 ## Text messages
 
