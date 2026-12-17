@@ -30,7 +30,7 @@ Until calling is on, **Calls → AI calls** shows where your setup stands. If yo
 | Several leads | Select leads and choose **Bulk actions → Call with AI…**, or open **List options → Call with AI…** for a saved list. Review the audience and confirm the paid calls. |
 | An automation | The **Call with AI** step. See [Call with AI](/guides/automations#call-with-ai). |
 
-You need permission to make calls. AI calls go to Indian numbers in +91 format.
+You need permission to make calls. Use the country code for the destination, such as +91 for India or +61 for Australia. The destination must be enabled for your calling line.
 
 Extra calls wait for a free line. See the [AI queue](/guides/ai-queue).
 
@@ -60,7 +60,15 @@ When wallet billing is on, each AI call is charged by what it uses in [your wall
 2. A few minutes after the call ends, it is charged. Until then it shows as **Pending** under **Recent charges**.
 3. Any unused amount goes back to your balance. If the final charge exceeds the amount set aside, the wallet covers the difference and can go below zero. A call that never connected costs nothing.
 
-**Calls → Wallet** shows your balance, the longest call it can start now and your recent charges.
+**Calls → Wallet** shows your balance, the longest call it can start now and your recent charges. You can also ask Marro, *“What does our wallet cover for incoming and outgoing AI calls?”*
+
+### Australian AI call prices
+
+For an Australian organization with an AUD wallet, **Incoming AI calls** and **Outgoing AI calls** can have different per-minute prices. If these prices are active, **Calls → Wallet** shows each price and the longest call your balance can cover in that direction.
+
+Marro charges only for connected seconds, then rounds the total up to the nearest cent. For example, at A$0.20 per minute, 31 seconds costs A$0.11. An unanswered call has no AI minute charge. Transfers are billed separately.
+
+A platform owner can open **Usage prices → AI calls → Australia · AI calls in AUD**. Enter **Incoming per minute (AUD)** and **Outgoing per minute (AUD)** and choose **Save Australian prices**. This affects new AI calls across all Australian organizations with AUD wallets. To return to usage pricing, clear both fields and choose **Restore default pricing**. Cloud calls and number rent stay separate.
 
 <Frame>
   <img src="/images/calls/wallet.jpg" alt="The wallet: balance, longest call and recent charges" />
