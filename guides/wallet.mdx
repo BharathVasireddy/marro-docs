@@ -21,11 +21,28 @@ flowchart LR
 | AI calls | What each call uses, charged a few minutes after it ends. See [AI calling](/guides/ai-calling#paying-for-calls) |
 | Cloud calls | See [Charges and the wallet](/guides/cloud-calls#charges-and-the-wallet) |
 | AI beyond your plan's credits | See [AI usage and credits](/guides/ai-usage) |
-| Business numbers | A monthly price per number, the same on every plan, taken a month in advance and shown as **Business number** |
+| Business numbers | A monthly price per number based on your country, plan and the number’s country, taken a month in advance and shown as **Business number** |
 
 WhatsApp template messages are billed directly by Meta with 0% Marro markup (and replies inside the 24-hour customer service window are free) — they are never deducted from the Marro wallet.
 
-An assigned Australian business number costs **A$10 per month**, paid in advance from your AUD wallet. Each monthly charge shows the number and the date it is paid through. A short balance leaves the rent due until you add funds. A Marro credit appears as a separate entry.
+## Number rent in your wallet currency
+
+Your organisation normally pays monthly rent for each business number from its own wallet. An Indian number on an Australian account can be paid in AUD. Marro converts the price at renewal and rounds the total up once to the smallest wallet unit. The estimate can change before renewal. Your reporting exchange rate does not affect this charge.
+
+Each charge shows the number and the date it is paid through. If your available balance is too low, add funds to retry. A missing conversion rate must be restored before a charge can go through. Already paid periods stay paid.
+
+### Platform owners
+
+Open **Usage prices → Number rent**.
+
+1. Under **Monthly rent rules**, choose **Organization country**, **Plan** and **Number country**. Leave a selector at its all option for a broader rule.
+2. Enter a monthly base in the currency shown, a markup percentage, or both. Blank values inherit. Enter zero for no markup.
+3. Choose **Save rule** and confirm the scope. To restore inherited prices, edit the rule and choose **Remove rule**.
+4. Under **Renewal payers**, search for the organisation or number. Choose **Sponsor rent** and set the maximum monthly amount Marro can pay in INR. Use **Update cap** to revise it. **Stop sponsorship** returns the next unpaid period to the organisation’s wallet.
+
+The base and markup each follow the first applicable rule. Organisation country and plan together come first, then organisation country, plan and global rules. Within each level an exact number country wins. The Indian number fallback is under **Settings → Calling numbers**. Keep a base price for each number country you rent.
+
+A sponsorship cap prevents a charge above the limit. Marro does not switch wallets automatically if the cap or balance is too low. Changing the payer leaves calling permissions, business verification and call charges unchanged.
 
 ## Call charges in your wallet currency
 
