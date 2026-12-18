@@ -61,11 +61,13 @@ After the safety script, the agent checks whether the caller is safe to talk. If
 
 Marro uses the organisation's AI calling voice and regional English settings even if the alert goes out on a number from another country.
 A real alert sounds calm and urgent. A test sounds reassuring. Marro uses standard phone speech if the selected audio is unavailable.
-The alert follows a fixed script. Press **1** to confirm. A spoken reply won't acknowledge the alert.
+Under **Staff phone calls**, edit **Announcement** and **Speaking speed (%)**, then save. Use `{business}` for the name your AI agent uses on calls. The preview includes the instruction to press **1**, which Marro adds automatically. A spoken reply won't acknowledge the alert.
+
+The starting speed is 115%. Choose 80% to 130%, with 100% for the voice's normal pace. Keep the announcement short and leave private details out because voicemail may answer. Marro prepares the audio in advance and reuses it while the settings and voice stay the same. The first call after an edit may need to prepare new audio.
 
 In **Automations → Emergency escalation → Wording and ways to reach people**, turn on **Phone ring** and save. One setting covers all incoming lines in your organization. When Marro rings you, press **1** to take the emergency. Answering alone leaves the alert open.
 
-If general outbound calling is off, a company-operated incoming line can still trigger a domestic emergency call. The platform owner who assigned the line must administer both organizations and turn on **Phone ring** for their own linked on-call account. The roster number must match their approved number. Marro uses the paid local company line and gives a short prompt to open the staff alert for details.
+If general outbound calling is off, a company-operated incoming line can still trigger a domestic emergency call. The platform owner who assigned the line must administer both organizations and turn on **Phone ring** for their own linked on-call account. The roster number must match their approved number. Marro uses the paid local company line and plays your staff announcement. Open the staff alert for incident details.
 
 This exception excludes standalone numbers and international calls. It leaves general outbound calling off. If you already use your own outbound calling, your usual routing stays the same.
 
