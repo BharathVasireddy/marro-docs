@@ -26,11 +26,23 @@ Until calling is on, **Calls → AI calls** shows where your setup stands. If yo
 
 | From | How |
 | --- | --- |
-| One lead | **More → AI call** on the lead’s page. End it from the action row. |
+| One lead on the web | Open the lead and choose **Call → AI call**. End it from the action row. |
+| One lead on mobile | Tap **Call → AI call**. If your phone remembers another method, choose **Settings → Calls → Ask each time** first. |
 | Several leads | Select leads and choose **Bulk actions → Call with AI…**, or open **List options → Call with AI…** for a saved list. Review the audience and confirm the paid calls. |
 | An automation | The **Call with AI** step. See [Call with AI](/guides/automations#call-with-ai). |
 
-You need permission to make calls. Use the country code for the destination, such as +91 for India or +61 for Australia. The destination must be enabled for your calling line.
+### Which leads can I call?
+
+You need access to the lead and permission to start AI calls. Use an active lead with a saved primary phone number. Archived and sample leads are excluded. Your organization needs AI calling enabled and an outbound line for the destination country.
+
+| Outbound line | Save the lead’s number as |
+| --- | --- |
+| Australia | `+61` followed by 9 digits. Drop the initial `0` from the local number. |
+| India | `+91` followed by 10 digits. |
+
+Use digits after the country code without spaces or punctuation. If the lead’s number changes, refresh the lead and check the new number before calling again.
+
+For Australian calls, the lead must be explicitly marked as a business number (`voice_business_number` set to `true`) and have the recipient’s local time zone saved in `voice_time_zone`, such as `Australia/Brisbane` for Queensland. Marro cannot infer either from the phone number. Consumer numbers are ineligible.
 
 Extra calls wait for a free line. See the [AI queue](/guides/ai-queue).
 
@@ -48,6 +60,7 @@ Ask support to switch on answering. **All settings** of the **Voice agent** in *
 
 | Rule | What happens |
 | --- | --- |
+| Australian business numbers | In the recipient’s local time, Monday to Friday from 9 am to before 8 pm and Saturday from 9 am to before 5 pm. No calls on Sundays or public holidays. Marro blocks calls if the current holiday calendar is missing for that time zone. |
 | Indian numbers | Called only between 9 am and 9 pm in your organization’s time zone. |
 | Outside those hours | The call is not placed. |
 | Calling paused by Marro | No new AI call starts. Calls in progress finish. |
