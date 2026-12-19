@@ -117,6 +117,7 @@ When a customer asks something your [business knowledge](/guides/business-knowle
 | **Its job** | Brief it in plain words, as you would a new team member |
 | **When it works** | The trigger: a new lead, a chat message, after a call, chat or note, a recording, a stage, a document, a booking or a payment |
 | **Calling** | **Keep calling until they answer**, how many times, and [what people hear after its calls](#after-its-calls) |
+| **Collecting payment** | **Collect payment until paid**: how many reminders, the days between them, and the ways it may remind. See [Collect payment until paid](#collect-payment-until-paid) |
 | **What it says** | For agents that talk to customers: whether it says it is an AI, and whether its calls are recorded. It starts the [same as the business](#what-agents-say) |
 | **What it may do** | Abilities, in groups, each ticked and set to **Ask me first** or **On its own**. One that can't be ticked says why |
 | **Most it may do in a day** | Optional. 50 actions a day unless you change it; 500 for agents that answer chats or email |
@@ -195,6 +196,29 @@ The agent picks the time of each call itself, trying different times of day. It 
 The lead's page, on the web and in the app, shows where it is: *"Called twice, no answer. Calling again today at 5:30 pm."* Press **Stop calling** to end it for that lead. You need permission to edit leads.
 
 If AI calling is off or your wallet is empty, it waits and the lead's page says so. After a week of waiting it stops.
+
+## Collect payment until paid
+
+For agents that start from an invoice: **An invoice is sent**, **due soon** or **overdue**.
+
+1. Open the agent's **All settings**.
+2. Set **When it works** to one of the three invoice triggers.
+3. Under **Collecting payment**, turn on **Collect payment until paid**.
+4. Choose **How many reminders** and **Between reminders**.
+5. Tick the ways it may remind: **WhatsApp**, **email** or **AI call**. Each one must be set to **On its own** under **What it may do**.
+6. **Only in working hours** keeps reminders to your team's hours. Press **Save and switch on**.
+
+An agent has one goal, so this is off while **Keep calling until they answer** is on.
+
+| It stops when | Then |
+| --- | --- |
+| The invoice is paid | No more reminders, and a note on the lead says the payment was collected |
+| The invoice is cancelled or deleted | No more reminders |
+| It has sent as many reminders as you chose | The owner gets a follow-up |
+
+It never sends two reminders within 24 hours, including Marro's own invoice reminders. It skips a person who opted out, a blocked number, and times outside working hours. If the agent has reached its monthly spending limit, it waits and the lead's page says why.
+
+The lead's page shows where it is. Press **Stop reminding** to end it. You need permission to edit leads. It never changes the invoice.
 
 ## After its calls
 
