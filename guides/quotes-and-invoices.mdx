@@ -20,7 +20,7 @@ An administrator opens **Settings → Payments → Quotes and invoices**.
 1. **GSTIN**: with it, invoices are tax invoices. Your state comes from it and decides CGST and SGST, or IGST.
 2. **Letter of Undertaking (LUT)**: its ARN and last day, for [customers abroad](#customers-abroad). India only.
 
-Below them: address, email and phone, how to pay, number prefixes, validity and due days, terms, reminders, and **Document appearance** (layout, font, colour, logo). Outside India, tax follows your [regional settings](/guides/regional-settings).
+Below them: address, email and phone, how to pay, number prefixes (quotes, invoices and credit notes), validity and due days, terms, reminders, and **Document appearance** (layout, font, colour, logo). Outside India, tax follows your [regional settings](/guides/regional-settings).
 
 <Frame>
   <img src="/images/quotes-and-invoices/appearance.png" alt="Document appearance: the columns shown, and a live preview of an invoice" />
@@ -86,6 +86,20 @@ Started from **Finance**, pick the customer from **Lead** above the fields: they
 
 Paid in full, the lead is marked converted, to the stage set for "When a lead pays". Reminders go before and after the due date by email, and on WhatsApp once your reminder template is approved.
 
+## Credit notes
+
+A credit note takes back all or part of an issued invoice: goods returned, a discount, a correction or a cancelled order. It is not a refund. Money already paid is returned outside Marro.
+
+1. Open an issued invoice and choose **Issue credit note**. It starts with the invoice's customer and lines.
+2. Choose the **Reason**. Lower a quantity or price to credit only part of the invoice. The page shows how much can still be credited.
+3. **Save and send credit note** gives it its number, *CN/2026-27/0001*, a new series each April. Change the prefix in **Settings → Payments → Quotes and invoices → Credit note numbers**.
+4. The invoice shows **Credited**, lists its **Credit notes**, and what is due falls by the same amount. Credited and paid together cover the total, and the invoice is *paid*.
+5. The credit note names its invoice, the date and the reason, and says the tax shown is reversed. Customers open it on its own link and can download the PDF.
+
+Find them in **Finance → Invoices → Credit notes**. **Void** a credit note and the invoice is no longer credited by it. An invoice with a credit note cannot be voided.
+
+<Note>A credit note cannot be more than what is left to credit on the invoice, and it is in the same currency.</Note>
+
 ## Payments and revenue
 
 <Frame>
@@ -99,7 +113,7 @@ Paid in full, the lead is marked converted, to the stage set for "When a lead pa
   <img src="/images/quotes-and-invoices/revenue.png" alt="Finance, Revenue: received, waiting and overdue, and money by month" />
 </Frame>
 
-1. **Received**, **Waiting for payment** and **Overdue**, in your own currency. Money in other currencies is added at [exchange rates](/guides/regional-settings#exchange-rates), and the card names what it includes.
+1. **Received**, **Waiting for payment**, **Overdue** and, once you have issued any, **Credit notes**, in your own currency. Credit notes are already taken off what is waiting. Money in other currencies is added at [exchange rates](/guides/regional-settings#exchange-rates), and the card names what it includes.
 2. **By month**: the last twelve months.
 3. **By source** and **By staff**, then every invoice still owed.
 
@@ -152,6 +166,8 @@ You need permission to make quotes.
   *"Record a 5,000 UPI payment on invoice 12"*
 
   *"Invoice Acme in the US 2,500 dollars for brand design"*
+
+  *"Issue a credit note for the whole of invoice 12, goods returned"*
 
   Marro drafts the document, asks your approval and then offers to send it. Voiding stays on the page.
 </Card>
