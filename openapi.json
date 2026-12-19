@@ -8467,6 +8467,40 @@
                       "items": {
                         "type": "object",
                         "properties": {
+                          "numberRent": {
+                            "type": "object",
+                            "properties": {
+                              "INR": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "AUD": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "INR",
+                              "AUD"
+                            ],
+                            "additionalProperties": false
+                          },
                           "revisionId": {
                             "type": "string",
                             "format": "uuid",
@@ -8789,6 +8823,7 @@
                           }
                         },
                         "required": [
+                          "numberRent",
                           "revisionId",
                           "planId",
                           "slug",
@@ -9079,6 +9114,40 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "numberRent": {
+                      "type": "object",
+                      "properties": {
+                        "INR": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "AUD": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "INR",
+                        "AUD"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -9088,7 +9157,8 @@
                     "currencies",
                     "periods",
                     "plans",
-                    "addOns"
+                    "addOns",
+                    "numberRent"
                   ],
                   "additionalProperties": false
                 }
@@ -9332,6 +9402,10 @@
                         "acceptanceNotice"
                       ],
                       "additionalProperties": false
+                    },
+                    "poweredByMarro": {
+                      "type": "boolean",
+                      "description": "Whether the quote page shows the \"Powered by Marro\" line, by the organization's plan."
                     }
                   },
                   "required": [
@@ -9341,7 +9415,8 @@
                     "fingerprint",
                     "status",
                     "validUntil",
-                    "snapshot"
+                    "snapshot",
+                    "poweredByMarro"
                   ],
                   "additionalProperties": false
                 }
