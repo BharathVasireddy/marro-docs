@@ -1,19 +1,19 @@
 ---
 title: "Payments"
-description: "Send Razorpay payment links from a lead and record what they pay."
+description: "Send Razorpay, Stripe or Cashfree payment links from a lead and record what they pay."
 ---
 
 import { Flow } from "/snippets/flow.jsx";
 
-Marro sends payment links through your own Razorpay account. Once Razorpay confirms a payment, it shows on the lead and its timeline, can move the lead to a stage, starts automations and counts as revenue in Reports.
+Marro sends payment links through your own Razorpay, Stripe or Cashfree account. Once the provider confirms a payment, it shows on the lead and its timeline, can move the lead to a stage, starts automations and counts as revenue in Reports.
 
-<Flow steps={["Request payment", "Send link", "Lead pays", "Razorpay confirms", "Lead updated"]} />
+<Flow steps={["Request payment", "Send link", "Lead pays", "Provider confirms", "Lead updated"]} />
 
 <Frame>
-  <img src="/images/payments/settings.png" alt="Payments: connect Razorpay, the stage a lead moves to when it pays, and related settings" />
+  <img src="/images/payments/settings.png" alt="Payments: connect Razorpay, Stripe or Cashfree, the stage a lead moves to when it pays, and related settings" />
 </Frame>
 
-1. **Connect** Razorpay (below).
+1. **Connect** Razorpay, Stripe or Cashfree (below). **Settings → Leads and sales → Payments** has a section for each, with **Connect** or **Manage**.
 2. **Move the lead to**: the stage a lead moves to once it pays. It only moves leads forward; **Keep it where it is** leaves them.
 3. **Related**: your products and prices, and which roles may request payments.
 
@@ -27,11 +27,42 @@ Marro sends payment links through your own Razorpay account. Once Razorpay confi
   <Step title="Choose the events">Tick `payment_link.paid`, `payment_link.expired` and `payment_link.cancelled`, then save. Use the same mode (Test or Live) as your key.</Step>
 </Steps>
 
+## Connect Stripe
+
+<Steps>
+  <Step title="Open Stripe in Marro">**Settings → Integrations → Stripe**.</Step>
+  <Step title="Enter your key">Your **Secret key** from Stripe's **Developers → API keys**, then press **Connect**.</Step>
+  <Step title="Add a webhook">In Stripe, open **Developers → Webhooks → Add endpoint** and paste the webhook URL shown in Marro.</Step>
+  <Step title="Choose the events">Tick the four events Marro lists, then save. Use the same mode (Test or Live) as your key.</Step>
+  <Step title="Paste the signing secret">Copy Stripe's signing secret into **Webhook signing secret** in Marro.</Step>
+</Steps>
+
+## Connect Cashfree
+
+<Steps>
+  <Step title="Open Cashfree in Marro">**Settings → Integrations → Cashfree**.</Step>
+  <Step title="Enter your keys">Your **App ID** and **Secret Key** from Cashfree's **Developers → API Keys**.</Step>
+  <Step title="Type the environment">Type `production` for real money or `sandbox` to try it first. It must match your keys.</Step>
+  <Step title="Add a webhook">In Cashfree, open **Developers → Webhooks**, paste the webhook URL shown in Marro and choose the **Payment Link** event.</Step>
+</Steps>
+
+## Which account is used
+
+A payment link uses your default payments account when it takes the currency. Otherwise Marro uses another connected account that does.
+
+| Provider | Currencies |
+| --- | --- |
+| Razorpay | INR |
+| Cashfree | INR. It needs the customer's mobile number |
+| Stripe | USD, EUR, GBP, AED, AUD, CAD, SGD and INR |
+
+A Stripe link stays open for 24 hours at most. If it has lapsed, Marro makes a fresh one on the next request.
+
 ## Set up what you sell
 
 <CardGroup cols={2}>
   <Card title="Products and prices" icon="package" href="/guides/products-and-prices">Each product or service with its price and, if you like, the parts it is paid in.</Card>
-  <Card title="When a lead pays" icon="indian-rupee">In **Settings → Payments → Payments**, choose **Move the lead to** a stage or **Keep it where it is**. A lead only moves forwards.</Card>
+  <Card title="When a lead pays" icon="indian-rupee">In **Settings → Leads and sales → Payments**, choose **Move the lead to** a stage or **Keep it where it is**. A lead only moves forwards.</Card>
 </CardGroup>
 
 ## Request a payment
@@ -45,6 +76,8 @@ Marro sends payment links through your own Razorpay account. Once Razorpay confi
 </Steps>
 
 Razorpay's own SMS and email are off, so the lead hears from your team.
+
+A payment counts as paid only when your provider confirms it to Marro, never because the customer came back to a page. Then the lead shows **Paid**, its invoice is settled and the lead can move to the paid stage.
 
 ## View payments
 

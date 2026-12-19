@@ -100,6 +100,36 @@ Find them in **Finance → Invoices → Credit notes**. **Void** a credit note a
 
 <Note>A credit note cannot be more than what is left to credit on the invoice, and it is in the same currency.</Note>
 
+## Recurring invoices
+
+For a retainer or subscription, open **Finance → Recurring** (beside **Invoices**).
+
+1. Press **New recurring invoice**. Pick a **Lead** or type the customer's name, email and phone, and add the **Lines**.
+2. Choose **Repeats**: *Weekly*, *Monthly*, *Quarterly* or *Yearly*, and **Every (periods)** for every 2 months and so on.
+3. Set the **First invoice** date and **Payment due after (days)**.
+4. Choose what happens each time: **Issue each invoice automatically** (off, each one waits as a draft), **Add a pay link**, and **Send it** by *Email* or *WhatsApp*. Sending needs a lead.
+5. Optionally set **Stop after (invoices)** or a **Last day**.
+6. Each cycle makes exactly one invoice at 03:00 on its date, in your business's time zone. A schedule that fell behind makes one invoice, not a burst.
+7. Each row has **Pause**, **Resume**, **End** and **Run now**, which makes the next invoice immediately. **End** cannot be undone; invoices already made stay.
+
+If a cycle fails, the row shows the reason.
+
+Ask Marro can list, start, pause, resume, end and run them, with your approval. The API has them too: `GET` and `POST /api/v1/recurring-invoices`, scopes `money.read` and `money.write`.
+
+## Export for your accountant
+
+Needs the **Invoices and payments** module.
+
+1. **Finance → Invoices**: **Export** → **Invoices CSV** or **GSTR-1 CSV (India GST)**.
+2. **Finance → Payments**: **Export** downloads the payments CSV.
+3. **Finance → Revenue**: the **Export** menu has all three.
+
+The file follows the filters and dates on the page, not only the rows you see, and holds only what you are allowed to see, up to 10,000 rows. **Invoices CSV** includes credit notes.
+
+**GSTR-1 CSV** is a working file in sections (B2B, B2CS, EXP, CDNR, CDNUR) for India GST invoices and credit notes. Your accountant files the return; Marro does not file it.
+
+Ask Marro for the download address, such as *"export last quarter's GSTR-1"*. The link opens while you are signed in.
+
 ## Payments and revenue
 
 <Frame>
@@ -148,15 +178,26 @@ Set the customer's **Country** and the document's **Currency**. A customer in an
 
 ## In the app
 
-Open **Menu → Quotes**.
+Open **Menu → Finance**. A switcher at the top moves between **Invoices** and **Quotes**, each with search (by number or customer) and a status filter. **+** makes a new one for the tab showing.
 
-1. Tap **+ New quote**, choose the lead, add items and a **Valid until** date, then save it as a draft.
+**Invoices**
+
+1. Tap **+**, choose the lead or type the customer, add items and a **Due by** date, then **Save as draft** or **Save and issue**.
+2. Open an invoice to see its items, totals and payments. **Issue invoice** gives it its number.
+3. **Send invoice**: **WhatsApp**, **Email**, or **Share link**. **Open or download PDF** shows the customer's copy.
+4. **Create pay link** for what is still due, or **Record payment**.
+
+A lead's **Payments** card also has **Invoices** and **New invoice**.
+
+**Quotes**
+
+1. Tap **+**, choose the lead, add items and a **Valid until** date, then save it as a draft.
 2. Open it and tap **Send quote**: **WhatsApp**, **Email**, or **Share link** to send it from any app.
 3. **Open or download PDF** shows the customer's copy.
 4. When the customer answers, use **Mark as accepted** or **Mark as declined**.
 5. The quote shows when the customer opened it, or **Not opened yet**.
 
-You need permission to make quotes.
+You need permission to make them.
 
 ## Ask Marro
 
