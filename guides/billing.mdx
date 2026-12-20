@@ -3,17 +3,16 @@ title: "Plans and billing"
 description: "Choose a plan, see what renews when, and manage your subscription and wallet."
 ---
 
-import { Flow } from "/snippets/flow.jsx";
 
 Open **Settings → Plan and modules → Subscription**. Only administrators see it.
 
 If you allow analytics, Marro uses a coded identifier to link signed-in visits across devices for the same account and workspace. Google Analytics receives checkout steps, subscription payments, renewals, plan adjustments and confirmed refunds, including the amount, tax, billing cycle and currency. Card details and customer records stay out of analytics. To stop analytics for your visits, turn it off in **Cookie preferences** on the [Marro website](https://www.marro.si/) on each device. To unlink future subscription payments, the workspace creator must also open that workspace while signed in on a browser where analytics is off. Your billing records are unaffected.
 
-<Flow steps={["14-day trial", "Choose a plan", "Pay", "Renews automatically"]} />
+New workspaces can start a 14-day free trial without a card. [Contact Marro](https://marro.si/contact) about paid plans. The payment and renewal instructions below apply to existing subscriptions and accounts where those controls are enabled.
 
 ## The trial
 
-The trial banner shows your remaining days and end date. Use **Upgrade** to choose a CRM subscription. To include an industry package, open [Packages](/guides/packages) and select **Choose plan & package** to see both prices together.
+The trial banner shows your remaining days and end date. If available, use **Upgrade** to choose a CRM subscription. To include an industry package, open [Packages](/guides/packages) and select **Choose plan & package** to see both prices together.
 
 | During the trial | |
 | --- | --- |
@@ -54,13 +53,14 @@ Each plan has monthly, quarterly and annual prices. Longer periods cost less tha
 
 ## Billing currency
 
-<CardGroup cols={3}>
-  <Card title="India and most countries" icon="indian-rupee">Rupees (INR), paid through Razorpay.</Card>
-  <Card title="Australia" icon="globe">Australian dollars. Checkout isn't open yet.</Card>
-  <Card title="United Kingdom" icon="pound-sterling">Pounds, before VAT. **UK billing is not open yet**: contact Marro to start your plan.</Card>
-</CardGroup>
+| Business country | New subscription pricing |
+| --- | --- |
+| India | Indian rupees (INR) |
+| Australia | Australian dollars (AUD) |
+| United States | Contact Marro for a quote |
+| United Kingdom | Indicative prices in pounds (GBP), before VAT |
 
-One currency per organization, set from its country, with no switch after purchase. Included AI use and wallet credit stay in INR.
+Existing subscriptions keep their agreed currency. The currency you use to invoice your own customers is separate.
 
 ## Choose a plan
 
