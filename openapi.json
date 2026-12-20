@@ -4493,6 +4493,1267 @@
         }
       }
     },
+    "/api/v1/credit-notes": {
+      "get": {
+        "operationId": "list-credit-notes",
+        "tags": [
+          "Money"
+        ],
+        "summary": "List credit notes",
+        "description": "Credit notes, newest first, a page at a time. Each one credits an issued invoice; amounts are positive and are taken off what the invoice is owed.\n\nScope: `money.read`.",
+        "security": [
+          {
+            "ApiKey": [
+              "money.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "draft",
+                "sent",
+                "accepted",
+                "declined",
+                "partly_paid",
+                "paid",
+                "void",
+                "unpaid",
+                "overdue"
+              ]
+            }
+          },
+          {
+            "name": "lead_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of credit notes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SalesDocument"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": 340,
+                      "kind": "credit_note",
+                      "number": "CN/2026-27/0003",
+                      "status": "sent",
+                      "overdue": false,
+                      "leadId": 1842,
+                      "quoteId": null,
+                      "currency": "INR",
+                      "issueDate": "2026-11-12",
+                      "dueDate": null,
+                      "customer": {
+                        "name": "Priya Sharma",
+                        "gstin": null,
+                        "address": "Banjara Hills, Hyderabad",
+                        "stateCode": "36",
+                        "phone": "+919812345678",
+                        "email": "priya@example.com"
+                      },
+                      "supplier": {
+                        "name": "Bright Smiles Dental",
+                        "gstin": "36ABCDE1234F1Z5",
+                        "address": "Jubilee Hills, Hyderabad",
+                        "stateCode": "36",
+                        "phone": null,
+                        "email": "accounts@example.com"
+                      },
+                      "placeOfSupply": "36",
+                      "taxMode": "intra",
+                      "tax": {
+                        "model": "in_gst",
+                        "label": null,
+                        "registrationLabel": null,
+                        "inclusive": false
+                      },
+                      "singleTaxMinor": 0,
+                      "subtotalMinor": 500000,
+                      "discountMinor": 0,
+                      "taxableMinor": 450000,
+                      "cgstMinor": 40500,
+                      "sgstMinor": 40500,
+                      "igstMinor": 0,
+                      "roundOffMinor": 0,
+                      "totalMinor": 531000,
+                      "paidMinor": 0,
+                      "dueMinor": 0,
+                      "createdAt": "2026-11-12T05:30:00Z",
+                      "originalInvoiceId": 311,
+                      "creditReason": "return"
+                    }
+                  ],
+                  "total": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY: A parameter is out of range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: The key is missing, wrong, revoked or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "MODULE_UNAVAILABLE: Invoices and payments are switched off for this organization. FORBIDDEN: The key lacks the scope, or the organization’s plan does not include it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: More than 600 requests in an hour with this key, or 3000 with all of the organization’s keys together. `Retry-After` says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL: Something failed on our side. Retry; if it persists, contact support quoting the `X-Request-Id` response header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create-credit-note",
+        "tags": [
+          "Money"
+        ],
+        "summary": "Create a credit note",
+        "description": "A credit note against an issued invoice, for all of it (leave `lines` out) or for the lines given. It cannot take the invoice's credit over its total. A draft unless `issue` is true, which gives it its number and credits the invoice at once. Not idempotent: reconcile an uncertain request before retrying.\n\nScope: `money.write`.",
+        "security": [
+          {
+            "ApiKey": [
+              "money.write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "originalInvoiceId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 2147483647,
+                    "description": "The issued invoice to credit."
+                  },
+                  "creditReason": {
+                    "type": "string",
+                    "enum": [
+                      "return",
+                      "discount",
+                      "correction",
+                      "cancellation",
+                      "other"
+                    ]
+                  },
+                  "issueDate": {
+                    "description": "Defaults to today.",
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "lines": {
+                    "description": "The lines to credit, with their own quantities and prices. Left out: every line of the invoice, in full.",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 2147483647
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "hsnSac": {
+                          "type": "string",
+                          "maxLength": 8
+                        },
+                        "unit": {
+                          "type": "string",
+                          "maxLength": 20
+                        },
+                        "quantity": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "unitPrice": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "In the main unit of the document's currency (rupees, dollars), before tax unless its prices include tax."
+                        },
+                        "discount": {
+                          "description": "\"10%\" or an amount in the main unit.",
+                          "type": "string",
+                          "maxLength": 20
+                        },
+                        "gstRate": {
+                          "description": "India GST only: GST in percent. Defaults to 0.",
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "const": 0
+                            },
+                            {
+                              "type": "number",
+                              "const": 5
+                            },
+                            {
+                              "type": "number",
+                              "const": 12
+                            },
+                            {
+                              "type": "number",
+                              "const": 18
+                            },
+                            {
+                              "type": "number",
+                              "const": 28
+                            }
+                          ]
+                        },
+                        "taxRateBasisPoints": {
+                          "description": "Single-rate tax only: 0 for a tax-free line; left out, the organization's rate.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "quantity",
+                        "unitPrice"
+                      ]
+                    }
+                  },
+                  "issue": {
+                    "description": "true: give it its number and credit the invoice at once. Otherwise it stays a draft and credits nothing.",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "originalInvoiceId",
+                  "creditReason"
+                ]
+              },
+              "example": {
+                "originalInvoiceId": 311,
+                "creditReason": "return",
+                "issue": true,
+                "lines": [
+                  {
+                    "name": "Teeth whitening",
+                    "quantity": 1,
+                    "unitPrice": 5000,
+                    "gstRate": 18
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The credit note as saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "creditNote": {
+                      "$ref": "#/components/schemas/SalesDocument"
+                    }
+                  },
+                  "required": [
+                    "creditNote"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "creditNote": {
+                    "id": 340,
+                    "kind": "credit_note",
+                    "number": "CN/2026-27/0003",
+                    "status": "sent",
+                    "overdue": false,
+                    "leadId": 1842,
+                    "quoteId": null,
+                    "currency": "INR",
+                    "issueDate": "2026-11-12",
+                    "dueDate": null,
+                    "customer": {
+                      "name": "Priya Sharma",
+                      "gstin": null,
+                      "address": "Banjara Hills, Hyderabad",
+                      "stateCode": "36",
+                      "phone": "+919812345678",
+                      "email": "priya@example.com"
+                    },
+                    "supplier": {
+                      "name": "Bright Smiles Dental",
+                      "gstin": "36ABCDE1234F1Z5",
+                      "address": "Jubilee Hills, Hyderabad",
+                      "stateCode": "36",
+                      "phone": null,
+                      "email": "accounts@example.com"
+                    },
+                    "placeOfSupply": "36",
+                    "taxMode": "intra",
+                    "tax": {
+                      "model": "in_gst",
+                      "label": null,
+                      "registrationLabel": null,
+                      "inclusive": false
+                    },
+                    "singleTaxMinor": 0,
+                    "subtotalMinor": 500000,
+                    "discountMinor": 0,
+                    "taxableMinor": 450000,
+                    "cgstMinor": 40500,
+                    "sgstMinor": 40500,
+                    "igstMinor": 0,
+                    "roundOffMinor": 0,
+                    "totalMinor": 531000,
+                    "paidMinor": 0,
+                    "dueMinor": 0,
+                    "createdAt": "2026-11-12T05:30:00Z",
+                    "originalInvoiceId": 311,
+                    "creditReason": "return"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED: A line or date is not valid; the message says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: The key is missing, wrong, revoked or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "MODULE_UNAVAILABLE: Invoices and payments are switched off for this organization. FORBIDDEN: The key lacks the scope, or the organization’s plan does not include it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: No such invoice in this organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CONFLICT: The invoice is not issued, is in another currency, or has less left to credit than this credit note. SETUP_REQUIRED: issue is true before the business details are set in Settings → Quotes and invoices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: More than 600 requests in an hour with this key, or 3000 with all of the organization’s keys together. `Retry-After` says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL: Something failed on our side. Retry; if it persists, contact support quoting the `X-Request-Id` response header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credit-notes/{creditNoteId}": {
+      "get": {
+        "operationId": "get-credit-note",
+        "tags": [
+          "Money"
+        ],
+        "summary": "Read a credit note",
+        "description": "One credit note with its lines.\n\nScope: `money.read`.",
+        "security": [
+          {
+            "ApiKey": [
+              "money.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "creditNoteId",
+            "in": "path",
+            "required": true,
+            "description": "Credit note ID.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The credit note.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "creditNote": {
+                      "$ref": "#/components/schemas/SalesDocument"
+                    }
+                  },
+                  "required": [
+                    "creditNote"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "creditNote": {
+                    "id": 340,
+                    "kind": "credit_note",
+                    "number": "CN/2026-27/0003",
+                    "status": "sent",
+                    "overdue": false,
+                    "leadId": 1842,
+                    "quoteId": null,
+                    "currency": "INR",
+                    "issueDate": "2026-11-12",
+                    "dueDate": null,
+                    "customer": {
+                      "name": "Priya Sharma",
+                      "gstin": null,
+                      "address": "Banjara Hills, Hyderabad",
+                      "stateCode": "36",
+                      "phone": "+919812345678",
+                      "email": "priya@example.com"
+                    },
+                    "supplier": {
+                      "name": "Bright Smiles Dental",
+                      "gstin": "36ABCDE1234F1Z5",
+                      "address": "Jubilee Hills, Hyderabad",
+                      "stateCode": "36",
+                      "phone": null,
+                      "email": "accounts@example.com"
+                    },
+                    "placeOfSupply": "36",
+                    "taxMode": "intra",
+                    "tax": {
+                      "model": "in_gst",
+                      "label": null,
+                      "registrationLabel": null,
+                      "inclusive": false
+                    },
+                    "singleTaxMinor": 0,
+                    "subtotalMinor": 500000,
+                    "discountMinor": 0,
+                    "taxableMinor": 450000,
+                    "cgstMinor": 40500,
+                    "sgstMinor": 40500,
+                    "igstMinor": 0,
+                    "roundOffMinor": 0,
+                    "totalMinor": 531000,
+                    "paidMinor": 0,
+                    "dueMinor": 0,
+                    "createdAt": "2026-11-12T05:30:00Z",
+                    "originalInvoiceId": 311,
+                    "creditReason": "return"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: The key is missing, wrong, revoked or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "MODULE_UNAVAILABLE: Invoices and payments are switched off for this organization. FORBIDDEN: The key lacks the scope, or the organization’s plan does not include it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: No such credit note in this organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: More than 600 requests in an hour with this key, or 3000 with all of the organization’s keys together. `Retry-After` says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL: Something failed on our side. Retry; if it persists, contact support quoting the `X-Request-Id` response header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recurring-invoices": {
+      "get": {
+        "operationId": "list-recurring-invoices",
+        "tags": [
+          "Money"
+        ],
+        "summary": "List recurring invoices",
+        "description": "The schedules that make an invoice each week, month, quarter or year, active ones first. Each schedule makes its invoices on its own; this lists the schedules, not the invoices.\n\nScope: `money.read`.",
+        "security": [
+          {
+            "ApiKey": [
+              "money.read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "paused",
+                "ended"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of recurring invoices.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RecurringInvoice"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "items": [
+                    {
+                      "id": 14,
+                      "leadId": 1842,
+                      "title": "Monthly retainer",
+                      "currency": "INR",
+                      "customer": {
+                        "name": "Priya Sharma",
+                        "phone": "+919812345678",
+                        "email": "priya@example.com"
+                      },
+                      "lines": [
+                        {
+                          "name": "Monthly retainer",
+                          "quantity": 1,
+                          "unitPrice": 25000,
+                          "gstRate": 18
+                        }
+                      ],
+                      "notes": "",
+                      "terms": "",
+                      "frequency": "monthly",
+                      "intervalCount": 1,
+                      "nextRunDate": "2026-12-01",
+                      "dueDays": 7,
+                      "autoIssue": true,
+                      "autoSend": "email",
+                      "autoPayLink": true,
+                      "status": "active",
+                      "cyclesGenerated": 3,
+                      "maxCycles": null,
+                      "endDate": null,
+                      "lastRunAt": "2026-11-01T03:00:00Z",
+                      "lastError": null,
+                      "createdAt": "2026-08-20T05:30:00Z"
+                    }
+                  ],
+                  "total": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_QUERY: A parameter is out of range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: The key is missing, wrong, revoked or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "MODULE_UNAVAILABLE: Invoices and payments are switched off for this organization. FORBIDDEN: The key lacks the scope, or the organization’s plan does not include it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: More than 600 requests in an hour with this key, or 3000 with all of the organization’s keys together. `Retry-After` says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL: Something failed on our side. Retry; if it persists, contact support quoting the `X-Request-Id` response header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "create-recurring-invoice",
+        "tags": [
+          "Money"
+        ],
+        "summary": "Create a recurring invoice",
+        "description": "A schedule that makes an invoice every cycle from `startDate`, issuing it, sending it by email or WhatsApp and adding a pay link when you choose. Each cycle is made once, however often the runner repeats. Not idempotent: reconcile an uncertain request before retrying.\n\nScope: `money.write`.",
+        "security": [
+          {
+            "ApiKey": [
+              "money.write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "leadId": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 2147483647
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3
+                  },
+                  "customer": {
+                    "description": "Left out: taken from the lead.",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "phone": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 20
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "email": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 200
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "gstin": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 15
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "taxNumber": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 40
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "stateCode": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^\\d{2}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "address": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "country": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 2,
+                            "maxLength": 2
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "lines": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        "hsnSac": {
+                          "type": "string",
+                          "maxLength": 8
+                        },
+                        "unit": {
+                          "type": "string",
+                          "maxLength": 20
+                        },
+                        "quantity": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string",
+                              "maxLength": 30
+                            }
+                          ]
+                        },
+                        "unitPrice": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string",
+                              "maxLength": 30
+                            }
+                          ]
+                        },
+                        "discount": {
+                          "type": "string",
+                          "maxLength": 20
+                        },
+                        "gstRate": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "taxRateBasisPoints": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10000
+                        },
+                        "catalogueItemId": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "exclusiveMinimum": 0,
+                              "maximum": 2147483647
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "quantity",
+                        "unitPrice"
+                      ]
+                    }
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "terms": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "frequency": {
+                    "type": "string",
+                    "enum": [
+                      "weekly",
+                      "monthly",
+                      "quarterly",
+                      "yearly"
+                    ]
+                  },
+                  "intervalCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "YYYY-MM-DD: the day of the first invoice."
+                  },
+                  "dueDays": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 365
+                  },
+                  "autoIssue": {
+                    "type": "boolean"
+                  },
+                  "autoSend": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "email",
+                      "whatsapp"
+                    ]
+                  },
+                  "autoPayLink": {
+                    "type": "boolean"
+                  },
+                  "maxCycles": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "endDate": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "title",
+                  "lines",
+                  "frequency",
+                  "startDate"
+                ]
+              },
+              "example": {
+                "leadId": 1842,
+                "title": "Monthly retainer",
+                "lines": [
+                  {
+                    "name": "Monthly retainer",
+                    "quantity": 1,
+                    "unitPrice": 25000,
+                    "gstRate": 18
+                  }
+                ],
+                "frequency": "monthly",
+                "startDate": "2026-12-01",
+                "autoIssue": true,
+                "autoSend": "email",
+                "autoPayLink": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The schedule as saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "recurringInvoice": {
+                      "$ref": "#/components/schemas/RecurringInvoice"
+                    }
+                  },
+                  "required": [
+                    "recurringInvoice"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "recurringInvoice": {
+                    "id": 14,
+                    "leadId": 1842,
+                    "title": "Monthly retainer",
+                    "currency": "INR",
+                    "customer": {
+                      "name": "Priya Sharma",
+                      "phone": "+919812345678",
+                      "email": "priya@example.com"
+                    },
+                    "lines": [
+                      {
+                        "name": "Monthly retainer",
+                        "quantity": 1,
+                        "unitPrice": 25000,
+                        "gstRate": 18
+                      }
+                    ],
+                    "notes": "",
+                    "terms": "",
+                    "frequency": "monthly",
+                    "intervalCount": 1,
+                    "nextRunDate": "2026-12-01",
+                    "dueDays": 7,
+                    "autoIssue": true,
+                    "autoSend": "email",
+                    "autoPayLink": true,
+                    "status": "active",
+                    "cyclesGenerated": 3,
+                    "maxCycles": null,
+                    "endDate": null,
+                    "lastRunAt": "2026-11-01T03:00:00Z",
+                    "lastError": null,
+                    "createdAt": "2026-08-20T05:30:00Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED: A line, date, frequency or customer is not valid; the message says which.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHORIZED: The key is missing, wrong, revoked or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "MODULE_UNAVAILABLE: Invoices and payments are switched off for this organization. FORBIDDEN: The key lacks the scope, or the organization’s plan does not include it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND: No such lead in this organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED: More than 600 requests in an hour with this key, or 3000 with all of the organization’s keys together. `Retry-After` says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL: Something failed on our side. Retry; if it persists, contact support quoting the `X-Request-Id` response header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/invoices/{invoiceId}/payments": {
       "post": {
         "operationId": "record-invoice-payment",
@@ -10083,11 +11344,12 @@
             "type": "string",
             "enum": [
               "quote",
-              "invoice"
+              "invoice",
+              "credit_note"
             ]
           },
           "number": {
-            "description": "Null while a draft. Invoices: PREFIX/2026-27/0001, a new series each April.",
+            "description": "Null while a draft. Invoices and credit notes: PREFIX/2026-27/0001, a new series each April.",
             "type": [
               "string",
               "null"
@@ -10276,6 +11538,43 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "description": "In the smallest unit of the currency (paise for rupees, cents for dollars)."
+          },
+          "creditedMinor": {
+            "description": "An invoice: the credit notes issued against it, added up. Taken off what is due.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "originalInvoiceId": {
+            "description": "A credit note: the invoice it credits.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "creditReason": {
+            "description": "A credit note: why the invoice is credited.",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "return",
+                  "discount",
+                  "correction",
+                  "cancellation",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "dueMinor": {
             "type": "integer",
@@ -10482,6 +11781,176 @@
           "taxableMinor",
           "taxMinor",
           "totalMinor"
+        ],
+        "additionalProperties": false
+      },
+      "RecurringInvoice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 2147483647
+          },
+          "leadId": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 2147483647
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "customer": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "The customer as entered; each invoice is checked and priced again when it is made."
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "terms": {
+            "type": "string"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "monthly",
+              "quarterly",
+              "yearly"
+            ]
+          },
+          "intervalCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Every this many weeks, months, quarters or years."
+          },
+          "nextRunDate": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day of the next invoice."
+          },
+          "dueDays": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "autoIssue": {
+            "type": "boolean"
+          },
+          "autoSend": {
+            "type": "string",
+            "enum": [
+              "none",
+              "email",
+              "whatsapp"
+            ]
+          },
+          "autoPayLink": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "ended"
+            ]
+          },
+          "cyclesGenerated": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "How many invoices it has made."
+          },
+          "maxCycles": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "YYYY-MM-DD."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lastRunAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastError": {
+            "description": "Why the last cycle could not be made, when it could not.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "leadId",
+          "title",
+          "currency",
+          "customer",
+          "lines",
+          "notes",
+          "terms",
+          "frequency",
+          "intervalCount",
+          "nextRunDate",
+          "dueDays",
+          "autoIssue",
+          "autoSend",
+          "autoPayLink",
+          "status",
+          "cyclesGenerated",
+          "maxCycles",
+          "endDate",
+          "lastRunAt",
+          "lastError",
+          "createdAt"
         ],
         "additionalProperties": false
       },

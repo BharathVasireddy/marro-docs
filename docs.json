@@ -386,6 +386,11 @@
               "api-reference/money/list-invoices",
               "api-reference/money/create-invoice",
               "api-reference/money/get-invoice",
+              "api-reference/money/list-credit-notes",
+              "api-reference/money/create-credit-note",
+              "api-reference/money/get-credit-note",
+              "api-reference/money/list-recurring-invoices",
+              "api-reference/money/create-recurring-invoice",
               "api-reference/money/record-invoice-payment",
               "api-reference/money/list-payments"
             ]
