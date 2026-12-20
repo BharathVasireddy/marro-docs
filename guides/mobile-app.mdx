@@ -238,11 +238,11 @@ A lead with more than one number (an alternate or parent number, or any phone fi
 
 On Android 11 or later, open **Settings → Caller ID**. Until Android uses Marro for caller ID, the top card says **Choose Marro as your caller ID app**: tap **Choose Marro** and select it in Android. Afterwards the top row reads **Caller ID app · Marro**. Under **After a call**, turn on **Show Update after calls**, read how lookup works, and confirm **Turn on**. This lets Marro check the number of a completed phone call against your organisation, even when you have closed Marro. You can turn it off on the same screen.
 
-On builds with incoming caller cards, tap **Preview caller card** under the caller ID app row. Turn on **Show details over calls** if prompted. A sample appears with the same side margins and vertical position as the incoming caller card. Drag the card up or down to move it. Tap **×** to close it.
+To see the lead on your screen during a call, turn on **Show details over calls** under **During a call** and allow Marro in Android's **Display over other apps**. This works for incoming and outgoing calls, in the Google Play app from version 2.5.1 too. To try it, tap **Preview caller card** under the caller ID app row. A sample appears with the same side margins and vertical position as the incoming caller card. Drag the card up or down to move it. Tap **×** to close it.
 
 After an eligible call ends on an unlocked phone, a floating card appears over your previous screen. The recorded source appears beside the caller’s name. The badge beside the phone number shows the CRM stage or calling-list status. The badge uses the same colour as the corresponding badge in the mobile CRM. Tap **Update** to fill in your organisation’s Update form on the card, **WhatsApp** to message the caller, or **Open lead** / **Open contact** to view the record in Marro. Choose the call status and outcome, complete the fields that appear, and tap **Save update**. Eligible calling-list outcomes also offer **Qualify as lead**.
 
-On Google Play builds where overlay cards are unavailable, Marro posts a silent incoming-call notification with the lead’s details and a **WhatsApp** shortcut whenever notification permission is enabled.
+If **Show details over calls** is off, Marro shows the lead’s details in a notification at the top of the screen instead, without a sound, with a **WhatsApp** shortcut. It needs notifications to be on for Marro.
 
 For an unmatched number, the card shows the phone number in its green header and offers **Create new lead** and **Add to existing lead** according to your permissions. Create opens the lead form on the card with the call number locked in the **Phone** field. Use **Alternate phone** to enter another number when that field is available. Add lets you search by name or phone, select the matching lead, and confirm the number as a secondary phone. Both actions save from the card. The close button dismisses an unsaved card.
 
@@ -253,6 +253,10 @@ On builds that include call-log access, **Log calls automatically** checks phone
 On dual-SIM Android phones with call-log sync turned on, **Work SIM** lets you restrict automatic call logging to a single SIM card instead of both SIMs.
 
 Under **Call recordings**, turn on **Call recording folder** and choose your phone’s call recordings folder. Tap the folder's row below the switch to **Sync now** or **Change folder**. This works with built-in recorders on Samsung, Xiaomi MIUI, OnePlus/OPPO, Vivo, and Motorola. Whenever a synced SIM call finishes, Marro matches the audio file by phone number, timestamp, and duration and uploads it privately to the CRM so it can be played back and transcribed. If your phone uses Google Dialer or another app without a shared recordings folder, share any recording directly to **Marro** via the Android share sheet and attach it to a call on a lead.
+
+### Update the app
+
+Open **Settings** and tap **Check for updates**; the row shows the version you have. When a newer version is out, the row reads **Update Marro**, and the app also offers it once when you open it. On Android from Google Play, Google Play’s own update screen opens over Marro, downloads the new version and reopens the app. On iPhone, the App Store opens on Marro’s page.
 
 ### Phone calls and Caller ID on iPhone
 
