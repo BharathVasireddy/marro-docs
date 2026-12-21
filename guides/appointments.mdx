@@ -3,14 +3,15 @@ title: "Appointments and booking"
 description: "Book appointments with leads, share booking links and keep them in your calendar."
 ---
 
-Your team, the assistant or leads themselves can book appointments. They go into your Google or Outlook calendar, and leads get a reminder before they start. Open **Appointments** in the sidebar.
+Your team, the assistant or leads themselves can book appointments. They go into your Google or Outlook calendar. Leads get the details by email, WhatsApp and SMS when you book, and a reminder before it starts. Open **Appointments** in the sidebar.
 
 ```mermaid
 %%{init: {'theme':'base','flowchart':{'curve':'basis','padding':14,'nodeSpacing':28,'rankSpacing':36},'themeVariables':{'primaryColor':'#ffffff','primaryBorderColor':'#d1d5db','primaryTextColor':'#1f2937','lineColor':'#9ca3af','fontFamily':'Inter, ui-sans-serif, sans-serif','fontSize':'13px','edgeLabelBackground':'#ffffff'}}}%%
 flowchart LR
   A(Booking link or team) --> B(Appointment)
   B --> C(Your calendar)
-  B --> D(Reminder to the lead)
+  B --> D(Confirmation to the lead)
+  D --> E(Reminder)
 ```
 
 ## Your calendar
@@ -32,10 +33,11 @@ A green check marks a completed appointment and an amber person icon a no-show. 
 </Frame>
 
 1. The type, and who it is with.
-2. The lead: select their name to open them; the number calls them.
-3. **Move** to another time. If you manage everyone's appointments, you can also give it to another team member.
-4. **Edit details**: the title, place or video call link, answers to the booking questions and notes.
-5. **Cancel**, with a reason. The lead is told through their invite.
+2. The lead: select their name to open them. Their number calls them and their address emails them.
+3. **Send** the details to the lead on WhatsApp or by email.
+4. **Move** to another time. If you manage everyone's appointments, you can also give it to another team member.
+5. **Edit**: the title, place or video call link, answers to the booking questions and notes.
+6. **Cancel**, with a reason. The lead is told.
 
 ## Book and manage
 
@@ -52,6 +54,26 @@ A green check marks a completed appointment and an amber person icon a no-show. 
 </Steps>
 
 **More → Copy booking link** copies a link for that lead. The lead's **Follow-ups** tab lists every appointment. You see your week; if you can see everyone's follow-ups, switch to **Everyone**.
+
+## What the lead gets when you book
+
+| | |
+| --- | --- |
+| **Email** | The time, who it is with, how to join or where to go, and a link to move or cancel. |
+| **WhatsApp** | Your approved [confirmation template](#whatsapp-notifications). |
+| **SMS** | A short message with the time, when your organization has [SMS](/guides/integrations#sms-msg91) connected. |
+
+All three go by default, without asking the lead to agree. They go again when you move or cancel the appointment. Someone who opted out of WhatsApp or SMS is not messaged there, and nothing goes for an appointment that is already over.
+
+This is the same for bookings made by a booking link, the assistant or an [AI call](/guides/voice-agent).
+
+### Send the details yourself
+
+Open an upcoming appointment, choose **Send**, then **Send on WhatsApp** or **Send by email**. On a lead's page, use the menu on the appointment: **Send on WhatsApp** or **Send by email**. It sends the same message again, so use it when the lead asks for the details or you added an email address later. In the app, both buttons are on the appointment.
+
+If it can't go, Marro says why: no email address, no WhatsApp message chosen, or the lead opted out.
+
+If the team member has no calendar, Zoom or link of their own, booking an online appointment warns you that the lead has no link to join. You can still book. The email says the link will follow, and goes out when you add it under **Edit details**.
 
 ## Set up your own booking
 
@@ -70,7 +92,7 @@ On the Appointments page, open **Settings**:
 | --- | --- |
 | **Your booking link** | Switch it on and copy it. |
 | **Weekly hours** | When leads can book you. They start as your organization's working week. |
-| **What leads can book** | The appointment types you offer: **Shared** ones from your organization, and **Yours**. |
+| **What leads can book** | The appointment types you offer: **Shared** ones from your organization, and **Yours**. [AI calls](/guides/voice-agent) book a type only with people who have it on. |
 | **Your calendars** | **Google Calendar** (Google Meet links) or **Outlook Calendar** (Teams links on work accounts). Busy times stay free. New appointments go to the one marked **Receives bookings**. |
 | **Online meetings** | Where online appointments get their link: your calendar (Meet or Teams), a [Zoom](/guides/zoom) meeting each, or your own link. |
 
@@ -115,6 +137,7 @@ In **Settings → Channels → Appointments**:
 
 | Setting | What it does |
 | --- | --- |
+| Confirmations to leads | Turn email and SMS on or off, choose the SMS templates, and see who on your team has no meeting link |
 | Reminders to leads | Turn the first and final reminders on or off |
 | WhatsApp notifications | Select messages for bookings, changes, cancellations and reminders |
 | Booking window | How soon and how far ahead leads can book |
@@ -139,11 +162,13 @@ Open **Settings → Channels → Appointments → WhatsApp notifications** with 
 
 Use **Add rule** to replace the default for one appointment type and event. For example, a demo can have its own confirmation and use the usual cancellation message. Switching off the message in a type rule suppresses the default for that event. **Remove rule** restores the default.
 
-Under **Reminders to leads**, switch the first and final reminders on or off. Choose **Reminder times** to adjust how far before the appointment each runs. The first must be earlier than the final reminder. Turning off a custom reminder template restores automatic delivery. An open conversation can receive a plain WhatsApp reminder. Email is a fallback when available.
+Under **Reminders to leads**, switch the first and final reminders on or off. Choose **Reminder times** to adjust how far before the appointment each runs. The first must be earlier than the final reminder. Turning off a custom reminder template restores automatic delivery. An open conversation can receive a plain WhatsApp reminder. Reminders go by WhatsApp and email, wherever the lead can be reached.
 
 **Recent delivery history** shows the latest messages and tests with masked recipients. An accepted message can still fail. Check for a delivery update before sending another test.
 
-On a booking link, **Send me WhatsApp updates** applies to that appointment and phone number, including changes and cancellations. It does not subscribe anyone to marketing. WhatsApp opt-outs still apply.
+### SMS confirmations
+
+Under **Confirmations to leads**, switch **SMS** on and choose an approved template for **Booked**, **Moved** and **Cancelled**. In India an SMS goes only with a registered template. Its blanks can hold the appointment's title, time and who it is with.
 
 ## What leads see
 
