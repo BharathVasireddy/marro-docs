@@ -1,0 +1,87 @@
+---
+title: "Connectors"
+description: "Let your agents use your own services: an order system, a stock list, or any API or MCP server."
+---
+
+A connector lets agents look something up in a service of yours, or do something there. For example, an agent can check where an order is. Open **AI → Agents**, then **Connectors** under **For every agent**.
+
+<Note>
+  Only admins can see and change connectors. They are part of Marro AI agents.
+</Note>
+
+<Frame>
+  <img src="/images/agent-connectors/page.png" alt="Connectors: each service with what it is, Open, its on switch, Switch off all and Add connector" />
+</Frame>
+
+## Add one
+
+<Steps>
+  <Step title="Press Add connector">Choose **API**, or **MCP server** if your service has one.</Step>
+  <Step title="Say where it is">Its name, what it is for, and its address. The address must start with `https://` and be reachable from the internet.</Step>
+  <Step title="Choose how Marro signs in">An access token, a key sent in a header, or a user name and password. This secret is kept encrypted, and nobody can see it again.</Step>
+  <Step title="Say what agents may do">Add [requests](#requests-for-an-api) for an API, or choose [tools](#tools-of-an-mcp-server) for an MCP server.</Step>
+  <Step title="Press Test, then switch it on">**Test** only looks up. It never changes anything in your service. To check one request, press **Test** beside it and type sample values.</Step>
+  <Step title="Give it to an agent">Open the agent's **All settings**. At the end of **What it may do**, tick the connector.</Step>
+</Steps>
+
+<Frame>
+  <img src="/images/agent-connectors/connector.png" alt="One connector: its switch, address and secret, Test, its requests, and how agents use it" />
+</Frame>
+
+## Requests for an API
+
+An agent can make only the requests you add, with only the values you list.
+
+<Frame>
+  <img src="/images/agent-connectors/request.png" alt="A request: what it does, when to use it, its method and path, and each value it sends" />
+</Frame>
+
+1. **What it does** and **When to use it**: agents read both.
+2. **Method** and **Path**. The path is added to the address. Put a value in braces: `/orders/{orderId}`.
+3. **It may change something there**: turn it on if a GET request changes something. The other methods always count as a change.
+4. **Values it sends**: the name, type and place of each one.
+5. Press **Save request**, then **Test** beside it. Requests that change something cannot be tested.
+
+## Tools of an MCP server
+
+1. Press **Choose tools**. Marro reads what the server offers. Nothing is saved yet.
+2. Read each description. These are the server's own words.
+3. Tick the tools agents may use, and say whether each may change something there.
+
+If the server changes a tool later, agents stop using it until you press **Review tools** and choose it again. Tools that need a list of values cannot be used.
+
+## When it asks you first
+
+| **Before using it** | What happens |
+| --- | --- |
+| **Always ask first** | Every use waits for a person, under **Needs you**. This is how it starts |
+| **Each agent's own setting** | An agent set to **On its own** uses it straight away |
+
+Once a lead has written to you, or spoken on an AI call, agents always ask first for that lead. This stops a customer's message from steering your own services.
+
+When you approve one, you see what the service answered.
+
+## Change or stop one
+
+| To | Do this |
+| --- | --- |
+| Replace or remove the secret | **Change address or secret**. The earlier one stops at once |
+| Move it to another address | **Change address or secret**. At another host you enter the secret again |
+| Limit its use | **Most uses in a day**, for all agents together |
+| Stop one | Turn its switch off. Suggestions waiting for approval are refused too |
+| Stop all of them | **Switch off all** on the list |
+| Delete it | **Delete** at the end of its page. Its secret is deleted and every agent loses it |
+
+If a service keeps failing, Marro leaves it alone for a while and its page says until when. An answer must come within 10 seconds and be 64 KB at most.
+
+## Ask Marro
+
+<Card title="Try asking" icon="message-circle">
+  *"Which connectors do we have, and do they work?"*
+
+  *"Switch off the Order system connector"*
+
+  *"Switch off all connectors"*
+
+  Secrets are never entered in chat. To add a connector or change its secret, Marro gives you the link to its page.
+</Card>

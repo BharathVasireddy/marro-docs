@@ -24,7 +24,7 @@ No agent is on by default. Until you add one, the page opens with the box to add
 | **Your team** | Every agent, and what it got done today or in the last 7 days. One that is off or paused is asleep |
 | **Marro noticed** | Leads nobody is looking after, with a way to hand them over |
 | **What agents say** | Whether agents say they are an AI, and whether calls are recorded. [Choose both](#what-agents-say) |
-| **For every agent** | **Pause agents**, which stops them all at once |
+| **For every agent** | **Pause agents**, which stops them all at once, and **Connectors**: [your own services](/guides/agent-connectors) agents may use (admins only) |
 
 Your team also has the [Voice agent](/guides/voice-agent), which talks on calls, and **Ask Marro**, your team's own assistant. Press one to change it. While the voice agent is off, **Set up** opens calling verification.
 
@@ -115,13 +115,16 @@ When a customer asks something your [business knowledge](/guides/business-knowle
 | Section | What you set |
 | --- | --- |
 | **Its job** | Brief it in plain words, as you would a new team member |
-| **When it works** | The trigger: a new lead, a chat message, after a call, chat or note, a recording, a stage, a document, a booking or a payment |
+| **When it works** | What starts it: a new lead, a chat message, after a call, chat or note, a recording, a stage, a booking or a payment. [One agent can have several](#start-from-several-moments) |
 | **Calling** | **Keep calling until they answer**, how many times, and [what people hear after its calls](#after-its-calls) |
 | **Collecting payment** | **Collect payment until paid**: how many reminders, the days between them, and the ways it may remind. See [Collect payment until paid](#collect-payment-until-paid) |
+| **Following up** | **Follow up until something happens**: what ends it, the ways it gets in touch and how often. See [Follow up until something happens](#follow-up-until-something-happens) |
 | **What it says** | For agents that talk to customers: whether it says it is an AI, and whether its calls are recorded. It starts the [same as the business](#what-agents-say) |
 | **What it may do** | Abilities, in groups, each ticked and set to **Ask me first** or **On its own**. One that can't be ticked says why |
 | **Most it may do in a day** | Optional. 50 actions a day unless you change it; 500 for agents that answer chats or email |
 | **Most it may spend in a month** | Optional. What the agent may cost in your calendar month, its AI use and its calls, in your own currency. Empty means **No per-agent limit**: only your wallet and allowance apply. This month's spend shows beside it |
+
+At the end of **What it may do**, an admin can tick a [connector](/guides/agent-connectors), so the agent can use one of your own services.
 
 To let a chat agent resend an appointment's time and joining link when a customer asks, tick **Send appointment details** under **What it may do**. It starts on **Ask me first**.
 
@@ -212,7 +215,7 @@ For agents that start from an invoice: **An invoice is sent**, **due soon** or *
 5. Tick the ways it may remind: **WhatsApp**, **email** or **AI call**. Each one must be set to **On its own** under **What it may do**.
 6. **Only in working hours** keeps reminders to your team's hours. Press **Save and switch on**.
 
-An agent has one goal, so this is off while **Keep calling until they answer** is on.
+An agent has one goal, so this is off while another one is on.
 
 | It stops when | Then |
 | --- | --- |
@@ -223,6 +226,34 @@ An agent has one goal, so this is off while **Keep calling until they answer** i
 It never sends two reminders within 24 hours, including Marro's own invoice reminders. It skips a person who opted out, a blocked number, and times outside working hours. If the agent has reached its monthly spending limit, it waits and the lead's page says why.
 
 The lead's page shows where it is. Press **Stop reminding** to end it. You need permission to edit leads. It never changes the invoice.
+
+## Follow up until something happens
+
+Choose yourself what ends the follow-up. It works for a lead, an invoice or an appointment.
+
+1. Open the agent's **All settings**.
+2. Under **Following up**, turn on **Follow up until something happens**.
+3. Tick what ends it. Any one of them is enough.
+4. Tick the ways it may get in touch: WhatsApp, email, SMS or AI call. Each one works **On its own**.
+5. Choose **How often** and **How many times**, or **Until it happens**. Press **Save and switch on**.
+
+| It can stop when | |
+| --- | --- |
+| **They reply** or **They answer a call** | **They reach a stage** you choose |
+| **They book an appointment** | **A detail is filled in** that you choose |
+| **Their documents arrive** | **The invoice is paid**, for an agent that starts from an invoice |
+
+Marro checks this in your records before every attempt. It also stops when the lead is converted, lost or archived. The lead's page shows where it is.
+
+## Start from several moments
+
+One agent can start from up to five moments, for example a new lead and a booked appointment.
+
+1. Open the agent's **All settings**.
+2. Under **When it works**, press **Also start when** and choose the next moment.
+3. Press **Save and switch on**.
+
+It works on each lead or invoice once at a time, so two moments close together do not start it twice. Agents that answer chats, plan next steps or read recordings have one moment.
 
 ## After its calls
 
@@ -332,6 +363,10 @@ continue the conversation in **Inbox**.
   *"Create an agent that welcomes every new lead on WhatsApp"*
 
   *"Switch off the Follow-ups agent"*
+
+  *"Start the Welcome agent when an appointment is booked too"*
+
+  *"Follow up every quote request on email until they reply"*
 
   *"Our Chat agent told Asha we open on Sunday. Don't say that again"*
 
