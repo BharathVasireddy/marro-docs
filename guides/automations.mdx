@@ -171,9 +171,8 @@ flowchart LR
 
 | The call can't be placed because | Then |
 | --- | --- |
-| It is before 9 am or after 9 pm | It waits for 9 am |
-| Your numbers reached their limit for today, the wallet is empty, or calling is paused | It tries again the next day, up to 3 times |
-| Too many calls were asked for in an hour | It tries again after an hour, up to 3 times |
+| The wallet is empty, or calling is paused | It tries again the next day, up to 3 times |
+| Something went wrong for a moment, or every line was busy for 30 minutes | It tries again after an hour, up to 3 times |
 | The number is outside your calling country, or calling is off | It goes on as **Not answered** |
 
 If they message, book, speak to your team, or are converted or lost while it waits, it doesn't call. If it never could call, you get the **Automation failed** email.
