@@ -100,14 +100,48 @@ Staff without the **Manage student fees** permission see **Enrolments** and the 
 
 | Tab | Shows | Row ⋯ menu |
 | --- | --- | --- |
-| **Contacts** | Name, email, phone, company, owner | Open, Edit |
-| **Companies** | Name, website, email, phone, owner | Open, Edit |
+| **Contacts** | Name, email, phone, company, owner | Open, Edit, Merge, Archive, Delete |
+| **Companies** | Name, website, email, phone, owner | Open, Edit, Merge, Archive, Delete |
 
 **Link existing lead** makes a contact and a first opportunity from a lead, once; the lead and its history stay as they are. **Download** saves the list.
+
+## Tidy up: archive, merge, delete
+
+The same actions work for contacts, companies and opportunities, one at a time from the **⋯** menu or on up to 500 selected in the list.
+
+| Action | What happens | Can it be undone? |
+| --- | --- | --- |
+| **Archive** | The record leaves lists, boards, search, totals and forecasts. Nothing linked to it is archived. | Yes: filter by **Archived**, then **Restore** |
+| **Merge** | Two records become one. Everything linked to the other moves to the one you keep. | No |
+| **Delete** | The record is removed for good. You see exactly what goes with it first. | No |
+
+An archived record still opens, but cannot be changed until you restore it. If you add a contact whose phone or email belongs to an archived contact, Marro offers to restore that one.
+
+### What a deletion takes with it
+
+| You delete | Also deleted | Kept |
+| --- | --- | --- |
+| A **contact** | Their opportunities and history | The lead, invoices, payments and quotes. A quote not yet accepted or declined is cancelled. |
+| A **company** | Nothing | Its contacts, opportunities and quotes, without a company |
+| An **opportunity** | Its history | The contact, the lead and its quotes |
+
+A contact with an opportunity you cannot see is not deleted. Ask someone who can see it.
+
+### Merge duplicates
+
+1. Open **Customers → Possible duplicates**. Pairs share a phone, email or website, or have a similar name. Choose **Not the same** to stop a pair being suggested.
+2. Choose which record to keep. For each detail that differs, choose which value to keep.
+3. Select **Merge**. A phone, email or website you did not keep is added to the notes when it fits.
+
+Two opportunities can be merged when they belong to the same contact.
+
+Archiving, merging and deleting follow your role's **Leads** permissions for the same action. You can always archive or restore a record you own. Partners cannot use them. **Settings → Audit log** records each one.
 
 ## Ask Marro
 
 <Card title="Try asking" icon="message-circle">
+  *"Find duplicate companies"*
+
   *"Add a company Mehta Interiors with Aarav Mehta as its contact"*
 
   *"Show everything we have quoted to Aarav Mehta"*

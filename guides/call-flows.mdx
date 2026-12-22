@@ -1,7 +1,7 @@
 ---
 title: "Call flows"
 sidebarTitle: "Call flows"
-description: "Build menus and checks for new and known callers, then publish them."
+description: "Build keypad menus and checks for new and known callers, then publish them."
 ---
 
 Most businesses only need [Who answers](/guides/who-answers). For menus or checks on new and known callers, open **Calls → Settings → More options → Call flows**.
@@ -15,8 +15,28 @@ Most businesses only need [Who answers](/guides/who-answers). For menus or check
 | Step | What it does |
 | --- | --- |
 | **Check something** | Working hours, the number dialled, new or known caller, owner, stage or source. |
-| **Answer the call** | Ring a group or owner, hand to the AI agent, or play a message. |
+| **Answer the call** | Ring a group, the lead owner or chosen people, play a message, play a keypad menu, or hand to the AI agent. |
 | **End the flow** | A missed call with your alerts. |
+
+## Keypad menus
+
+Let callers choose: *"Press 1 for sales, 2 for support."*
+
+<Steps>
+  <Step title="Add a keypad menu">Choose **Keypad menu** where the caller should hear it.</Step>
+  <Step title="Add the audio">Type what callers hear and choose **Create audio**, or upload a recording.</Step>
+  <Step title="Set the keys">For each key, say what it is for. **Save on the lead** can also set a field, such as *Language* to *Telugu*.</Step>
+  <Step title="Choose what each key does">Add a step under each key, and under **If they press nothing, or a wrong key, twice**.</Step>
+</Steps>
+
+- **0** plays the menu again, unless you give it a step of its own.
+- If the caller presses nothing or a wrong key, the menu plays once more.
+- A caller can meet two menus on one path, such as language, then department.
+- The AI agent cannot follow a menu. It only takes a call before anything else plays or rings.
+- Someone who hangs up in the menu counts as a missed call, with your usual alerts.
+- Time in the menu is part of the call, so it is charged like the rest of it.
+
+To act on a choice, use **Only when they chose** on the **A call is logged** trigger in [Automations](/guides/automations).
 
 ## Steps or canvas
 
@@ -38,7 +58,7 @@ Build the flow as a list of steps, or on the canvas. Add a step from the menu.
   <Step title="Stop using it">Goes back to your ordinary [Who answers](/guides/who-answers) settings.</Step>
 </Steps>
 
-Each call shows its path in plain words, such as *Dialled Shop A · rang Telugu team · answered by Priya*.
+Each call shows its path in plain words, such as *Dialled Shop A · chose Sales · rang Telugu team · answered by Priya*.
 
 ## Ask Marro
 
