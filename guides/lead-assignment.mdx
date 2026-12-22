@@ -24,7 +24,7 @@ In **Lead assignment**, choose **Add rule**.
 
 <Steps>
   <Step title="Name the rule">Give it a name.</Step>
-  <Step title="Add a condition">Source, state, words and more. With none, it applies to every lead.</Step>
+  <Step title="Add a condition">Pick source, state, city or any of your lead fields, then the test and its value. With no conditions, the rule takes every lead.</Step>
   <Step title="Give it to">Choose the people and teams. People come first, then team members. People on leave are skipped.</Step>
   <Step title="Share them">**In turns**, or **In turns among those checked in**.</Step>
   <Step title="Create rule">Press **Create rule**.</Step>
@@ -32,12 +32,35 @@ In **Lead assignment**, choose **Add rule**.
 
 The first matching rule wins.
 
+## What a condition can test
+
+Every [lead field](/guides/custom-fields) that is switched on can be a condition, including the ones you added.
+
+| Field | Tests |
+| --- | --- |
+| Dropdown | Is any of, is not any of |
+| Multiple choice | Includes any of, includes none of |
+| Number | Is, is more than, is less than, is between |
+| Date | Is on, is before, is after, is between |
+| Text, phone, email, link | Contains, has any of the words, is any of, is not any of |
+| Yes or no | Is yes, is no (blank counts as no) |
+
+All except yes or no can also be **is empty** or **is not empty**. Linked records and people can't be tested.
+
+**And** adds a condition that must also match. **Or, another set** adds an alternative.
+
+The rules read the lead as it arrives, from a form, WhatsApp, a call, an ad, the API, an import or typed in. A new WhatsApp chat brings only a name, a phone number and the first message.
+
+If you switch off a field, its condition matches nobody, and the rule says so. Switch the field on again, or edit the rule.
+
 The same rules give out leads you import from a file and contacts you upload to a calling list, when **Assign to** is **Lead assignment rules** (the default). See [Import a spreadsheet](/guides/leads#import-a-spreadsheet).
 
 <Card title="Try asking" icon="message-circle">
   *"Create a lead assignment rule called Ad leads: leads from Google Ads or Facebook Ads go to the Sales team in turns"*
 
   Marro creates the rule.
+
+  *"Give leads whose budget is more than 50,000 to Priya"*
 </Card>
 
 ## Then rotation and response time
