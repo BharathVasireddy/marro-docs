@@ -24,13 +24,15 @@ Let callers choose: *"Press 1 for sales, 2 for support."*
 
 <Steps>
   <Step title="Add a keypad menu">Choose **Keypad menu** where the caller should hear it.</Step>
-  <Step title="Add the audio">Type what callers hear and choose **Create audio**, or upload a recording.</Step>
   <Step title="Set the keys">For each key, say what it is for. **Save on the lead** can also set a field, such as *Language* to *Telugu*.</Step>
+  <Step title="Add the audio">Type what callers hear and choose **Create audio**, or upload a recording. **Use the suggested wording** fills in the keys you set.</Step>
   <Step title="Choose what each key does">Add a step under each key, and under **If they press nothing, or a wrong key, twice**.</Step>
 </Steps>
 
 - **0** plays the menu again, unless you give it a step of its own.
 - If the caller presses nothing or a wrong key, the menu plays once more.
+- If you change the keys later, Marro reminds you to check the audio.
+- Removing a menu or a key takes the steps only it led to out of the flow. You are told how many first.
 - A caller can meet two menus on one path, such as language, then department.
 - The AI agent cannot follow a menu. It only takes a call before anything else plays or rings.
 - Someone who hangs up in the menu counts as a missed call, with your usual alerts.
