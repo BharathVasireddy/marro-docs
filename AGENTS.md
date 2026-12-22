@@ -1,6 +1,7 @@
 ## Shared checkout and daily releases
 
 - All agents must develop, review and test in the existing shared checkout. Use `~/Documents/marro-app` on `master`, and `~/Documents/marro-site` and `~/Documents/marro-docs` on `main`. Never create or switch to a separate Git branch, worktree or clone for a task, including parallel work and testing.
+- How to work (checking, scope, reviews, updates to Bharat): follow "How to work" in marro-app's `AGENTS.md` (`~/Documents/marro-app/AGENTS.md`).
 - Check the branch and working tree before editing. Run relevant checks against the combined changes as you work so compatibility issues surface early. Coordinate on the Marro board, preserve other sessions' edits and commit only your own changes.
 - Commit completed work locally. Batch routine changes across all sessions into at most one coordinated release per calendar day (Asia/Kolkata), with one push per changed repository. Leave later commits for the next day. Skip empty releases.
 - An additional push is allowed only for a completed new feature or when Bharat explicitly requests a push or release. Keep the release lock, authorisation and validation requirements for every push. Report local commits and anything awaiting release.
