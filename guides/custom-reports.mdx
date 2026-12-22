@@ -28,7 +28,7 @@ Choose **New report**, or open a ready-made one and change it. The preview updat
 
 | Setting | Choices |
 | --- | --- |
-| **Report on** | Leads, calls, follow-ups and tasks, appointments, WhatsApp chats, [website visits](/guides/website-tracking#reports) or your [custom objects](/guides/custom-objects#reports). Only what your role can use is offered. |
+| **Report on** | Leads, calls, follow-ups and tasks, appointments, WhatsApp chats, [invoices and payments](#invoices-and-payments), [website visits](/guides/website-tracking#reports) or your [custom objects](/guides/custom-objects#reports). Only what your role can use is offered. |
 | **Measure** | A count, a sum or average of a number field, a conversion (**The share that reached** a stage, **Of leads that reached** another) or first-response time. |
 | **Group by**, **Split by** | Stage, source, owner, team, branch, pipeline, a field's options, or date by day, week or month. |
 | **Only** | **Add a condition**, the same ones as Leads filters. |
@@ -37,13 +37,25 @@ Choose **New report**, or open a ready-made one and change it. The preview updat
 
 Give it a **Name** and save. **Save as new** keeps the original.
 
+## Invoices and payments
+
+| Report on | What it counts | Amounts |
+| --- | --- | --- |
+| **Invoices** | Issued invoices, never drafts or cancelled ones | Invoiced, paid, due and credited |
+| **Payments** | Payments received, by the day they came in | Amount received |
+
+- The figures match **Finance → Revenue** for the same period.
+- A refund is a credit note: it lowers what an invoice still owes and shows under **Amount credited**.
+- Currencies are never added. With more than one, the report shows a total for each and a table with a column per currency. To draw a chart, add a condition for one **Currency**.
+- Only people who can open these pages in **Finance** can choose or open these reports. For everyone else they are left out, on a shared dashboard and in a scheduled email too.
+
 ## Who sees what
 
 <Flow steps={["Shared report", "Each viewer", "Sees only their own leads, team or branch"]} />
 
 - **Who can see it** keeps a report to yourself or shares it with roles.
 - Sharing needs the **Manage reports** permission. Admin and the ready-made Manager role have it; other roles don't get it on their own, so tick it in **Users → Roles**.
-- Sharing never widens anyone's access to leads.
+- Sharing never widens anyone's access to leads, invoices or payments.
 
 ## Dashboards
 
@@ -71,7 +83,7 @@ With no dashboards yet, **Start from ready-made reports** builds one with new le
 
 | You want to | Do this |
 | --- | --- |
-| Keep a copy | Download any report as CSV |
+| Keep a copy | Download any report as CSV. Amounts name their currency |
 | Get it regularly | **Email on a schedule** sends a report or dashboard **Every day** or **Every week** to the people under **Send to**. Each person gets their own figures, only for reports they may open |
 | Schedule for yourself | Anyone can |
 | Send to others | Needs **Manage reports** |
@@ -82,6 +94,8 @@ With no dashboards yet, **Start from ready-made reports** builds one with new le
   *"Show leads by source this month"*
 
   *"What is our first-response time by owner?"*
+
+  *"How much did we receive by lead source this quarter?"*
 
   Marro reads your reports within your own access.
 </Card>
