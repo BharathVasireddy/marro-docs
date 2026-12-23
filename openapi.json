@@ -17,7 +17,7 @@
     },
     {
       "name": "Customers",
-      "description": "Contacts, companies and enabled opportunities with record-type custom fields. Dedicated crm.records scopes are required."
+      "description": "Contacts, companies and enabled opportunities with record-type custom fields. Dedicated crm.records scopes are required. Lists leave out archived records. An archived record can still be read by its ID, with archivedAt set, and cannot be updated until it is restored in Marro."
     },
     {
       "name": "Reference",
@@ -29,7 +29,7 @@
     },
     {
       "name": "Reports",
-      "description": "Custom reports shared with everyone in the organization, and their figures. Built in the app under Reports → Custom reports; a key reads them over every lead."
+      "description": "Custom reports shared with everyone in the organization, and their figures. Built in the app under Reports → Custom reports; a key reads them over every lead. Reports on invoices and payments also need the money.read scope."
     }
   ],
   "paths": {
@@ -2311,7 +2311,7 @@
           "Reports"
         ],
         "summary": "List reports",
-        "description": "The custom reports shared with everyone in the organization, by name. Reports kept private or shared with chosen roles are not listed.\n\nScope: `reports.read`.",
+        "description": "The custom reports shared with everyone in the organization, by name. Reports kept private or shared with chosen roles are not listed. Reports on invoices and payments are listed only for a key that also has the `money.read` scope, with the Invoices and payments module on.\n\nScope: `reports.read`.",
         "security": [
           {
             "ApiKey": [
@@ -2348,7 +2348,7 @@
                           },
                           "source": {
                             "type": "string",
-                            "description": "leads, calls, follow_ups, appointments, chats or website_visits"
+                            "description": "leads, calls, follow_ups, appointments, chats, website_visits, invoices or payments"
                           },
                           "chart": {
                             "type": "string"
@@ -2439,7 +2439,7 @@
           "Reports"
         ],
         "summary": "Run a report",
-        "description": "A report’s figures, over every lead of the organization: the total and each group (and series, when split). The saved period applies unless `period` overrides it. Figures can be up to a minute old.\n\nScope: `reports.read`.",
+        "description": "A report’s figures, over every lead of the organization: the total and each group (and series, when split). The saved period applies unless `period` overrides it. Figures can be up to a minute old. Money is never added across currencies: a report over several has a total per currency and a series for each.\n\nScope: `reports.read`.",
         "security": [
           {
             "ApiKey": [
@@ -2533,8 +2533,10 @@
                         "minutes",
                         "seconds",
                         "days",
-                        "number"
-                      ]
+                        "number",
+                        "money"
+                      ],
+                      "description": "\"money\" values are integers in the smallest unit of their currency (paise, cents)."
                     },
                     "groupBy": {
                       "type": [
@@ -2575,7 +2577,51 @@
                         }
                       ]
                     },
+                    "currency": {
+                      "description": "The currency of a money report’s values. Null for other units, and when the report covers several currencies.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "currencyTotals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "currency": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "previousTotal": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "records": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "currency",
+                          "total",
+                          "previousTotal",
+                          "records"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "A money report’s total in each currency, never added together. Empty for other units."
+                    },
                     "total": {
+                      "description": "Null for a money report in several currencies: read currencyTotals.",
                       "type": [
                         "number",
                         "null"
@@ -2602,6 +2648,10 @@
                             "type": "string"
                           },
                           "label": {
+                            "type": "string"
+                          },
+                          "currency": {
+                            "description": "The currency of this series, when the report covers several.",
                             "type": "string"
                           }
                         },
@@ -2637,6 +2687,10 @@
                             "type": "integer",
                             "minimum": -9007199254740991,
                             "maximum": 9007199254740991
+                          },
+                          "currency": {
+                            "description": "For a money report over several currencies, grouped by currency: the currency of this group’s value.",
+                            "type": "string"
                           },
                           "values": {
                             "description": "With a split: the value of each series, by series key.",
@@ -2677,6 +2731,8 @@
                     "groupBy",
                     "splitBy",
                     "period",
+                    "currency",
+                    "currencyTotals",
                     "total",
                     "previousTotal",
                     "records",
@@ -2701,6 +2757,8 @@
                     "fromDay": "2026-10-14",
                     "toDay": "2026-11-12"
                   },
+                  "currency": null,
+                  "currencyTotals": [],
                   "total": 248,
                   "previousTotal": null,
                   "records": 248,
@@ -2752,7 +2810,7 @@
             }
           },
           "404": {
-            "description": "NOT_FOUND: No report with this ID, or it is not shared with everyone in the organization.",
+            "description": "NOT_FOUND: No report with this ID, it is not shared with everyone in the organization, or it reports on invoices or payments and the key has no money.read scope.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9662,7 +9720,7 @@
           "Public billing catalogue"
         ],
         "security": [],
-        "description": "Current published revisions only. Integer INR paise, monthly/quarterly/annual (annualPricePaise is for twelve months; annualExtraUserPricePaise is per extra user for twelve months, null meaning twelve times the monthly price). newSaleGstRatePercent is the tax rate, in percent, on a new sale; authenticated signed checkout previews bind the exact payable total. Null limits mean unlimited; null or zero AI credit means no included credit. Existing agreements retain their accepted terms. currencies lists the currencies the whole list is priced in (INR first; AUD only when every plan has an AUD price block, ex GST). currencyPrices.AUD holds integer AUD cents on a plan or add-on, with aiCredits meaning the same as aiCreditsPaise. Responses are never cached.",
+        "description": "Current published revisions only. Integer INR paise, monthly/quarterly/annual (annualPricePaise is for twelve months; annualExtraUserPricePaise is per extra user for twelve months, null meaning twelve times the monthly price). newSaleGstRatePercent is the tax rate, in percent, on a new sale; authenticated signed checkout previews bind the exact payable total. Null limits mean unlimited; null or zero AI credit means no included credit. Existing agreements retain their accepted terms. currencies lists the currencies the whole list is priced in (INR first; AUD, GBP and USD only when every plan has a price block in that currency). currencyPrices holds those blocks on a plan or add-on, in whole cents or pence before GST, VAT or sales tax, with aiCredits meaning the same as aiCreditsPaise. Responses are never cached.",
         "responses": {
           "200": {
             "description": "Published catalogue, including its atomic publication generation",
@@ -9699,7 +9757,8 @@
                         "enum": [
                           "INR",
                           "AUD",
-                          "GBP"
+                          "GBP",
+                          "USD"
                         ]
                       }
                     },
@@ -9908,6 +9967,18 @@
                               }
                             ]
                           },
+                          "maxBranches": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "maxOrganizations": {
                             "anyOf": [
                               {
@@ -10078,6 +10149,78 @@
                                   "aiCredits"
                                 ],
                                 "additionalProperties": false
+                              },
+                              "USD": {
+                                "type": "object",
+                                "properties": {
+                                  "monthly": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "quarterly": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "annual": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "extraUser": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "annualExtraUser": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "aiCredits": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "monthly",
+                                  "quarterly",
+                                  "annual",
+                                  "extraUser",
+                                  "annualExtraUser",
+                                  "aiCredits"
+                                ],
+                                "additionalProperties": false
                               }
                             },
                             "additionalProperties": false
@@ -10102,6 +10245,7 @@
                           "maxCustomObjectRecords",
                           "maxPartnerLogins",
                           "maxSubPartners",
+                          "maxBranches",
                           "maxOrganizations",
                           "aiCreditsPaise"
                         ],
@@ -10284,6 +10428,78 @@
                                 "additionalProperties": false
                               },
                               "GBP": {
+                                "type": "object",
+                                "properties": {
+                                  "monthly": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "quarterly": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "annual": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "extraUser": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "annualExtraUser": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "aiCredits": {
+                                    "anyOf": [
+                                      {
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "monthly",
+                                  "quarterly",
+                                  "annual",
+                                  "extraUser",
+                                  "annualExtraUser",
+                                  "aiCredits"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "USD": {
                                 "type": "object",
                                 "properties": {
                                   "monthly": {
@@ -11183,7 +11399,7 @@
           },
           "reports.read": {
             "label": "Read reports",
-            "description": "List the custom reports shared with everyone in the organization and read their figures for any period.",
+            "description": "List the custom reports shared with everyone in the organization and read their figures for any period. Reports on invoices and payments also need money.read.",
             "module": "reports.custom"
           },
           "money.read": {

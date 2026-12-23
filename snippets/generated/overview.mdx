@@ -27,7 +27,7 @@ The full specification is an OpenAPI 3.1.0 document at [https://app.marro.si/api
 
 ### Reports
 
-Custom reports shared with everyone in the organization, and their figures. Built in the app under Reports → Custom reports; a key reads them over every lead.
+Custom reports shared with everyone in the organization, and their figures. Built in the app under Reports → Custom reports; a key reads them over every lead. Reports on invoices and payments also need the money.read scope.
 
 | Endpoint | Method | Path |
 | --- | --- | --- |
@@ -83,7 +83,7 @@ How this organization is set up: fields, stages, sources and people.
 
 ### Customers
 
-Contacts, companies and enabled opportunities with record-type custom fields. Dedicated crm.records scopes are required.
+Contacts, companies and enabled opportunities with record-type custom fields. Dedicated crm.records scopes are required. Lists leave out archived records. An archived record can still be read by its ID, with archivedAt set, and cannot be updated until it is restored in Marro.
 
 | Endpoint | Method | Path |
 | --- | --- | --- |
