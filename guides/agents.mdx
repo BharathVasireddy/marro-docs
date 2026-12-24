@@ -57,6 +57,7 @@ Planning uses your AI allowance. If another agent already does the same thing, t
 
 | Job | What it does |
 | --- | --- |
+| **Lead manager** | Looks after your open leads all day: reads the notes, decides who is next, and calls or messages them. See [Look after your leads all day](#look-after-your-leads-all-day) |
 | **New lead caller** | Calls every new lead within minutes with AI, and calls again until they answer. Sends a WhatsApp after the first missed call. If they never answer, the owner gets a follow-up |
 | **Chat agent** | Answers on WhatsApp, Instagram, Messenger and website chat, day and night, and hands over to a person when it should |
 | **Email replies** | Reads new lead emails and drafts threaded replies for review |
@@ -136,10 +137,11 @@ When a customer asks something your [business knowledge](/guides/business-knowle
 | Section | What you set |
 | --- | --- |
 | **Its job** | Brief it in plain words, as you would a new team member |
-| **When it works** | What starts it: a new lead, a chat message, after a call, chat or note, a recording, a stage, a booking or a payment. [One agent can have several](#start-from-several-moments) |
+| **When it works** | What starts it: a new lead, a chat message, after a call, chat or note, a recording, a stage, a booking or a payment. Or **All day, choosing who is next**. [One agent can have several](#start-from-several-moments) |
 | **Calling** | **Keep calling until they answer**, how many times, and [what people hear after its calls](#after-its-calls) |
 | **Collecting payment** | **Collect payment until paid**: how many reminders, the days between them, and the ways it may remind. See [Collect payment until paid](#collect-payment-until-paid) |
 | **Following up** | **Follow up until something happens**: what ends it, the ways it gets in touch and how often. See [Follow up until something happens](#follow-up-until-something-happens) |
+| **Leads it looks after** | For an agent that works all day: which stages, the ways it gets in touch and how much. See [Look after your leads all day](#look-after-your-leads-all-day) |
 | **What it says** | For agents that talk to customers: whether it says it is an AI, and whether its calls are recorded. It starts the [same as the business](#what-agents-say) |
 | **What it may do** | Abilities, in groups, each ticked and set to **Ask me first** or **On its own**. One that can't be ticked says why |
 | **Most it may do in a day** | Optional. 50 actions a day unless you change it; 500 for agents that answer chats or email |
@@ -201,6 +203,42 @@ Add a second agent when different customers need different answers, for example 
 - Each message gets one answer, and the daily reply limit counts all your agents together.
 - To choose yourself, open the chat in the [Inbox](/guides/inbox) and pick the agent where you assign the chat. It then stays with that agent until someone changes it.
 - To change which agent takes everything else, open another agent's menu and press **Make it the Chat agent**.
+
+## Look after your leads all day
+
+One agent can work through your open leads by itself, like a team member. It reads the notes, calls and chats on each lead, decides who is next and what to do, gets in touch, writes down what came of it and sets its own next step.
+
+<Steps>
+  <Step title="Press Add agent">On **AI → Agents**. Pick **Lead manager**, or say *"Look after all our open leads."*</Step>
+  <Step title="Choose which leads">In **All settings**, under **Leads it looks after**: **Every open lead**, or only the stages you tick.</Step>
+  <Step title="Choose how it gets in touch">**AI call**, **WhatsApp**, **Email** or **SMS**. Each one works **On its own**.</Step>
+  <Step title="Set how much">**Most leads it contacts** in a day, **Least time between two contacts**, and **Only in working hours**.</Step>
+  <Step title="Press Save and switch on">It starts within a few minutes.</Step>
+</Steps>
+
+**Your team's notes steer it.** Write *"Asked us to call after the 21st"* on a lead and it plans the call for that day. It also does the follow-ups your team set for a lead, and closes them with the result. While it looks after a lead, the **Follow-ups** agent leaves that lead to it.
+
+### Next up
+
+Press the agent to see **Next up**: each lead, what it will do, when and why, and how many leads it has contacted today.
+
+<Frame>
+  <img src="/images/agents/next-up.png" alt="Next up: each lead with what the Lead manager will do, when and why, and Look now and Stop" />
+</Frame>
+
+- **Look now** makes it look at that lead straight away.
+- **Stop** ends it for that lead. The lead's page has **Stop** too, and **Start again**. You need permission to edit leads.
+
+| It stops with a lead when | Then |
+| --- | --- |
+| They say no, or ask not to be contacted | It writes a note. It does not start with them again by itself |
+| They ask for a person, or are ready to buy | It tells the owner, and looks again later to see that someone did it |
+| The lead is won, lost, archived or moved out of your stages | No more contact |
+| Someone on your team presses **Stop** | It stays stopped until a person starts it again |
+
+It never contacts anyone who opted out, is on your do-not-call list or is blocked. If your wallet is empty, agents are paused or its monthly spending limit is reached, it waits and **Next up** says why. A time a lead asked for, in their own words, goes before the usual gap and working hours.
+
+One lead is looked after by one agent at a time. You can add more than one, for example one for new leads and one for later stages.
 
 ## Keep calling until they answer
 
@@ -378,6 +416,10 @@ continue the conversation in **Inbox**.
   *"Who is New lead caller calling now?"*
 
   *"Stop calling Asha"*
+
+  *"Who is the Lead manager contacting next?"*
+
+  *"Look after Asha from now on"*
 
   *"Let me try the Chat agent: what would it say if I ask the price?"*
 
