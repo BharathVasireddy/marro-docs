@@ -5,7 +5,9 @@ description: "Run the front desk, bring patients back, track treatment plans and
 
 Marro for Clinics is a [package](/guides/packages) you add to your plan. It runs the day at the desk and brings patients back when they are due. It is not a medical record: it keeps no prescriptions, notes or lab results.
 
-Open **Front desk** in the sidebar. On a phone it is **Desk** in the bar at the bottom.
+Open **Front desk** in the sidebar. In a phone's browser it is **Desk** in the bar at the bottom. For the phone app, see [On the phone app](#on-the-phone-app).
+
+If you run the desk but don't manage the clinic's settings, you land on **Front desk** after signing in. An organisation that starts on **Chats** still opens there for people with the inbox. **Home** stays in the menu, with a line for today: how many are expected, waiting and due back to call.
 
 ## Set it up
 
@@ -23,13 +25,44 @@ Rooms and chairs are in **Settings → Channels → Appointments → Rooms**. Tw
   <img src="/images/clinics/front-desk.png" alt="Front desk: expected, waiting, with the dentist and done" />
 </Frame>
 
-1. **Walk-in**: a name and a phone number, and they get a token.
-2. **Arrived**: they are here. Marro gives them a token.
-3. **Send in**: they go in to the doctor.
-4. **Finish**: the visit is over.
-5. **Waiting-room screens**: show tokens on a TV.
+1. **Walk-in**: someone without an appointment.
+2. **Book**: an appointment for another time.
+3. **Arrived**: they are here. They get a token.
+4. **Send in**: they go in to the doctor.
+5. **Finish**: the visit is over.
+6. **Waiting-room screens**: show tokens on a TV.
 
 Pressed the wrong one? Choose **Undo** in the message that appears. The three dots on a person hold the rest: call again, urgent, change the doctor or room, did not come.
+
+When you choose a room, one that somebody is in says **In use**. You can still choose it. **Longest wait** above the waiting list is how long the longest-waiting person has waited.
+
+Marro can also send one WhatsApp message when someone's turn is near. It is off until you switch it on in **Settings → Plan and modules → Marro for Clinics**.
+
+### Add a walk-in
+
+1. Choose **Walk-in**.
+2. Type their name and phone number. If they have been before, pick them from **Been here before?** and say **Who is it for**.
+3. Choose the doctor and reason if you know them, then **Give token**.
+
+- A number that is too short is refused.
+- Someone already waiting or with the doctor is not added again. Marro shows their token.
+- Someone booked for today is not added twice. Choose **Mark as arrived**, or **Add anyway** if they came for something else.
+
+### Book for someone who phones
+
+1. Choose **Book** at the top. For someone who has been before, you can also type their name or number in the search box and choose **Book** beside them.
+2. If you take no appointments yourself, **First available** is already chosen. Pick a day and time, then choose **Who takes it** from those free then.
+3. Choose **Review**, then **Book**.
+
+### Record a deposit paid at the desk
+
+A person who owes a deposit shows **Deposit not paid** with the amount.
+
+1. Open the three dots on the person and choose **Deposit paid**.
+2. Choose how they paid.
+3. Choose **Record** with the amount.
+
+You need permission to take payments.
 
 ### Finish a visit
 
@@ -37,9 +70,27 @@ Pressed the wrong one? Choose **Undo** in the message that appears. The three do
   <img src="/images/clinics/finish.png" alt="Finish: the next visit and the payment" />
 </Frame>
 
-Everything here is optional. Book the next visit, take a payment, or use a session of their treatment plan. Then press **Finish**.
+Everything here is optional.
 
-Undoing a finish does not undo a payment or a booking made with it.
+1. **Next visit**: add them to **Due back**, or book a time now.
+2. **Sessions used today**: count a session of their treatment plan.
+3. **Payment**: what they paid now, and how.
+4. **Finish**.
+
+The sheet says what will happen to the money before you press **Finish**.
+
+| You choose | What happens to the money |
+| --- | --- |
+| A treatment plan | It goes on the plan's own invoice. If the plan has none yet, Marro makes it. For a plan in parts, **Next part** fills the amount. |
+| An open invoice | It goes on that invoice. |
+| An item, or the visit itself | Marro makes a new invoice. Type less than the price and the rest stays due. |
+| A deposit that is not paid | The whole deposit is recorded. |
+
+A deposit already paid counts towards an item's price. An amount that is too high is refused before anything is saved.
+
+To add something later, open the three dots on a person under **Done** and choose **Add payment or next visit**. **Already recorded** shows what is there, so add only what is new.
+
+Undoing a finish does not undo a payment or a booking made with it. When you finish the visit again, **Already recorded** shows them. A walk-in whose finish is undone no longer counts as a completed visit until you finish it again.
 
 ### Several people on one number
 
@@ -84,7 +135,40 @@ Open a plan to make its invoice. You can split it into parts with a due date eac
 2. They sign with a finger on your phone or tablet, or from a link on their own phone.
 3. Find it under **Signed**. It is kept exactly as they read it, and cannot be changed.
 
+A form waiting to be signed also shows at the top of their [customer portal](/guides/customer-portal) page, under **Please sign**.
+
 Under **Forms**, choose which visits need which form. The desk then asks for it when they arrive.
+
+## On the phone app
+
+In the Marro app, open **Menu → Front desk**. It shows who is **Expected**, **Waiting**, with the doctor and **Done**.
+
+### Arrive, send in and finish
+
+1. Tap **Arrived** when they come in.
+2. Tap **Send in** when it is their turn.
+3. Tap **Finish**, add the next visit, sessions or payment if you need to, then tap **Finish visit**.
+
+Tap a person for everything else, including **Deposit paid**. Under **Done**, tap a person to **Add payment or next visit**.
+
+### Add a walk-in
+
+1. Tap **Add walk-in**.
+2. Type their name and phone number, or pick them from **Been here before?**
+3. Tap **Give token**.
+
+To book for another time, tap **Book** at the top.
+
+### Due back and treatment plans
+
+1. Tap **Due back** at the top, then a person. You can **Call**, **WhatsApp**, **Send the reminder now**, **Book their visit** or move them with **Not now**.
+2. For someone's plans, tap **Plans and forms**. From the desk, tap the person, then **Plans, forms and due back**.
+3. Tap a plan, then **Use 1 session**. Tap **+** beside **Treatment plans** to start one.
+
+### Get a form signed
+
+1. Once they have arrived, tap **Form to sign** on the person.
+2. Choose **Sign on this phone** and hand them the phone, or **Send link**.
 
 ## See how the clinic is doing
 

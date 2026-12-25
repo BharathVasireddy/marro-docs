@@ -43,7 +43,7 @@ A green check marks a completed appointment and an amber person icon a no-show. 
 
 <Steps>
   <Step title="Book">
-    Choose **Book an appointment**: the lead, the type, who takes it and a time. On a lead's page, use **More → Book appointment**.
+    Choose **Book an appointment**: the lead, the type, who takes it, how you will meet and a time. On a lead's page, use **More → Book appointment**.
   </Step>
   <Step title="Follow it">
     Upcoming appointments show above the lead's tabs. Mark one **Completed** or **No-show**, move it or cancel it.
@@ -54,6 +54,15 @@ A green check marks a completed appointment and an amber person icon a no-show. 
 </Steps>
 
 **More → Copy booking link** copies a link for that lead. The lead's **Follow-ups** tab lists every appointment. You see your week; if you can see everyone's follow-ups, switch to **Everyone**.
+
+### First available
+
+If you book for your team and take no appointments yourself, **First available** is already chosen.
+
+1. Pick a day and a time when somebody is free.
+2. Under **Who takes it**, choose one of the people free then.
+
+Only people who take appointments are listed. **Show everyone on the team** lists the rest.
 
 ### Book for someone else
 
@@ -178,13 +187,23 @@ In **Settings → Channels → Appointments**:
 2. Enter the **Deposit**.
 3. Under **If it is not paid**, choose **Keep the booking**, or **Free the time** after a while.
 
-People who book on your booking link pay it there. With **Free the time**, they are told they are booked once it is paid. The appointment shows whether it is paid, and you can copy the pay link or waive the deposit there.
+People who book on your booking link pay it there. The appointment shows whether it is paid, and you can copy the pay link or waive the deposit there.
+
+With **Free the time**, the time is only held until the deposit is paid or waived:
+
+- They get no confirmation or reminder before then, and **Send** does not work.
+- If it is not paid in time, the time is freed. They are told it was not kept, not that it was cancelled.
+- Someone who has already arrived keeps their time.
 
 ### Set up visits for the voice agent
 
 1. Under **Appointment types**, select **Add type** or edit a shared type. Choose a name callers will recognise and set **How long**.
 2. Under **How people can meet**, turn on **In person**. For site visits, choose **Their place** under **In person is at**. Choose **Either** if customers can also come to an office.
-3. Leave only the meeting options you offer switched on. Save and check that the type is active.
+3. Leave only the meeting options you offer switched on.
+4. Under **Bookings start as**, choose the way that is already picked when someone books. They can still pick another.
+5. Save and check that the type is active.
+
+A booking does not start as online when whoever takes it has no link to join and another way is offered.
 
 The [voice agent](/guides/voice-agent) offers times in your organization's time zone, set at sign-up. A caller using a booking link can instead see times in their own time zone. When checking a booking across time zones, compare the date as well as the time.
 
@@ -211,7 +230,7 @@ Under **Confirmations to leads**, switch **SMS** on and choose an approved templ
 | Step | What happens |
 | --- | --- |
 | 1 | Opens the link, no sign-in, with your logo and colour |
-| 2 | Picks a type and a time in their own time zone |
+| 2 | Picks a type and a time in their own time zone. A link sent about several people on one number asks **Who is the visit for?** |
 | 3 | Confirms, and can add it to their calendar |
 | Later | **Move or cancel** it themselves |
 
